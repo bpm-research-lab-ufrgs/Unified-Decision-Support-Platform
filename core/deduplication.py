@@ -52,16 +52,91 @@ def normalize_title(val) -> str:
     s = re.sub(r'\s+', ' ', s).strip()
     return s if s and s not in ('nan', '<na>', 'none', 'null', '') else None
 
+def is_blank_value(val) -> bool:
+    """Checks whether a cell value is null, empty string, or blank placeholder."""
+    if val is None:
+        return True
+    try:
+        if pd.isna(val):
+            return True
+    except Exception:
+        pass
+    if isinstance(val, (list, tuple, pd.Series, np.ndarray)):
+        if len(val) == 0:
+            return True
+        return all(is_blank_value(v) for v in val)
+    s = str(val).strip()
+    return s.lower() in ('', 'nan', '<na>', 'none', 'null')
+
+def compute_row_richness(row: pd.Series) -> float:
+    """
+    Calculates metadata richness for a record:
+    Richness = (N_non_null * 10^6) + Times_Cited
+    where non-null counts only truly populated, non-empty attributes.
+    """
+    valid_count = sum(1 for col, val in row.items() if not str(col).startswith('_') and not is_blank_value(val))
+    try:
+        cit = float(row.get('Times Cited', 0)) if not pd.isna(row.get('Times Cited', 0)) else 0.0
+    except (ValueError, TypeError):
+        cit = 0.0
+    return valid_count * 1000000.0 + cit
+
+def merge_duplicate_records(primary: pd.Series, donor: pd.Series) -> pd.Series:
+    """
+    Fuses two duplicate records cell-by-cell to preserve maximal information:
+    - Retains primary record's populated fields as authoritative baseline.
+    - Preserves primary record's 'Source File' provenance, ensuring the article is
+      anchored to the source file that contributed the richest/most correct record.
+    - Backfills any missing or empty fields in primary from donor.
+    - For 'Times Cited', takes the maximum non-null citation count across duplicates.
+    - For 'Abstract', if primary has a short/truncated abstract and donor has a substantially
+      longer one, preserves the longer narrative.
+    - Dynamically updates '_richness' to reflect the enhanced metadata completeness.
+    """
+    fused = primary.copy()
+    for col in primary.index:
+        if str(col).startswith('_'):
+            continue
+        p_val = fused[col]
+        d_val = donor.get(col)
+        
+        # If primary field is missing or empty, backfill from donor
+        if is_blank_value(p_val):
+            if not is_blank_value(d_val):
+                fused[col] = d_val
+        else:
+            # Domain-specific optimizations when both records provide data:
+            if col == 'Times Cited':
+                try:
+                    c1 = float(p_val) if not pd.isna(p_val) else 0.0
+                    c2 = float(d_val) if not pd.isna(d_val) else 0.0
+                    fused[col] = int(max(c1, c2))
+                except (ValueError, TypeError):
+                    pass
+            elif col == 'Abstract' and not is_blank_value(d_val):
+                p_str = str(p_val).strip()
+                d_str = str(d_val).strip()
+                # Preserve longer abstract if primary is short or truncated (e.g. ends with '...')
+                if len(d_str) > len(p_str) and (len(p_str) < 150 or p_str.endswith('...') or len(d_str) >= len(p_str) * 1.5):
+                    fused[col] = d_val
+
+    fused['_richness'] = compute_row_richness(fused)
+    return fused
+
 def deduplicate_dataset(df: pd.DataFrame, return_duplicates: bool = False, phase_name: str = "Ingestion") -> Tuple[pd.DataFrame, int] | Tuple[pd.DataFrame, int, list]:
     """
     Multi-stage hierarchical deduplication for bibliographic datasets:
-    1. DOI deduplication (exact normalized DOI match)
+    1. DOI deduplication (exact normalized DOI match, guarded against conflicting PMIDs)
     2. OpenAlex ID deduplication (exact canonical OpenAlex ID match)
     3. PMID deduplication (exact PubMed ID match)
-    4. Normalized Title + Authors deduplication (preventing merges if DOIs/PMIDs conflict)
+    4. Normalized Title + Authors deduplication (guarded against conflicting DOIs/PMIDs)
 
-    When duplicates are found, records are sorted by metadata completeness (number of non-null fields
-    and Times Cited) so the richest record is preserved. Any unique missing fields are backfilled.
+    When duplicates are identified within each stage:
+    - Records in each duplicate cluster are sorted by metadata richness (Equation 5.1: non-null fields * 10^6 + citations).
+    - The record of highest richness serves as the authoritative primary survivor, preserving its
+      'Source File' provenance and populated attributes.
+    - Cell-by-cell backfilling copies any unique missing fields from discarded records into the survivor.
+    - Maximum reported citations and most informative abstracts are preserved.
 
     Returns:
         If return_duplicates is False: (deduplicated_df, total_duplicates_removed)
@@ -74,28 +149,40 @@ def deduplicate_dataset(df: pd.DataFrame, return_duplicates: bool = False, phase
     df_clean = df.copy()
 
     # Pre-calculate metadata richness for intelligent record preservation
+    eval_cols = [c for c in df_clean.columns if not str(c).startswith('_')]
     cit_col = df_clean["Times Cited"] if "Times Cited" in df_clean.columns else pd.Series(0, index=df_clean.index)
     cit_numeric = pd.to_numeric(cit_col, errors="coerce").fillna(0)
-    non_null_counts = df_clean.notna().sum(axis=1)
-    df_clean["_richness"] = non_null_counts * 1000000 + cit_numeric
+    non_null_counts = df_clean[eval_cols].map(lambda v: not is_blank_value(v)).sum(axis=1)
+    df_clean["_richness"] = non_null_counts * 1000000.0 + cit_numeric
 
     duplicates_list = []
     
     def _apply_dedup(df_subset, subset_col, stage_name):
         df_subset = df_subset.sort_values("_richness", ascending=False)
-        if return_duplicates:
-            dup_mask = df_subset.duplicated(subset=[subset_col], keep=False)
-            if dup_mask.any():
-                for _, group in df_subset[dup_mask].groupby(subset_col):
-                    kept = group.iloc[0]
-                    for i in range(1, len(group)):
-                        duplicates_list.append({
-                            'phase': phase_name,
-                            'stage': stage_name,
-                            'kept': kept,
-                            'removed': group.iloc[i]
-                        })
-        return df_subset.drop_duplicates(subset=[subset_col], keep="first")
+        dup_mask = df_subset.duplicated(subset=[subset_col], keep=False)
+        if not dup_mask.any():
+            return df_subset
+            
+        surviving_rows = []
+        for key_val, group in df_subset.groupby(subset_col, sort=False):
+            if len(group) == 1:
+                surviving_rows.append(group.iloc[0])
+                continue
+                
+            primary = group.iloc[0].copy()
+            for i in range(1, len(group)):
+                donor = group.iloc[i]
+                if return_duplicates:
+                    duplicates_list.append({
+                        'phase': phase_name,
+                        'stage': stage_name,
+                        'kept': primary.copy(),
+                        'removed': donor
+                    })
+                primary = merge_duplicate_records(primary, donor)
+            surviving_rows.append(primary)
+            
+        return pd.DataFrame(surviving_rows, columns=df_subset.columns)
 
     # Stage 1: DOI Deduplication
     if "DOI" in df_clean.columns:
@@ -114,11 +201,11 @@ def deduplicate_dataset(df: pd.DataFrame, return_duplicates: bool = False, phase
             # Because these represent distinct dialogue contributions (e.g. Letter vs. Reply) written by
             # different authors rather than duplicate versions of the same article, records sharing a DOI
             # but bearing conflicting non-null PMIDs must NOT be merged and must be preserved as distinct records.
-            kept_doi_indices = []
+            surviving_rows = []
             
             for doi_val, group in df_doi.groupby("_norm_doi", sort=False):
                 if len(group) == 1:
-                    kept_doi_indices.append(group.index[0])
+                    surviving_rows.append(group.iloc[0])
                     continue
                 
                 clusters = []
@@ -136,9 +223,10 @@ def deduplicate_dataset(df: pd.DataFrame, return_duplicates: bool = False, phase
                                 duplicates_list.append({
                                     'phase': phase_name,
                                     'stage': 'DOI',
-                                    'kept': c['row'],
+                                    'kept': c['row'].copy(),
                                     'removed': row
                                 })
+                            c['row'] = merge_duplicate_records(c['row'], row)
                             if not c['pmid'] and row_pmid:
                                 c['pmid'] = row_pmid
                             merged = True
@@ -146,12 +234,14 @@ def deduplicate_dataset(df: pd.DataFrame, return_duplicates: bool = False, phase
                     
                     if not merged:
                         clusters.append({
-                            'row': row,
+                            'row': row.copy(),
                             'pmid': row_pmid
                         })
-                        kept_doi_indices.append(idx)
                         
-            df_doi = df_doi.loc[kept_doi_indices].drop(columns=["_norm_doi"])
+                for c in clusters:
+                    surviving_rows.append(c['row'])
+                        
+            df_doi = pd.DataFrame(surviving_rows, columns=df_doi.columns).drop(columns=["_norm_doi"])
             df_no_doi = df_clean[~has_doi]
             df_clean = pd.concat([df_doi, df_no_doi], ignore_index=True)
 
@@ -201,11 +291,11 @@ def deduplicate_dataset(df: pd.DataFrame, return_duplicates: bool = False, phase
             df_t["_dedup_t_key"] = df_t["_norm_t"] + " | " + df_t["_norm_a"]
             df_t = df_t.sort_values("_richness", ascending=False)
             
-            kept_indices = []
+            surviving_rows = []
             
-            for key, group in df_t.groupby("_dedup_t_key"):
+            for key, group in df_t.groupby("_dedup_t_key", sort=False):
                 if len(group) == 1:
-                    kept_indices.append(group.index[0])
+                    surviving_rows.append(group.iloc[0])
                     continue
                 
                 clusters = []
@@ -226,9 +316,10 @@ def deduplicate_dataset(df: pd.DataFrame, return_duplicates: bool = False, phase
                                 duplicates_list.append({
                                     'phase': phase_name,
                                     'stage': 'Title + Authors',
-                                    'kept': c['row'],
+                                    'kept': c['row'].copy(),
                                     'removed': row
                                 })
+                            c['row'] = merge_duplicate_records(c['row'], row)
                             if not c['doi'] and row_doi: c['doi'] = row_doi
                             if not c['pmid'] and row_pmid: c['pmid'] = row_pmid
                             merged = True
@@ -236,21 +327,23 @@ def deduplicate_dataset(df: pd.DataFrame, return_duplicates: bool = False, phase
                     
                     if not merged:
                         clusters.append({
-                            'row': row,
+                            'row': row.copy(),
                             'doi': row_doi,
                             'pmid': row_pmid
                         })
-                        kept_indices.append(idx)
+                for c in clusters:
+                    surviving_rows.append(c['row'])
             
-            df_t = df_t.loc[kept_indices]
+            df_t = pd.DataFrame(surviving_rows, columns=df_t.columns)
             df_t = df_t.drop(columns=["_norm_t", "_norm_a", "_dedup_t_key"])
             
             df_no_t = df_clean[~has_title]
             df_clean = pd.concat([df_t, df_no_t], ignore_index=True)
 
-    # Clean up temporary ranking column
-    if "_richness" in df_clean.columns:
-        df_clean = df_clean.drop(columns=["_richness"])
+    # Clean up temporary ranking/helper columns
+    temp_cols = [c for c in df_clean.columns if str(c).startswith('_')]
+    if temp_cols:
+        df_clean = df_clean.drop(columns=temp_cols)
 
     df_clean = df_clean.reset_index(drop=True)
     duplicates_removed = initial_count - len(df_clean)
