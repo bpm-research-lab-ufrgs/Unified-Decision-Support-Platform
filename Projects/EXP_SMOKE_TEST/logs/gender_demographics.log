@@ -1,0 +1,61 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — AUTHOR GENDER DEMOGRAPHICS AND DIVERSITY AUDIT
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : MOD-08-GENDER-DEMOGRAPHICS
+  Active Project        : EXP_SMOKE_TEST (Projects/EXP_SMOKE_TEST/)
+  Timestamp (ISO-8601)  : 2026-11-11 23:05:30
+  Wall-Clock Latency    : 0.35 seconds (0.350 s)
+  Corpus Transformation : 2 in -> 2 out (Delta: +0 records)
+  Global Focus Mode     : Inactive (Full Dataset)
+  Git Commit Hash       : f16fb36
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB total (1.4 GB avail)
+  Core Dependencies     : pandas==2.2.2, numpy==2.0.1, streamlit==1.64.0, scikit-learn==1.7.1, bertopic==0.17.4, sentence-transformers==5.7.0
+  Deterministic Model   : all-MiniLM-L6-v2 (384-dim dense semantic embeddings)
+  Execution Status      : COMPLETE SUCCESS
+  Author Mentions Processed: 6
+  Reliable Classifications: 6 (100.0%)
+  Inference Strategy    : Local Cache Only
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  Gender Probability Threshold P(g): >=0.80 (Minuzzo et al., 2026; Sebo, 2021; Santamaria & Mihaljevic, 2018)
+  Strategy Name                   : Local Cache Only
+  Classification Engines          : Gender-Guesser / NamSor / Persistent JSON Cache
+  Cache Optimization              : 6 hits (100.0% quota saved)
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  3.1. Author-Level Demographic Breakdown & Cache Utilization:
+    - Female Authors       :        3 ( 50.0%)
+    - Male Authors         :        3 ( 50.0%)
+    - Unknown/Unsure       :        0 (  0.0%)
+    - Persistent Cache Hits:        6 (100.0%)
+    - External API Calls   :        0 (  0.0%)
+      * Engine 'gender-guesser': 6 mentions (100.0%)
+
+  3.2. Team Structure Breakdown (Articles):
+    - Mixed Gender (Both)           :      2 articles (100.0% of corpus) (100.0% of classified teams)
+
+  3.3. Career Progression & Scissors Effect Statistical Hypothesis Test:
+    - Female First Author (Lead/Mentee) :      1 articles ( 50.0%)
+    - Female Last Author (Senior PI)    :      2 articles (100.0%)
+    - Scissors Effect Gap (First - Last): -50.0 percentage points
+    - Multi-Author Cohort Evaluated     : 2 papers
+    - Known Lead Authors (Female/Known) : 1 / 2 (50.00%)
+    - Known Senior PI (Female/Known)    : 2 / 2 (100.00%)
+    - Known Scissors Gap (p1 - p2)      : -50.00 percentage points
+    - Two-Proportion z-Statistic        : z = -1.1547
+    - Pearson Chi-Square (1 df)         : Chi^2 = 1.3333
+    - Two-Tailed p-Value                : p = 0.248213 -> NOT STATISTICALLY SIGNIFICANT (p >= 0.05)
+----------------------------------------------------------------------------------------
+[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]
+  4.1. Stratified Sample of Classified Author Mentions (Showing up to 30 mentions):
+    [01] Ana Silva                    | ISO2: BR   | Role: first  | Gender: female   | P(g)=0.98 | Engine: gender-guesser
+    [02] Carlos Santos                | ISO2: BR   | Role: middle | Gender: male     | P(g)=0.99 | Engine: gender-guesser
+    [03] Emily Johnson                | ISO2: US   | Role: last   | Gender: female   | P(g)=0.99 | Engine: gender-guesser
+    [04] Hans Muller                  | ISO2: DE   | Role: first  | Gender: male     | P(g)=0.99 | Engine: gender-guesser
+    [05] Pedro Alexandre              | ISO2: BR   | Role: middle | Gender: male     | P(g)=0.99 | Engine: gender-guesser
+    [06] Lucineia Thom                | ISO2: BR   | Role: last   | Gender: female   | P(g)=0.95 | Engine: gender-guesser
+========================================================================================
+END OF AUDIT LOG [MOD-08-GENDER-DEMOGRAPHICS] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

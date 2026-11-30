@@ -1,0 +1,307 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — 5-TIER CASCADED BIBLIOMETRIC METADATA ENRICHMENT
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : MOD-02-CASCADED-ENRICHMENT
+  Active Project        : Default_Project (Projects/Default_Project/)
+  Timestamp (ISO-8601)  : 2026-11-27 12:37:25
+  Wall-Clock Latency    : 7 minutes 41 seconds (461.301 s)
+  Corpus Transformation : 2,943 in -> 2,943 out (Delta: +0 records)
+  Global Focus Mode     : Inactive (Full Dataset)
+  No-Author Filter      : Active (Default)
+  Git Commit Hash       : 38bd92f
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB total (1.0 GB avail)
+  Core Dependencies     : pandas==2.2.2, numpy==2.0.1, streamlit==1.64.0, scikit-learn==1.7.1, bertopic==0.17.4, sentence-transformers==5.7.0
+  Deterministic Model   : all-MiniLM-L6-v2 (384-dim dense semantic embeddings)
+  Execution Window      : 2026-11-27 12:29:44 -> 2026-11-27 12:37:25
+  Records Evaluated     : 2,943 / 2,943
+  Effective Throughput  : 6.38 records/s (156.7 ms/record)
+  Overall Hit Rate      : 2,940 / 2,943 (99.9%)
+  Post-Enrich Dedup     : 0 duplicate records consolidated
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  Fuzzy Record-Linkage Acceptance : composite title+author+year confidence >= 0.82 (or >= 0.78 with author overlap and title_sim >= 0.76); Ratcliff-Obershelp title similarity (Christen, 2012; Visser et al., 2021)
+  Phase 0 Discovery Workers       : 8 concurrent threads (PMID Batch [OpenAlex+PubMed] -> Crossref -> OpenAlex -> PubMed -> S2)
+  Tier 1 OpenAlex Batch Size      : 50 DOIs per single HTTP filter request (4 concurrent batches)
+  Tier 3 PubMed eFetch Batch      : 100 PMIDs per XML request
+  Tier 4 Semantic Scholar Batch   : 500 DOIs per batch request
+  Ultimate Author Resolution      : True
+  Requested Target Fields         : 22 fields (Title, Author, Publication Year, Times Cited, Publisher, Journal, Article References, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Document Type, Language, Open Access, Funding, DOI, PMID, OpenAlex ID, ISSN)
+  Source Files in Cluster         : 21 files ({'ScienceDirect_citations_1795792654486.ris': 34, 'ScienceDirect_citations_1795792641780.ris': 100, 'ScienceDirect_citations_1795792626953.ris': 100, 'ScienceDirect_citations_1795792608468.ris': 100, 'ScienceDirect_citations_1795792593480.ris': 100, 'ScienceDirect_citations_1795792569134.ris': 100, 'ScienceDirect_citations_1795792537946.ris': 100, 'ScienceDirect_citations_1795792520795.ris': 100, 'ScienceDirect_citations_1795792506486.ris': 100, 'ScienceDirect_citations_1795792491962.ris': 100, 'ScienceDirect_citations_1795792468696.ris': 100, 'ScienceDirect_citations_1795792454258.ris': 100, 'ScienceDirect_citations_1795792326170.ris': 100, 'ScienceDirect_citations_1795792295663.ris': 100, 'ScienceDirect_citations_1795792184649.ris': 100, 'ScienceDirect_citations_1795792155287.ris': 100, 'ScienceDirect_citations_1795792130609.ris': 100, 'ieee_bpm_startups.csv': 34, 'acm_bpm_startups.bib': 198, 'springerlink_bpm_startups_articles.csv': 631, 'springerlink_bpm_startups_conferencepapers.csv': 459})
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  3.1. DOI Identification & Multi-Engine Discovery Summary:
+    - DOIs Present at Ingestion            :   2,939 / 2,943 (99.9%)
+    - Missing DOI Records Investigated     :       4
+    - DOIs Discovered in Phase 0           :       3 (75.0% hit rate)
+        * via Crossref Works Search        :       2
+        * via OpenAlex BM25 Search         :       1
+        * via PubMed eSearch/eFetch        :       0
+        * via Semantic Scholar Match       :       0
+        * via PubMed PMID Batch            :       0
+    - DOIs Discovered in Tiers 1.5 / 5     :       0
+    - FINAL DOIS INDEXED POST-ENRICHMENT   :   2,942 / 2,943 (100.0% coverage)
+
+  3.2. Tier-by-Tier Waterfall Resolution & Field Population:
+    - Fully Enriched (100% target fields)  :     114 (3.9%)
+    - Partially Enriched (+ >=1 field)     :   2,826 (96.0%)
+    - Unresolved (0 new fields found)      :       3 (0.1%)
+    - TIER 1 (OpenAlex Batch API)          :   2,938 / 2,942 resolved | 54,028 field values -> {'OpenAlex ID': 2938, 'Title': 2938, 'Author': 2923, 'Affiliations': 2850, 'Country': 2850, 'Address': 2915, 'Location': 2925, 'Abstract': 1403, 'Keywords': 2930, 'Concepts': 2938, 'Article References': 2894, 'Publication Year': 2938, 'Times Cited': 2938, 'Publisher': 2880, 'Journal': 2925, 'ISSN': 2756, 'Document Type': 2938, 'Language': 2938, 'Open Access': 2938, 'PMID': 273}
+    - TIER 2 (Crossref REST API)           :     978 / 2,942 resolved | 1,016 field values -> {'Author': 82, 'Funding': 907, 'Affiliations': 2, 'Publisher': 14, 'Document Type': 2, 'Language': 2, 'Open Access': 2, 'Article References': 2, 'Times Cited': 2, 'Abstract': 1}
+    - TIER 3 (PubMed Entrez API)           :       0 / 0 resolved | 0 field values -> {}
+    - TIER 4 (Semantic Scholar API)        :       3 / 1,593 resolved | 3 field values -> {'Author': 3}
+    - TIER 5 (OpenAlex Fuzzy Title Search) :       0 / 0 resolved | 0 field values -> {}
+    - Post-Enrichment Heuristic Deductions : Affiliations=57, Country=41, Language=1
+
+  3.2.1. Cascaded Architectural Timing & Tier Latency Profiling:
+    - Phase 0 (Concurrent Multi-Engine DOI Discovery) :    5.28 s (  1.1%)
+    - Tier 1  (OpenAlex Batch API - 50 DOIs/chunk)    :   46.83 s ( 10.2%)
+    - Tier 2  (Crossref REST Fallback API)            :  358.92 s ( 77.8%)
+    - Tier 3  (PubMed Entrez XML Batch Engine)        :    0.00 s (  0.0%)
+    - Tier 4  (Semantic Scholar Graph API)            :   42.29 s (  9.2%)
+    - Tier 5  (Residual OpenAlex Fuzzy Title Search)  :    0.00 s (  0.0%)
+    - Post-Enrichment (Heuristics & Deduplication)    :    2.47 s (  0.5%)
+    - Pipeline Overhead & Data Marshalling            :    5.50 s (  1.2%)
+    - Total Cascaded Pipeline Execution Time          :  461.30 s (100.0%)
+
+  3.3. Canonical 25-Column Completeness Matrix (Before vs. After Enrichment):
+    # | Canonical Column           |      Before (N, %) |       After (N, %) | Net Gain (Records) |  Delta (%)
+  -------------------------------------------------------------------------------------------------------
+    1 | Author                     |     2,920 ( 99.2%) |     2,926 ( 99.4%) |                 +6 |      +0.2%
+    2 | Title                      |     2,943 (100.0%) |     2,943 (100.0%) |                 +0 |      +0.0%
+    3 | OpenAlex ID                |         0 (  0.0%) |     2,938 ( 99.8%) |             +2,938 |     +99.8%
+    4 | Abstract                   |     1,850 ( 62.9%) |     2,128 ( 72.3%) |               +278 |      +9.4%
+    5 | Article References         |         0 (  0.0%) |     2,896 ( 98.4%) |             +2,896 |     +98.4%
+    6 | Times Cited                |         0 (  0.0%) |     2,940 ( 99.9%) |             +2,940 |     +99.9%
+    7 | Publication Year           |     2,943 (100.0%) |     2,943 (100.0%) |                 +0 |      +0.0%
+    8 | DOI                        |     2,939 ( 99.9%) |     2,942 (100.0%) |                 +3 |      +0.1%
+    9 | PMID                       |         0 (  0.0%) |       273 (  9.3%) |               +273 |      +9.3%
+   10 | Publisher                  |       232 (  7.9%) |     2,940 ( 99.9%) |             +2,708 |     +92.0%
+   11 | Keywords                   |     1,811 ( 61.5%) |     2,933 ( 99.7%) |             +1,122 |     +38.1%
+   12 | Affiliations               |       220 (  7.5%) |     2,917 ( 99.1%) |             +2,697 |     +91.6%
+   13 | Country                    |       200 (  6.8%) |     2,899 ( 98.5%) |             +2,699 |     +91.7%
+   14 | Document Type              |     1,090 ( 37.0%) |     2,942 (100.0%) |             +1,852 |     +62.9%
+   15 | Language                   |         0 (  0.0%) |     2,941 ( 99.9%) |             +2,941 |     +99.9%
+   16 | Open Access                |         0 (  0.0%) |     2,940 ( 99.9%) |             +2,940 |     +99.9%
+   17 | Funding                    |         0 (  0.0%) |       907 ( 30.8%) |               +907 |     +30.8%
+   18 | Concepts                   |         0 (  0.0%) |     2,938 ( 99.8%) |             +2,938 |     +99.8%
+   19 | Journal                    |     2,943 (100.0%) |     2,943 (100.0%) |                 +0 |      +0.0%
+   20 | Location                   |       172 (  5.8%) |     2,937 ( 99.8%) |             +2,765 |     +94.0%
+   21 | Address                    |       186 (  6.3%) |     2,917 ( 99.1%) |             +2,731 |     +92.8%
+   22 | Volume                     |     1,656 ( 56.3%) |     1,656 ( 56.3%) |                 +0 |      +0.0%
+   23 | Issue                      |       635 ( 21.6%) |       635 ( 21.6%) |                 +0 |      +0.0%
+   24 | Pages                      |     1,798 ( 61.1%) |     1,798 ( 61.1%) |                 +0 |      +0.0%
+   25 | ISSN                       |     1,651 ( 56.1%) |     2,764 ( 93.9%) |             +1,113 |     +37.8%
+----------------------------------------------------------------------------------------
+[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]
+  4.1. Unresolved / Partially Missing Target Fields (2,829 / 2,943 records):
+  (Showing stratified sample of 50 out of 2,829 records with remaining missing fields)
+    - [Row 0] (ieee_bpm_startups.csv) DOI: 10.1109/access.2020.2990117 | Enriched: +20 fields | Missing (1): ['PMID'] | Title: "Measuring and Improving Agile Processes in a Small-Size"
+    - [Row 1] (ieee_bpm_startups.csv) DOI: 10.1109/jmems.2022.3174129 | Enriched: +20 fields | Missing (1): ['PMID'] | Title: "Evaluation of Polymer Materials for MEMS Microphones"
+    - [Row 2] (ieee_bpm_startups.csv) DOI: 10.1109/mcsoc64144.2024.00018 | Enriched: +18 fields | Missing (2): ['Funding', 'PMID'] | Title: "A Comparative Study of AI and Low-Code Platforms for SM"
+    - [Row 3] (ieee_bpm_startups.csv) DOI: 10.1109/tem.2022.3148341 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Understanding Agile Innovation Management Adoption for "
+    - [Row 4] (ieee_bpm_startups.csv) DOI: 10.1109/tem.2020.2995168 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "An Empirical Study Into the Limitations and Emerging Tr"
+    - [Row 5] (ieee_bpm_startups.csv) DOI: 10.1109/msn63567.2024.00042 | Enriched: +18 fields | Missing (2): ['Funding', 'PMID'] | Title: "LRScheduler: A Layer-aware and Resource-adaptive Contai"
+    - [Row 6] (ieee_bpm_startups.csv) DOI: 10.1109/access.2021.3049904 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Blockchain-Based Software Process Improvement (BBSPI): "
+    - [Row 7] (ieee_bpm_startups.csv) DOI: 10.1109/access.2023.3331818 | Enriched: +20 fields | Missing (1): ['PMID'] | Title: "Design and Implement Low-Cost Industry 4.0 System Using"
+    - [Row 8] (ieee_bpm_startups.csv) DOI: 10.1109/ickecs56523.2022.10060387 | Enriched: +18 fields | Missing (3): ['Funding', 'PMID', 'ISSN'] | Title: "Application of Financial Robots Based on RPA Technology"
+    - [Row 9] (ieee_bpm_startups.csv) DOI: 10.1109/aiea51086.2020.00076 | Enriched: +15 fields | Missing (3): ['Funding', 'PMID', 'ISSN'] | Title: "Research and Application of Key Technologies for Develo"
+    - [Row 10] (ieee_bpm_startups.csv) DOI: 10.1109/otcon56053.2023.10113959 | Enriched: +18 fields | Missing (3): ['Funding', 'PMID', 'ISSN'] | Title: "Adoption of Robotic Process Automation in Micro Small a"
+    - [Row 11] (ieee_bpm_startups.csv) DOI: 10.1109/access.2021.3121292 | Enriched: +20 fields | Missing (1): ['PMID'] | Title: "In-Depth Study of 3D Color-Resist Coating Process for O"
+    - [Row 12] (ieee_bpm_startups.csv) DOI: 10.1109/icaiss55157.2022.10010573 | Enriched: +18 fields | Missing (3): ['Funding', 'PMID', 'ISSN'] | Title: "Comparative Analysis on Artificial Intelligence Technol"
+    - [Row 13] (ieee_bpm_startups.csv) DOI: 10.1109/icai55857.2022.9960077 | Enriched: +19 fields | Missing (2): ['PMID', 'ISSN'] | Title: "Intelligent Robotic Process Automation for Small and Me"
+    - [Row 14] (ieee_bpm_startups.csv) DOI: 10.1109/enc53357.2021.9534827 | Enriched: +18 fields | Missing (2): ['Funding', 'PMID'] | Title: "Guide to teach Lean Startup methodology to software eng"
+    - [Row 15] (ieee_bpm_startups.csv) DOI: 10.1109/smartgridcomm57358.2023.10333887 | Enriched: +19 fields | Missing (1): ['PMID'] | Title: "Statistical Process Routing Optimization in the Product"
+    - [Row 16] (ieee_bpm_startups.csv) DOI: 10.1109/access.2020.3000248 | Enriched: +20 fields | Missing (1): ['PMID'] | Title: "Comprehensive Simulation and Redesign System for Busine"
+    - [Row 17] (ieee_bpm_startups.csv) DOI: 10.1109/telecom50385.2020.9299554 | Enriched: +15 fields | Missing (4): ['Location', 'Funding', 'PMID', 'ISSN'] | Title: "Administrative Automatic Solutions in Telecom Services"
+    - [Row 18] (acm_bpm_startups.bib) DOI: 10.1145/3530286 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "WasmAndroid: A Cross-Platform Runtime for Native Progra"
+    - [Row 19] (ieee_bpm_startups.csv) DOI: 10.1109/sepoc54972.2022.9976433 | Enriched: +17 fields | Missing (3): ['Funding', 'PMID', 'ISSN'] | Title: "Development of a network of charging stations with fran"
+    - [Row 20] (ieee_bpm_startups.csv) DOI: 10.1109/cita58204.2023.10262498 | Enriched: +18 fields | Missing (3): ['Funding', 'PMID', 'ISSN'] | Title: "Current Trend of Software Requirement Engineering Proce"
+    - [Row 21] (acm_bpm_startups.bib) DOI: 10.1145/3685235.3685240 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Facilitating Value Co-Creation Through Inter-Organizati"
+    - [Row 22] (ieee_bpm_startups.csv) DOI: 10.1109/icadeis52521.2021.9701958 | Enriched: +18 fields | Missing (3): ['Funding', 'PMID', 'ISSN'] | Title: "Scrum Best Practices Recommendation: a Media and Commun"
+    - [Row 23] (ieee_bpm_startups.csv) DOI: 10.1109/isemantic59612.2023.10295346 | Enriched: +18 fields | Missing (3): ['Funding', 'PMID', 'ISSN'] | Title: "The Role of Information Technology in Changing Business"
+    - [Row 24] (ieee_bpm_startups.csv) DOI: 10.1109/icim56520.2022.00032 | Enriched: +18 fields | Missing (3): ['Funding', 'PMID', 'ISSN'] | Title: "Model to Increase the Production Efficiency of Low-Pres"
+    - [Row 25] (ieee_bpm_startups.csv) DOI: 10.1109/icadeis52521.2021.9701962 | Enriched: +18 fields | Missing (3): ['Funding', 'PMID', 'ISSN'] | Title: "Improving the Quality of Requirements Engineering Proce"
+    - [Row 26] (acm_bpm_startups.bib) DOI: 10.1145/3649895 | Enriched: +20 fields | Missing (1): ['PMID'] | Title: "Who Should We Blame for Android App Crashes? An In-Dept"
+    - [Row 27] (acm_bpm_startups.bib) DOI: 10.1145/3447934.3447938 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "What's Next in Blockchain Research? - An Identification"
+    - [Row 28] (ieee_bpm_startups.csv) DOI: 10.1109/itqmis53292.2021.9642778 | Enriched: +18 fields | Missing (3): ['Funding', 'PMID', 'ISSN'] | Title: "Methods of Digital Transformation of Management Systems"
+    - [Row 29] (acm_bpm_startups.bib) DOI: 10.1145/3639404 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Diciclo: Flexible User-level Services for Efficient Mul"
+    - [Row 30] (ieee_bpm_startups.csv) DOI: 10.1109/itqmis51053.2020.9322934 | Enriched: +18 fields | Missing (3): ['Funding', 'PMID', 'ISSN'] | Title: "Purposeful Project and Operations Management Environmen"
+    - [Row 31] (ieee_bpm_startups.csv) DOI: 10.1109/ict4s58814.2023.00028 | Enriched: +17 fields | Missing (3): ['Funding', 'PMID', 'ISSN'] | Title: "Sustainable Digital Transformation for Rural Business -"
+    - [Row 32] (ieee_bpm_startups.csv) DOI: 10.1109/appeec61255.2024.10922562 | Enriched: +18 fields | Missing (3): ['Funding', 'PMID', 'ISSN'] | Title: "Charging-Constrained Microgrid Operation Enhancement Ba"
+    - [Row 33] (acm_bpm_startups.bib) DOI: 10.1145/3468504 | Enriched: +20 fields | Missing (1): ['PMID'] | Title: "Towards an Anatomy of Software Craftsmanship"
+    - [Row 34] (acm_bpm_startups.bib) DOI: 10.1145/3402127.3402135 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Sustainable Capacity Building in Software Engineering R"
+    - [Row 35] (acm_bpm_startups.bib) DOI: 10.1145/3631971 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Mitigating Debugger-based Attacks to Java Applications "
+    - [Row 36] (ieee_bpm_startups.csv) DOI: 10.1109/sitis57111.2022.00055 | Enriched: +18 fields | Missing (3): ['Funding', 'PMID', 'ISSN'] | Title: "Case study of digital innovation process improvement, u"
+    - [Row 37] (acm_bpm_startups.bib) DOI: 10.1145/3447245 | Enriched: +20 fields | Missing (1): ['PMID'] | Title: "When and How to Make Breaking Changes: Policies and Pra"
+    - [Row 38] (ieee_bpm_startups.csv) DOI: 10.1109/icset63729.2024.10775219 | Enriched: +17 fields | Missing (3): ['Article References', 'Funding', 'PMID'] | Title: "A Web-based Management System for Diagnostic Laboratory"
+    - [Row 39] (ieee_bpm_startups.csv) DOI: 10.1109/icot51877.2020.9468745 | Enriched: +18 fields | Missing (3): ['Funding', 'PMID', 'ISSN'] | Title: "Business Process Management for Startup in Indonesia"
+    - [Row 40] (acm_bpm_startups.bib) DOI: 10.1145/3660644 | Enriched: +20 fields | Missing (1): ['PMID'] | Title: "Governing Smart City IoT Interventions: A Complex Adapt"
+    - [Row 41] (acm_bpm_startups.bib) DOI: 10.1145/3490698 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "The dawn of crowdfarms"
+    - [Row 42] (acm_bpm_startups.bib) DOI: 10.1145/3579458 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Articulation Work and the Management of Intersubjectivi"
+    - [Row 43] (acm_bpm_startups.bib) DOI: 10.1145/3534575 | Enriched: +20 fields | Missing (1): ['PMID'] | Title: "I Want to Know Your Hand: Authentication on Commodity M"
+    - [Row 44] (ieee_bpm_startups.csv) DOI: 10.23919/mipro57284.2023.10159890 | Enriched: +17 fields | Missing (2): ['Funding', 'PMID'] | Title: "A Preliminary Survey into the Use of Business Process T"
+    - [Row 45] (acm_bpm_startups.bib) DOI: 10.1145/3610929 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Interaction Proxy Manager: Semantic Model Generation an"
+    - [Row 46] (acm_bpm_startups.bib) DOI: 10.1145/3428492 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Global Pandemic and Rapid New Product Development of Me"
+    - [Row 47] (acm_bpm_startups.bib) DOI: 10.1145/3473568 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Persistent software transactional memory in Haskell"
+    - [Row 48] (ieee_bpm_startups.csv) DOI: 10.1109/dasa63652.2024.10836485 | Enriched: +18 fields | Missing (3): ['Funding', 'PMID', 'ISSN'] | Title: "Application of Automated Information System in Personne"
+    - [Row 49] (acm_bpm_startups.bib) DOI: 10.1145/3568170 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Enhancing IoT Project Success through Agile Best Practi"
+
+  4.2. Stratified Record-Level Identifier & Tier Provenance Sample (Showing 50 of 2,943 evaluated records):
+       (Note: Direct verification URLs: https://openalex.org/works/<ID> and https://api.crossref.org/works/<DOI>)
+    * [Row 0] (ieee_bpm_startups.csv) [DOI=10.1109/access.2020.2990117 | OA=W3019920043] "Measuring and Improving Agile Processes in a Small-Size Software Developmen"
+        -> Tier 1 (OpenAlex): Matched Work W3019920043 (Web Link: https://openalex.org/works/W3019920043). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1109/access.2020.2990117 | Dates: [published-print=2020, issued=2020, created=2020-4-23] | Date Resolution: issued (2020) | Populated 2 field(s): Author, Funding
+    * [Row 1] (ieee_bpm_startups.csv) [DOI=10.1109/jmems.2022.3174129 | OA=W4285111058] "Evaluation of Polymer Materials for MEMS Microphones"
+        -> Tier 1 (OpenAlex): Matched Work W4285111058 (Web Link: https://openalex.org/works/W4285111058). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1109/jmems.2022.3174129 | Dates: [published-print=2022-8, issued=2022-8, created=2022-5-27] | Date Resolution: issued (2022-8) | Populated 1 field(s): Funding
+    * [Row 2] (ieee_bpm_startups.csv) [DOI=10.1109/mcsoc64144.2024.00018 | OA=W4406047460] "A Comparative Study of AI and Low-Code Platforms for SMEs: Insights into Mi"
+        -> Tier 1 (OpenAlex): Matched Work W4406047460 (Web Link: https://openalex.org/works/W4406047460). Populated 18 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1109/mcsoc64144.2024.00018 | Dates: [published-print=2024-12-16, issued=2024-12-16, created=2025-1-3] | Date Resolution: issued (2024-12-16) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 3] (ieee_bpm_startups.csv) [DOI=10.1109/tem.2022.3148341 | OA=W4213422474] "Understanding Agile Innovation Management Adoption for SMEs"
+        -> Tier 1 (OpenAlex): Matched Work W4213422474 (Web Link: https://openalex.org/works/W4213422474). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1109/tem.2022.3148341 | Dates: [published-print=2022-12, issued=2022-12, created=2022-2-24] | Date Resolution: issued (2022-12) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 4] (ieee_bpm_startups.csv) [DOI=10.1109/tem.2020.2995168 | OA=W3037537077] "An Empirical Study Into the Limitations and Emerging Trends of Six Sigma: F"
+        -> Tier 1 (OpenAlex): Matched Work W3037537077 (Web Link: https://openalex.org/works/W3037537077). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1109/tem.2020.2995168 | Dates: [published-print=2022-10, issued=2022-10, created=2020-6-24] | Date Resolution: issued (2022-10) | Populated 1 field(s): Author
+    * [Row 5] (ieee_bpm_startups.csv) [DOI=10.1109/msn63567.2024.00042 | OA=W4411584115] "LRScheduler: A Layer-aware and Resource-adaptive Container Scheduler in Edg"
+        -> Tier 1 (OpenAlex): Matched Work W4411584115 (Web Link: https://openalex.org/works/W4411584115). Populated 18 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1109/msn63567.2024.00042 | Dates: [published-print=2024-12-20, issued=2024-12-20, created=2025-6-24] | Date Resolution: issued (2024-12-20) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 6] (ieee_bpm_startups.csv) [DOI=10.1109/access.2021.3049904 | OA=W3120720036] "Blockchain-Based Software Process Improvement (BBSPI): An Approach for SMEs"
+        -> Tier 1 (OpenAlex): Matched Work W3120720036 (Web Link: https://openalex.org/works/W3120720036). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1109/access.2021.3049904 | Dates: [published-print=2021, issued=2021, created=2021-1-9] | Date Resolution: issued (2021) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 7] (ieee_bpm_startups.csv) [DOI=10.1109/access.2023.3331818 | OA=W4388544034] "Design and Implement Low-Cost Industry 4.0 System Using Hybrid Six Sigma Me"
+        -> Tier 1 (OpenAlex): Matched Work W4388544034 (Web Link: https://openalex.org/works/W4388544034). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1109/access.2023.3331818 | Dates: [published-print=2023, issued=2023, created=2023-11-9] | Date Resolution: issued (2023) | Populated 2 field(s): Author, Funding
+    * [Row 8] (ieee_bpm_startups.csv) [DOI=10.1109/ickecs56523.2022.10060387 | OA=W4327780927] "Application of Financial Robots Based on RPA Technology in Small and Medium"
+        -> Tier 1 (OpenAlex): Matched Work W4327780927 (Web Link: https://openalex.org/works/W4327780927). Populated 18 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1109/ickecs56523.2022.10060387 | Dates: [published-print=2022-12-28, issued=2022-12-28, created=2023-3-17] | Date Resolution: issued (2022-12-28) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 9] (ieee_bpm_startups.csv) [DOI=10.1109/aiea51086.2020.00076 | OA=W3093622758] "Research and Application of Key Technologies for Development and Integratio"
+        -> Tier 1 (OpenAlex): Matched Work W3093622758 (Web Link: https://openalex.org/works/W3093622758). Populated 15 field(s): OpenAlex ID, Title, Author, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Journal, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1109/aiea51086.2020.00076 | Dates: [published-print=2020-6, issued=2020-6, created=2020-10-13] | Date Resolution: issued (2020-6) | Populated 1 field(s): Author
+    * [Row 10] (ieee_bpm_startups.csv) [DOI=10.1109/otcon56053.2023.10113959 | OA=W4375928352 | S2=c3256348bfc7e2d5d39d23373d9f9089602a2a49] "Adoption of Robotic Process Automation in Micro Small and Medium Enterprise"
+        -> Tier 1 (OpenAlex): Matched Work W4375928352 (Web Link: https://openalex.org/works/W4375928352). Populated 18 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1109/otcon56053.2023.10113959 | Dates: [published-print=2023-2-8, issued=2023-2-8, created=2023-5-8] | Date Resolution: issued (2023-2-8) | Populated 1 field(s): Author
+        -> Tier 4 (Semantic Scholar): Paper ID c3256348bfc7e2d5d39d23373d9f9089602a2a49 (https://www.semanticscholar.org/paper/c3256348bfc7e2d5d39d23373d9f9089602a2a49) | Populated 0 field(s): None
+    * [Row 11] (ieee_bpm_startups.csv) [DOI=10.1109/access.2021.3121292 | OA=W3210791762] "In-Depth Study of 3D Color-Resist Coating Process for Optically Uniform Ima"
+        -> Tier 1 (OpenAlex): Matched Work W3210791762 (Web Link: https://openalex.org/works/W3210791762). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1109/access.2021.3121292 | Dates: [published-print=2021, issued=2021, created=2021-10-26] | Date Resolution: issued (2021) | Populated 1 field(s): Funding
+    * [Row 12] (ieee_bpm_startups.csv) [DOI=10.1109/icaiss55157.2022.10010573 | OA=W4316658674] "Comparative Analysis on Artificial Intelligence Technologies and its Applic"
+        -> Tier 1 (OpenAlex): Matched Work W4316658674 (Web Link: https://openalex.org/works/W4316658674). Populated 18 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1109/icaiss55157.2022.10010573 | Dates: [published-print=2022-11-24, issued=2022-11-24, created=2023-1-16] | Date Resolution: issued (2022-11-24) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 13] (ieee_bpm_startups.csv) [DOI=10.1109/icai55857.2022.9960077 | OA=W4310175334] "Intelligent Robotic Process Automation for Small and Medium-sized Enterpris"
+        -> Tier 1 (OpenAlex): Matched Work W4310175334 (Web Link: https://openalex.org/works/W4310175334). Populated 18 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1109/icai55857.2022.9960077 | Dates: [published-print=2022-10-6, issued=2022-10-6, created=2022-11-28] | Date Resolution: issued (2022-10-6) | Populated 1 field(s): Funding
+    * [Row 14] (ieee_bpm_startups.csv) [DOI=10.1109/enc53357.2021.9534827 | OA=W3201291560 | S2=56469b3a8ee1cf4ec76bbfec7501f3a2632284b1] "Guide to teach Lean Startup methodology to software engineering students us"
+        -> Tier 1 (OpenAlex): Matched Work W3201291560 (Web Link: https://openalex.org/works/W3201291560). Populated 18 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1109/enc53357.2021.9534827 | Dates: [published-print=2021-8-9, issued=2021-8-9, created=2021-9-13] | Date Resolution: issued (2021-8-9) | Populated 0 field(s): None (preserved earlier tier values)
+        -> Tier 4 (Semantic Scholar): Paper ID 56469b3a8ee1cf4ec76bbfec7501f3a2632284b1 (https://www.semanticscholar.org/paper/56469b3a8ee1cf4ec76bbfec7501f3a2632284b1) | Populated 1 field(s): Author
+    * [Row 15] (ieee_bpm_startups.csv) [DOI=10.1109/smartgridcomm57358.2023.10333887 | OA=W4389388537] "Statistical Process Routing Optimization in the Product Line for Industrial"
+        -> Tier 1 (OpenAlex): Matched Work W4389388537 (Web Link: https://openalex.org/works/W4389388537). Populated 18 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1109/smartgridcomm57358.2023.10333887 | Dates: [published-print=2023-10-31, issued=2023-10-31, created=2023-12-6] | Date Resolution: issued (2023-10-31) | Populated 1 field(s): Funding
+    * [Row 16] (ieee_bpm_startups.csv) [DOI=10.1109/access.2020.3000248 | OA=W3033119499] "Comprehensive Simulation and Redesign System for Business Process and Organ"
+        -> Tier 1 (OpenAlex): Matched Work W3033119499 (Web Link: https://openalex.org/works/W3033119499). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1109/access.2020.3000248 | Dates: [published-print=2020, issued=2020, created=2020-6-5] | Date Resolution: issued (2020) | Populated 1 field(s): Funding
+    * [Row 17] (ieee_bpm_startups.csv) [DOI=10.1109/telecom50385.2020.9299554 | OA=W3115595560] "Administrative Automatic Solutions in Telecom Services"
+        -> Tier 1 (OpenAlex): Matched Work W3115595560 (Web Link: https://openalex.org/works/W3115595560). Populated 15 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1109/telecom50385.2020.9299554 | Dates: [published-print=2020-10-29, issued=2020-10-29, created=2020-12-25] | Date Resolution: issued (2020-10-29) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 18] (acm_bpm_startups.bib) [DOI=10.1145/3530286 | OA=W4223913900] "WasmAndroid: A Cross-Platform Runtime for Native Programming Languages on A"
+        -> Tier 1 (OpenAlex): Matched Work W4223913900 (Web Link: https://openalex.org/works/W4223913900). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1145/3530286 | Dates: [published-online=2022-10-29, published-print=2023-1-31, issued=2022-10-29, created=2022-4-14] | Date Resolution: published-online (2022-10-29) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 19] (ieee_bpm_startups.csv) [DOI=10.1109/sepoc54972.2022.9976433 | OA=W4311921007] "Development of a network of charging stations with franchising application "
+        -> Tier 1 (OpenAlex): Matched Work W4311921007 (Web Link: https://openalex.org/works/W4311921007). Populated 17 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Journal, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1109/sepoc54972.2022.9976433 | Dates: [published-print=2022-11-12, issued=2022-11-12, created=2022-12-16] | Date Resolution: issued (2022-11-12) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 20] (ieee_bpm_startups.csv) [DOI=10.1109/cita58204.2023.10262498 | OA=W4387090429] "Current Trend of Software Requirement Engineering Process in IT Small and M"
+        -> Tier 1 (OpenAlex): Matched Work W4387090429 (Web Link: https://openalex.org/works/W4387090429). Populated 18 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1109/cita58204.2023.10262498 | Dates: [published-print=2023-8-3, issued=2023-8-3, created=2023-9-27] | Date Resolution: issued (2023-8-3) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 21] (acm_bpm_startups.bib) [DOI=10.1145/3685235.3685240 | OA=W4401175716] "Facilitating Value Co-Creation Through Inter-Organizational Information Sys"
+        -> Tier 1 (OpenAlex): Matched Work W4401175716 (Web Link: https://openalex.org/works/W4401175716). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1145/3685235.3685240 | Dates: [published-online=2024-7-31, published-print=2024-8, issued=2024-7-31, created=2024-7-31] | Date Resolution: published-online (2024-7-31) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 22] (ieee_bpm_startups.csv) [DOI=10.1109/icadeis52521.2021.9701958 | OA=W4210972977] "Scrum Best Practices Recommendation: a Media and Community Startup Case Stu"
+        -> Tier 1 (OpenAlex): Matched Work W4210972977 (Web Link: https://openalex.org/works/W4210972977). Populated 18 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1109/icadeis52521.2021.9701958 | Dates: [published-print=2021-10-13, issued=2021-10-13, created=2022-2-9] | Date Resolution: issued (2021-10-13) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 23] (ieee_bpm_startups.csv) [DOI=10.1109/isemantic59612.2023.10295346 | OA=W4388099516] "The Role of Information Technology in Changing Business Models to Increase "
+        -> Tier 1 (OpenAlex): Matched Work W4388099516 (Web Link: https://openalex.org/works/W4388099516). Populated 18 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1109/isemantic59612.2023.10295346 | Dates: [published-print=2023-9-16, issued=2023-9-16, created=2023-10-30] | Date Resolution: issued (2023-9-16) | Populated 1 field(s): Author
+    * [Row 24] (ieee_bpm_startups.csv) [DOI=10.1109/icim56520.2022.00032 | OA=W4292070845] "Model to Increase the Production Efficiency of Low-Pressure Regulators thro"
+        -> Tier 1 (OpenAlex): Matched Work W4292070845 (Web Link: https://openalex.org/works/W4292070845). Populated 18 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1109/icim56520.2022.00032 | Dates: [published-print=2022-3, issued=2022-3, created=2022-8-9] | Date Resolution: issued (2022-3) | Populated 1 field(s): Author
+    * [Row 25] (ieee_bpm_startups.csv) [DOI=10.1109/icadeis52521.2021.9701962 | OA=W4211052725] "Improving the Quality of Requirements Engineering Process in Software Devel"
+        -> Tier 1 (OpenAlex): Matched Work W4211052725 (Web Link: https://openalex.org/works/W4211052725). Populated 18 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1109/icadeis52521.2021.9701962 | Dates: [published-print=2021-10-13, issued=2021-10-13, created=2022-2-9] | Date Resolution: issued (2021-10-13) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 26] (acm_bpm_startups.bib) [DOI=10.1145/3649895 | OA=W4392294946] "Who Should We Blame for Android App Crashes? An In-Depth Study at Scale and"
+        -> Tier 1 (OpenAlex): Matched Work W4392294946 (Web Link: https://openalex.org/works/W4392294946). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1145/3649895 | Dates: [published-online=2024-4-13, published-print=2024-5-31, issued=2024-4-13, created=2024-2-29] | Date Resolution: published-online (2024-4-13) | Populated 1 field(s): Funding
+    * [Row 27] (acm_bpm_startups.bib) [DOI=10.1145/3447934.3447938 | OA=W3121665157] "What's Next in Blockchain Research? - An Identification of Key Topics Using"
+        -> Tier 1 (OpenAlex): Matched Work W3121665157 (Web Link: https://openalex.org/works/W3121665157). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1145/3447934.3447938 | Dates: [published-online=2021-1-22, published-print=2021-1-22, issued=2021-1-22, created=2021-1-23] | Date Resolution: published-online (2021-1-22) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 28] (ieee_bpm_startups.csv) [DOI=10.1109/itqmis53292.2021.9642778 | OA=W4200449784] "Methods of Digital Transformation of Management Systems"
+        -> Tier 1 (OpenAlex): Matched Work W4200449784 (Web Link: https://openalex.org/works/W4200449784). Populated 18 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1109/itqmis53292.2021.9642778 | Dates: [published-print=2021-9-6, issued=2021-9-6, created=2021-12-22] | Date Resolution: issued (2021-9-6) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 29] (acm_bpm_startups.bib) [DOI=10.1145/3639404 | OA=W4390444060] "Diciclo: Flexible User-level Services for Efficient Multitenant Isolation"
+        -> Tier 1 (OpenAlex): Matched Work W4390444060 (Web Link: https://openalex.org/works/W4390444060). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1145/3639404 | Dates: [published-online=2024-2-13, published-print=2024-5-31, issued=2024-2-13, created=2023-12-30] | Date Resolution: published-online (2024-2-13) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 30] (ieee_bpm_startups.csv) [DOI=10.1109/itqmis51053.2020.9322934 | OA=W3122114081] "Purposeful Project and Operations Management Environment for the Small-scal"
+        -> Tier 1 (OpenAlex): Matched Work W3122114081 (Web Link: https://openalex.org/works/W3122114081). Populated 18 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1109/itqmis51053.2020.9322934 | Dates: [published-print=2020-9-7, issued=2020-9-7, created=2021-1-21] | Date Resolution: issued (2020-9-7) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 31] (ieee_bpm_startups.csv) [DOI=10.1109/ict4s58814.2023.00028 | OA=W4388193365] "Sustainable Digital Transformation for Rural Business - A Case Study of a N"
+        -> Tier 1 (OpenAlex): Matched Work W4388193365 (Web Link: https://openalex.org/works/W4388193365). Populated 17 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Journal, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1109/ict4s58814.2023.00028 | Dates: [published-print=2023-6-5, issued=2023-6-5, created=2023-10-27] | Date Resolution: issued (2023-6-5) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 32] (ieee_bpm_startups.csv) [DOI=10.1109/appeec61255.2024.10922562 | OA=W4408795360] "Charging-Constrained Microgrid Operation Enhancement Based on Uncertain Dem"
+        -> Tier 1 (OpenAlex): Matched Work W4408795360 (Web Link: https://openalex.org/works/W4408795360). Populated 18 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1109/appeec61255.2024.10922562 | Dates: [published-print=2024-10-25, issued=2024-10-25, created=2025-3-24] | Date Resolution: issued (2024-10-25) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 33] (acm_bpm_startups.bib) [DOI=10.1145/3468504 | OA=W3204576109] "Towards an Anatomy of Software Craftsmanship"
+        -> Tier 1 (OpenAlex): Matched Work W3204576109 (Web Link: https://openalex.org/works/W3204576109). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1145/3468504 | Dates: [published-online=2021-9-28, published-print=2022-1-31, issued=2021-9-28, created=2021-9-28] | Date Resolution: published-online (2021-9-28) | Populated 1 field(s): Funding
+    * [Row 34] (acm_bpm_startups.bib) [DOI=10.1145/3402127.3402135 | OA=W3041982997] "Sustainable Capacity Building in Software Engineering Research in Africa: T"
+        -> Tier 1 (OpenAlex): Matched Work W3041982997 (Web Link: https://openalex.org/works/W3041982997). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1145/3402127.3402135 | Dates: [published-online=2020-7-9, published-print=2020-7-9, issued=2020-7-9, created=2020-7-9] | Date Resolution: published-online (2020-7-9) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 35] (acm_bpm_startups.bib) [DOI=10.1145/3631971 | OA=W4391222181] "Mitigating Debugger-based Attacks to Java Applications with Self-debugging"
+        -> Tier 1 (OpenAlex): Matched Work W4391222181 (Web Link: https://openalex.org/works/W4391222181). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1145/3631971 | Dates: [published-online=2024-4-18, published-print=2024-5-31, issued=2024-4-18, created=2024-1-25] | Date Resolution: published-online (2024-4-18) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 36] (ieee_bpm_startups.csv) [DOI=10.1109/sitis57111.2022.00055 | OA=W4364305675] "Case study of digital innovation process improvement, using BPMN, case-base"
+        -> Tier 1 (OpenAlex): Matched Work W4364305675 (Web Link: https://openalex.org/works/W4364305675). Populated 18 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1109/sitis57111.2022.00055 | Dates: [published-print=2022-10, issued=2022-10, created=2023-4-10] | Date Resolution: issued (2022-10) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 37] (acm_bpm_startups.bib) [DOI=10.1145/3447245 | OA=W3184420437] "When and How to Make Breaking Changes: Policies and Practices in 18 Open So"
+        -> Tier 1 (OpenAlex): Matched Work W3184420437 (Web Link: https://openalex.org/works/W3184420437). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1145/3447245 | Dates: [published-online=2021-7-23, published-print=2021-10-31, issued=2021-7-23, created=2021-7-23] | Date Resolution: published-online (2021-7-23) | Populated 1 field(s): Funding
+    * [Row 38] (ieee_bpm_startups.csv) [DOI=10.1109/icset63729.2024.10775219 | OA=W4406264432] "A Web-based Management System for Diagnostic Laboratory with Business Proce"
+        -> Tier 1 (OpenAlex): Matched Work W4406264432 (Web Link: https://openalex.org/works/W4406264432). Populated 17 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Publication Year, Times Cited, Publisher, Journal, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1109/icset63729.2024.10775219 | Dates: [published-print=2024-10-2, issued=2024-10-2, created=2025-1-10] | Date Resolution: issued (2024-10-2) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 39] (ieee_bpm_startups.csv) [DOI=10.1109/icot51877.2020.9468745 | OA=W3177659651] "Business Process Management for Startup in Indonesia"
+        -> Tier 1 (OpenAlex): Matched Work W3177659651 (Web Link: https://openalex.org/works/W3177659651). Populated 18 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1109/icot51877.2020.9468745 | Dates: [published-print=2020-12-18, issued=2020-12-18, created=2021-7-7] | Date Resolution: issued (2020-12-18) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 40] (acm_bpm_startups.bib) [DOI=10.1145/3660644 | OA=W4395038408] "Governing Smart City IoT Interventions: A Complex Adaptive Systems Perspect"
+        -> Tier 1 (OpenAlex): Matched Work W4395038408 (Web Link: https://openalex.org/works/W4395038408). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1145/3660644 | Dates: [published-online=2024-9-13, published-print=2024-9-30, issued=2024-9-13, created=2024-4-23] | Date Resolution: published-online (2024-9-13) | Populated 1 field(s): Funding
+    * [Row 41] (acm_bpm_startups.bib) [DOI=10.1145/3490698 | OA=W4286432942] "The dawn of crowdfarms"
+        -> Tier 1 (OpenAlex): Matched Work W4286432942 (Web Link: https://openalex.org/works/W4286432942). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1145/3490698 | Dates: [published-online=2022-7-21, published-print=2022-8, issued=2022-7-21, created=2022-7-21] | Date Resolution: published-online (2022-7-21) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 42] (acm_bpm_startups.bib) [DOI=10.1145/3579458 | OA=W4365999075] "Articulation Work and the Management of Intersubjectivity Disjunctures in O"
+        -> Tier 1 (OpenAlex): Matched Work W4365999075 (Web Link: https://openalex.org/works/W4365999075). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1145/3579458 | Dates: [published-online=2023-4-16, published-print=2023-4-14, issued=2023-4-14, created=2023-4-16] | Date Resolution: published-online (2023-4-16) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 43] (acm_bpm_startups.bib) [DOI=10.1145/3534575 | OA=W4284895866] "I Want to Know Your Hand: Authentication on Commodity Mobile Phones Based o"
+        -> Tier 1 (OpenAlex): Matched Work W4284895866 (Web Link: https://openalex.org/works/W4284895866). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1145/3534575 | Dates: [published-online=2022-7-7, published-print=2022-7-4, issued=2022-7-4, created=2022-7-7] | Date Resolution: published-online (2022-7-7) | Populated 1 field(s): Funding
+    * [Row 44] (ieee_bpm_startups.csv) [DOI=10.23919/mipro57284.2023.10159890 | OA=W4382562419] "A Preliminary Survey into the Use of Business Process Tools in Croatian Com"
+        -> Tier 1 (OpenAlex): Matched Work W4382562419 (Web Link: https://openalex.org/works/W4382562419). Populated 17 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Journal, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.23919/mipro57284.2023.10159890 | Dates: [published-print=2023-5-22, issued=2023-5-22, created=2023-6-29] | Date Resolution: issued (2023-5-22) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 45] (acm_bpm_startups.bib) [DOI=10.1145/3610929 | OA=W4387087669] "Interaction Proxy Manager: Semantic Model Generation and Run-time Support f"
+        -> Tier 1 (OpenAlex): Matched Work W4387087669 (Web Link: https://openalex.org/works/W4387087669). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1145/3610929 | Dates: [published-online=2023-9-27, published-print=2023-9-27, issued=2023-9-27, created=2023-9-27] | Date Resolution: published-online (2023-9-27) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 46] (acm_bpm_startups.bib) [DOI=10.1145/3428492 | OA=W3096596120] "Global Pandemic and Rapid New Product Development of Medical Products"
+        -> Tier 1 (OpenAlex): Matched Work W3096596120 (Web Link: https://openalex.org/works/W3096596120). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1145/3428492 | Dates: [published-online=2020-12-30, published-print=2021-4-30, issued=2020-12-30, created=2020-11-6] | Date Resolution: published-online (2020-12-30) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 47] (acm_bpm_startups.bib) [DOI=10.1145/3473568 | OA=W3195212277] "Persistent software transactional memory in Haskell"
+        -> Tier 1 (OpenAlex): Matched Work W3195212277 (Web Link: https://openalex.org/works/W3195212277). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1145/3473568 | Dates: [published-online=2021-8-19, published-print=2021-8-22, issued=2021-8-19, created=2021-8-19] | Date Resolution: published-online (2021-8-19) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 48] (ieee_bpm_startups.csv) [DOI=10.1109/dasa63652.2024.10836485 | OA=W4406523616] "Application of Automated Information System in Personnel Records Management"
+        -> Tier 1 (OpenAlex): Matched Work W4406523616 (Web Link: https://openalex.org/works/W4406523616). Populated 18 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1109/dasa63652.2024.10836485 | Dates: [published-print=2024-12-11, issued=2024-12-11, created=2025-1-17] | Date Resolution: issued (2024-12-11) | Populated 1 field(s): Author
+    * [Row 49] (acm_bpm_startups.bib) [DOI=10.1145/3568170 | OA=W4307366260] "Enhancing IoT Project Success through Agile Best Practices"
+        -> Tier 1 (OpenAlex): Matched Work W4307366260 (Web Link: https://openalex.org/works/W4307366260). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1145/3568170 | Dates: [published-online=2023-2-23, published-print=2023-2-28, issued=2023-2-23, created=2022-10-27] | Date Resolution: published-online (2023-2-23) | Populated 0 field(s): None (preserved earlier tier values)
+========================================================================================
+END OF AUDIT LOG [MOD-02-CASCADED-ENRICHMENT] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

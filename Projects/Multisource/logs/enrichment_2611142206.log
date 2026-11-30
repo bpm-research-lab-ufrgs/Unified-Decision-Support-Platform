@@ -1,0 +1,261 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — 5-TIER CASCADED BIBLIOMETRIC METADATA ENRICHMENT
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : MOD-02-CASCADED-ENRICHMENT
+  Active Project        : Multisource (Projects/Multisource/)
+  Timestamp (ISO-8601)  : 2026-11-14 22:06:54
+  Wall-Clock Latency    : 4 minutes 8 seconds (248.038 s)
+  Corpus Transformation : 56,059 in -> 56,059 out (Delta: +0 records)
+  Global Focus Mode     : Inactive (Full Dataset)
+  Git Commit Hash       : f16fb36
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB total (0.7 GB avail)
+  Core Dependencies     : pandas==2.2.2, numpy==2.0.1, streamlit==1.64.0, scikit-learn==1.7.1, bertopic==0.17.4, sentence-transformers==5.7.0
+  Deterministic Model   : all-MiniLM-L6-v2 (384-dim dense semantic embeddings)
+  Execution Window      : 2026-11-14 22:02:46 -> 2026-11-14 22:06:54
+  Records Evaluated     : 21,958 / 56,059
+  Effective Throughput  : 88.53 records/s (11.3 ms/record)
+  Overall Hit Rate      : 10,463 / 21,958 (47.7%)
+  Post-Enrich Dedup     : 0 duplicate records consolidated
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  Fuzzy Record-Linkage Acceptance : composite title+author+year confidence >= 0.82 (or >= 0.78 with author overlap and title_sim >= 0.76); Ratcliff-Obershelp title similarity (Christen, 2012; Visser et al., 2021)
+  Phase 0 Discovery Workers       : 8 concurrent threads (PMID Batch [OpenAlex+PubMed] -> Crossref -> OpenAlex -> PubMed -> S2)
+  Tier 1 OpenAlex Batch Size      : 50 DOIs per single HTTP filter request (4 concurrent batches)
+  Tier 3 PubMed eFetch Batch      : 100 PMIDs per XML request
+  Tier 4 Semantic Scholar Batch   : 500 DOIs per batch request
+  Ultimate Author Resolution      : False
+  Requested Target Fields         : 1 fields (Author)
+  Source Files in Cluster         : 18 files ({'scopus10k2_part2.bib': 4828, 'scopus10k2_part1.bib': 4814, 'ebsco_records_part2.csv': 5000, 'ebsco_records_part1.csv': 5000, 'doaj10k.csv': 10000, 'scopus10k3.csv': 10, 'scopus10k1.ris': 10, 'acm233k.bib': 998, 'pubmed10k.csv': 10000, 'scielo2k.ris': 2086, 'IEEEXplore1K.csv': 998, 'PsycNET_Export675.ris': 675, 'ERIC2026-11-08_17.45.54.nbib': 200, 'ERIC2026-11-08_17.45.47.nbib': 200, 'ERIC2026-11-08_17.45.41.nbib': 200, 'ERIC2026-11-08_17.45.35.nbib': 200, 'ERIC2026-11-08_17.45.26.nbib': 200, 'doaj13k.csv': 13584})
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  3.1. DOI Identification & Multi-Engine Discovery Summary:
+    - DOIs Present at Ingestion            :  43,035 / 56,059 (76.8%)
+    - Missing DOI Records Investigated     :  13,024
+    - DOIs Discovered in Phase 0           :       0 (0.0% hit rate)
+        * via Crossref Works Search        :       0
+        * via OpenAlex BM25 Search         :       0
+        * via PubMed eSearch/eFetch        :       0
+        * via Semantic Scholar Match       :       0
+        * via PubMed PMID Batch            :       0
+    - DOIs Discovered in Tiers 1.5 / 5     :       0
+    - FINAL DOIS INDEXED POST-ENRICHMENT   :  43,035 / 56,059 (76.8% coverage)
+
+  3.2. Tier-by-Tier Waterfall Resolution & Field Population:
+    - Fully Enriched (100% target fields)  :   3,917 (17.8%)
+    - Partially Enriched (+ >=1 field)     :   6,546 (29.8%)
+    - Unresolved (0 new fields found)      :  11,495 (52.3%)
+    - TIER 1 (OpenAlex Batch API)          :   8,577 / 8,934 resolved | 10,606 field values -> {'OpenAlex ID': 8577, 'Author': 2029}
+    - TIER 2 (Crossref REST API)           :       0 / 6,984 resolved | 0 field values -> {}
+    - TIER 3 (PubMed Entrez API)           :       0 / 0 resolved | 0 field values -> {}
+    - TIER 4 (Semantic Scholar API)        :       0 / 0 resolved | 0 field values -> {}
+    - TIER 5 (OpenAlex Fuzzy Title Search) :       0 / 0 resolved | 0 field values -> {}
+    - Post-Enrichment Heuristic Deductions : Affiliations=0, Country=0, Language=0
+
+  3.2.1. Cascaded Architectural Timing & Tier Latency Profiling:
+    - Phase 0 (Concurrent Multi-Engine DOI Discovery) :   22.17 s (  8.9%)
+    - Tier 1  (OpenAlex Batch API - 50 DOIs/chunk)    :   71.05 s ( 28.6%)
+    - Tier 2  (Crossref REST Fallback API)            :    0.88 s (  0.4%)
+    - Tier 3  (PubMed Entrez XML Batch Engine)        :    0.01 s (  0.0%)
+    - Tier 4  (Semantic Scholar Graph API)            :    0.14 s (  0.1%)
+    - Tier 5  (Residual OpenAlex Fuzzy Title Search)  :    0.02 s (  0.0%)
+    - Post-Enrichment (Heuristics & Deduplication)    :  113.99 s ( 46.0%)
+    - Pipeline Overhead & Data Marshalling            :   39.77 s ( 16.0%)
+    - Total Cascaded Pipeline Execution Time          :  248.04 s (100.0%)
+
+  3.3. Canonical 25-Column Completeness Matrix (Before vs. After Enrichment):
+    # | Canonical Column           |      Before (N, %) |       After (N, %) | Net Gain (Records) |  Delta (%)
+  -------------------------------------------------------------------------------------------------------
+    1 | Author                     |    38,008 ( 67.8%) |    38,018 ( 67.8%) |                +10 |      +0.0%
+    2 | Title                      |    56,059 (100.0%) |    56,059 (100.0%) |                 +0 |      +0.0%
+    3 | OpenAlex ID                |    42,102 ( 75.1%) |    42,157 ( 75.2%) |                +55 |      +0.1%
+    4 | Abstract                   |    37,160 ( 66.3%) |    37,160 ( 66.3%) |                 +0 |      +0.0%
+    5 | Article References         |    30,566 ( 54.5%) |    30,566 ( 54.5%) |                 +0 |      +0.0%
+    6 | Times Cited                |    42,723 ( 76.2%) |    42,723 ( 76.2%) |                 +0 |      +0.0%
+    7 | Publication Year           |    44,947 ( 80.2%) |    44,947 ( 80.2%) |                 +0 |      +0.0%
+    8 | DOI                        |    43,035 ( 76.8%) |    43,035 ( 76.8%) |                 +0 |      +0.0%
+    9 | PMID                       |    18,746 ( 33.4%) |    18,746 ( 33.4%) |                 +0 |      +0.0%
+   10 | Publisher                  |    55,631 ( 99.2%) |    55,631 ( 99.2%) |                 +0 |      +0.0%
+   11 | Keywords                   |    55,924 ( 99.8%) |    55,924 ( 99.8%) |                 +0 |      +0.0%
+   12 | Affiliations               |    32,767 ( 58.5%) |    32,767 ( 58.5%) |                 +0 |      +0.0%
+   13 | Country                    |    52,675 ( 94.0%) |    52,675 ( 94.0%) |                 +0 |      +0.0%
+   14 | Document Type              |    44,587 ( 79.5%) |    44,587 ( 79.5%) |                 +0 |      +0.0%
+   15 | Language                   |    46,542 ( 83.0%) |    46,542 ( 83.0%) |                 +0 |      +0.0%
+   16 | Open Access                |    42,316 ( 75.5%) |    42,316 ( 75.5%) |                 +0 |      +0.0%
+   17 | Funding                    |     7,914 ( 14.1%) |     7,914 ( 14.1%) |                 +0 |      +0.0%
+   18 | Concepts                   |    41,876 ( 74.7%) |    41,876 ( 74.7%) |                 +0 |      +0.0%
+   19 | Journal                    |    43,998 ( 78.5%) |    43,998 ( 78.5%) |                 +0 |      +0.0%
+   20 | Location                   |    41,310 ( 73.7%) |    41,310 ( 73.7%) |                 +0 |      +0.0%
+   21 | Address                    |    32,597 ( 58.1%) |    32,597 ( 58.1%) |                 +0 |      +0.0%
+   22 | Volume                     |    20,383 ( 36.4%) |    20,383 ( 36.4%) |                 +0 |      +0.0%
+   23 | Issue                      |    13,287 ( 23.7%) |    13,287 ( 23.7%) |                 +0 |      +0.0%
+   24 | Pages                      |    17,032 ( 30.4%) |    17,032 ( 30.4%) |                 +0 |      +0.0%
+   25 | ISSN                       |    52,455 ( 93.6%) |    52,455 ( 93.6%) |                 +0 |      +0.0%
+----------------------------------------------------------------------------------------
+[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]
+  4.1. Unresolved / Partially Missing Target Fields (18,041 / 21,958 records):
+  (Showing stratified sample of 50 out of 18,041 records with remaining missing fields)
+    - [Row 261] (doaj13k.csv) DOI: 10.19087/jveteriner | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Jurnal Veteriner"
+    - [Row 395] (doaj13k.csv) DOI: 10.1088/issn.1748-9326 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Environmental Research Letters"
+    - [Row 406] (doaj13k.csv) DOI: 10.1088/issn.1538-4357 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "The Astrophysical Journal Letters"
+    - [Row 448] (doaj13k.csv) DOI: 10.1038/41522.2055-5008 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "npj Biofilms and Microbiomes"
+    - [Row 523] (doaj13k.csv) DOI: 10.1038/ng.3140 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Human Genome Variation"
+    - [Row 645] (doaj13k.csv) DOI: 10.3109/0142159x.2015.1084468 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "MedEdPublish"
+    - [Row 684] (doaj13k.csv) DOI: 10.1038/41537.2334-265x | Enriched: +1 fields | Missing (1): ['Author'] | Title: "npj Schizophrenia"
+    - [Row 717] (doaj13k.csv) DOI: 10.1088/issn.2053-1591 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Materials Research Express"
+    - [Row 734] (doaj13k.csv) DOI: 10.1007/10195.1590-9999 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Journal of Orthopaedics and Traumatology"
+    - [Row 740] (doaj13k.csv) DOI: 10.1201/9780203009222.ch1 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Electrical and Computer Engineering"
+    - [Row 742] (doaj13k.csv) DOI: 10.7454/psr | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Pharmaceutical Sciences and Research"
+    - [Row 747] (doaj13k.csv) DOI: 10.1038/41524.2057-3960 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "npj Computational Materials"
+    - [Row 762] (doaj13k.csv) DOI: 10.1002/(issn)2055-2238 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Obesity Science & Practice"
+    - [Row 768] (doaj13k.csv) DOI: 10.1038/41528.2397-4621 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "npj Flexible Electronics"
+    - [Row 770] (doaj13k.csv) DOI: 10.1038/41540.2056-7189 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "npj Systems Biology and Applications"
+    - [Row 771] (doaj13k.csv) DOI: 10.36773/1818-1212-2020-121-3 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Вестник Брестского государственного технического универ"
+    - [Row 779] (doaj13k.csv) DOI: 10.1007/12576.1880-6562 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "The Journal of Physiological Sciences"
+    - [Row 801] (doaj13k.csv) DOI: 10.1515/ci-2018-0217 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Chemistry Teacher International"
+    - [Row 810] (doaj10k.csv) DOI: 10.1038/41514.2056-3973 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "npj Aging and Mechanisms of Disease"
+    - [Row 829] (doaj10k.csv) DOI: 10.15420/icr | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Interventional Cardiology: Reviews, Research, Resources"
+    - [Row 847] (doaj10k.csv) DOI: 10.1039/2516-0230/2018 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Nanoscale Advances"
+    - [Row 848] (doaj13k.csv) DOI: 10.1038/41377.2047-7538 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Light: Science & Applications"
+    - [Row 851] (doaj10k.csv) DOI: 10.34306/att | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Aptisi Transactions on Technopreneurship (ATT)"
+    - [Row 853] (doaj13k.csv) DOI: 10.1007/978-3-7091-3449-8 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Global Infectious Diseases: Prevention, Control, and Er"
+    - [Row 867] (doaj10k.csv) DOI: 10.1159/issn.2296-9705 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Case Reports in Nephrology and Dialysis"
+    - [Row 872] (doaj13k.csv) DOI: 10.1038/41746.2398-6352 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "npj Digital Medicine"
+    - [Row 883] (doaj13k.csv) DOI: 10.51271/jdse | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Journal of Dental Sciences and Education"
+    - [Row 889] (doaj13k.csv) DOI: 10.17061/phrp | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Public Health Research & Practice"
+    - [Row 902] (doaj13k.csv) DOI: 10.1002/(issn)2642-2514 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Precision Medical Sciences"
+    - [Row 907] (doaj13k.csv) DOI: 10.1155/emi | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Emergency Medicine International"
+    - [Row 910] (doaj10k.csv) DOI: 10.15420/aer | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Arrhythmia & Electrophysiology Review"
+    - [Row 924] (doaj10k.csv) DOI: 10.35366/108022 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "7. Cirugía cardiovascular"
+    - [Row 927] (doaj13k.csv) DOI: 10.1038/41538.2396-8370 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "npj Science of Food"
+    - [Row 944] (doaj13k.csv) DOI: 10.1038/41545.2059-7037 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "npj Clean Water"
+    - [Row 979] (doaj13k.csv) DOI: 10.1038/41523.2374-4677 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "npj Breast Cancer"
+    - [Row 983] (doaj13k.csv) DOI: 10.1038/41539.2056-7936 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "npj Science of Learning"
+    - [Row 989] (doaj10k.csv) DOI: 10.1002/ehf2.12010 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "ESC Heart Failure"
+    - [Row 1004] (doaj10k.csv) DOI: 10.15460/auue | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Afrika und ܁bersee"
+    - [Row 1016] (doaj10k.csv) DOI: 10.1038/41541.2059-0105 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "npj Vaccines"
+    - [Row 1021] (doaj10k.csv) DOI: 10.23865/up | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Nordisk tidsskrift for utdanning og praksis"
+    - [Row 1026] (doaj13k.csv) DOI: 10.1016/j.gaceta.2013.04.005 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "GACETA SANITARIA"
+    - [Row 1054] (doaj13k.csv) DOI: 10.52338/aou | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Annals of Urology"
+    - [Row 1070] (doaj13k.csv) DOI: 10.1007/13213.1869-2044 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Annals of Microbiology"
+    - [Row 1072] (doaj13k.csv) DOI: 10.1142/9789811250378_0003 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "MOLECULAR BIOLOGY AND EVOLUTION"
+    - [Row 1084] (doaj10k.csv) DOI: 10.1007/13638.1687-1499 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "EURASIP Journal on Wireless Communications and Networki"
+    - [Row 1087] (doaj13k.csv) DOI: 10.1109/tnsre.7333 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "IEEE Transactions on Neural Systems and Rehabilitation "
+    - [Row 1095] (doaj13k.csv) DOI: 10.1016/j.wem.2014.03.005 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "European Journal Of Sport Science: The Influence of Wea"
+    - [Row 1096] (doaj13k.csv) DOI: 10.1002/(issn)1758-2652 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Journal of the International AIDS Society"
+    - [Row 1097] (doaj13k.csv) DOI: 10.1093/ia/42.2.359 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Latin American Research Review"
+    - [Row 1098] (doaj10k.csv) DOI: 10.31887/dcns | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Dialogues in Clinical Neuroscience"
+
+  4.2. Stratified Record-Level Identifier & Tier Provenance Sample (Showing 50 of 21,958 evaluated records):
+       (Note: Direct verification URLs: https://openalex.org/works/<ID> and https://api.crossref.org/works/<DOI>)
+    * [Row 8] (doaj10k.csv) [DOI=10.1038/s41467-025-58492-0 | OA=W4409412903 | PMID=40229265] "Engineering biology applications for environmental solutions: potential and"
+        -> Tier 1 (OpenAlex): Matched Work W4409412903 (Web Link: https://openalex.org/works/W4409412903). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 25] (doaj13k.csv) [DOI=10.1016/s0140-6736(10)61888-0 | OA=W1990064061 | PMID=21227499] "Human resources for health in India"
+        -> Tier 1 (OpenAlex): Matched Work W1990064061 (Web Link: https://openalex.org/works/W1990064061). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 29] (doaj13k.csv) [DOI=10.1038/41612.2397-3722 | OA=W4243719504] "npj Climate and Atmospheric Science"
+        -> Tier 1 (OpenAlex): Matched Work W4243719504 (Web Link: https://openalex.org/works/W4243719504). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 30] (doaj13k.csv) [DOI=10.1007/s10559-017-9984-9 | OA=W2768758104] "Cyber-Physical Systems"
+        -> Tier 1 (OpenAlex): Matched Work W2768758104 (Web Link: https://openalex.org/works/W2768758104). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 38] (doaj13k.csv) [DOI=10.1136/bmj.321.7265.882 | OA=W2064997807 | PMID=11021871] "Recent advances: Rheumatology"
+        -> Tier 1 (OpenAlex): Matched Work W2064997807 (Web Link: https://openalex.org/works/W2064997807). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 55] (doaj13k.csv) [DOI=10.1001/jama.280.11.961 | OA=W4244942583 | PMID=9749469] "General Psychiatry"
+        -> Tier 1 (OpenAlex): Matched Work W4244942583 (Web Link: https://openalex.org/works/W4244942583). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 60] (doaj13k.csv) [DOI=10.1080/09674845.2021.1982279 | OA=W3216617540 | PMID=34850663] "British Journal of Biomedical Science in 2021. What have we learned?"
+        -> Tier 1 (OpenAlex): Matched Work W3216617540 (Web Link: https://openalex.org/works/W3216617540). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 95] (doaj13k.csv) [DOI=10.1088/2632-2153/ab6d5d | OA=W3004785580] "Introducing Machine Learning: Science and Technology"
+        -> Tier 1 (OpenAlex): Matched Work W3004785580 (Web Link: https://openalex.org/works/W3004785580). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 96] (doaj13k.csv) [DOI=10.2172/1436627 | OA=W1530655713] "Deep Underground Science and Engineering Laboratory - Preliminary Design Re"
+        -> Tier 1 (OpenAlex): Matched Work W1530655713 (Web Link: https://openalex.org/works/W1530655713). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 136] (doaj10k.csv) [DOI=10.21294/1814-4861-2018-17-3-88-93 | OA=W3003166067] "POLYMIXIN IN ONCOLOGY CLINICAL PRACTICE"
+        -> Tier 1 (OpenAlex): Matched Work W3003166067 (Web Link: https://openalex.org/works/W3003166067). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 182] (doaj10k.csv) [DOI=10.9789/2175-5361 | OA=W2287213645] "Revista de Pesquisa Cuidado é Fundamental Online"
+        -> Tier 1 (OpenAlex): Matched Work W2287213645 (Web Link: https://openalex.org/works/W2287213645). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 217] (doaj13k.csv) [DOI=10.1039/2634-3606/2021 | OA=W4241957700] "Environmental Science: Atmospheres"
+        -> Tier 1 (OpenAlex): Matched Work W4241957700 (Web Link: https://openalex.org/works/W4241957700). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 236] (doaj10k.csv) [DOI=10.14639/0392-100x-749 | OA=W3152624424 | PMID=27958597] "ACTA OTORHINOLARYNGOLOGICA ITALICA"
+        -> Tier 1 (OpenAlex): Matched Work W3152624424 (Web Link: https://openalex.org/works/W3152624424). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 257] (doaj13k.csv) [DOI=10.4018/978-1-60566-022-6.ch025 | OA=W1954794674] "Nanoethics: The Role of News Media in Shaping Debate"
+        -> Tier 1 (OpenAlex): Matched Work W1954794674 (Web Link: https://openalex.org/works/W1954794674). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 261] (doaj13k.csv) [DOI=10.19087/jveteriner | OA=W4240454567] "Jurnal Veteriner"
+        -> Tier 1 (OpenAlex): Matched Work W4240454567 (Web Link: https://openalex.org/works/W4240454567). Populated 1 field(s): OpenAlex ID
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.19087/jveteriner | Dates: [created=2025-2-21] | Date Resolution: created (2025-2-21) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 292] (doaj13k.csv) [DOI=10.1016/j.adengl.2014.07.003 | OA=W2007500475 | PMID=24704189] "Actas Dermo-Sifiliográficas on Facebook"
+        -> Tier 1 (OpenAlex): Matched Work W2007500475 (Web Link: https://openalex.org/works/W2007500475). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 355] (doaj13k.csv) [DOI=10.1007/s001200050393 | OA=W2418637035 | PMID=11045050] "Aging Male"
+        -> Tier 1 (OpenAlex): Matched Work W2418637035 (Web Link: https://openalex.org/works/W2418637035). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 364] (doaj13k.csv) [DOI=10.1046/j.1468-4004.2000.00231.x | OA=W4240570560] "Space weather"
+        -> Tier 1 (OpenAlex): Matched Work W4240570560 (Web Link: https://openalex.org/works/W4240570560). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 387] (doaj10k.csv) [DOI=10.1109/baltic.2004.7296847 | OA=W1958518495] "Community development in petroleum exploration"
+        -> Tier 1 (OpenAlex): Matched Work W1958518495 (Web Link: https://openalex.org/works/W1958518495). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 391] (doaj10k.csv) [DOI=10.22141/2224-0586.5.92.2011.143257 | OA=W2899921455] "Медицина неотложных состояний: формирование клинического мышления на базе O"
+        -> Tier 1 (OpenAlex): Matched Work W2899921455 (Web Link: https://openalex.org/works/W2899921455). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 394] (doaj13k.csv) [DOI=10.1007/978-1-4613-2719-6 | OA=W1506020877] "Research Advances in Alcohol and Drug Problems"
+        -> Tier 1 (OpenAlex): Matched Work W1506020877 (Web Link: https://openalex.org/works/W1506020877). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 395] (doaj13k.csv) [DOI=10.1088/issn.1748-9326 | OA=W4230211951] "Environmental Research Letters"
+        -> Tier 1 (OpenAlex): Matched Work W4230211951 (Web Link: https://openalex.org/works/W4230211951). Populated 1 field(s): OpenAlex ID
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1088/issn.1748-9326 | Dates: [created=2020-12-30] | Date Resolution: created (2020-12-30) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 405] (doaj13k.csv) [DOI=10.1002/9781118398814 | OA=W1492553509] "Integrative Organismal Biology"
+        -> Tier 1 (OpenAlex): Matched Work W1492553509 (Web Link: https://openalex.org/works/W1492553509). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 406] (doaj13k.csv) [DOI=10.1088/issn.1538-4357 | OA=W4235099459] "The Astrophysical Journal Letters"
+        -> Tier 1 (OpenAlex): Matched Work W4235099459 (Web Link: https://openalex.org/works/W4235099459). Populated 1 field(s): OpenAlex ID
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1088/issn.1538-4357 | Dates: [created=2020-11-6] | Date Resolution: created (2020-11-6) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 419] (doaj13k.csv) [DOI=10.1201/9781420033786 | OA=W1665981407] "Nuclear Fusion"
+        -> Tier 1 (OpenAlex): Matched Work W1665981407 (Web Link: https://openalex.org/works/W1665981407). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 421] (doaj13k.csv) [DOI=10.3989/cyv | OA=W4239742400] "Boletín de la Sociedad Española de Cerámica y Vidrio"
+        -> Tier 1 (OpenAlex): Matched Work W4239742400 (Web Link: https://openalex.org/works/W4239742400). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 427] (doaj10k.csv) [DOI=10.4103/02564602.10876577 | OA=W1508081257] "Nano-materials: Science of bottom-up and top-down"
+        -> Tier 1 (OpenAlex): Matched Work W1508081257 (Web Link: https://openalex.org/works/W1508081257). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 433] (doaj13k.csv) [DOI=10.1007/978-94-009-4151-9 | OA=W2482370853] "Experimental and Clinical Hepatology"
+        -> Tier 1 (OpenAlex): Matched Work W2482370853 (Web Link: https://openalex.org/works/W2482370853). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 444] (doaj13k.csv) [DOI=10.1680/ensu.2005.158.1.41 | OA=W4231443416] "Sustainable buildings"
+        -> Tier 1 (OpenAlex): Matched Work W4231443416 (Web Link: https://openalex.org/works/W4231443416). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 446] (doaj13k.csv) [DOI=10.1145/1164717.1164771 | OA=W2081833475] "TECA: a topology and energy control algorithm for wireless sensor networks"
+        -> Tier 1 (OpenAlex): Matched Work W2081833475 (Web Link: https://openalex.org/works/W2081833475). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 448] (doaj13k.csv) [DOI=10.1038/41522.2055-5008 | OA=W4241071354] "npj Biofilms and Microbiomes"
+        -> Tier 1 (OpenAlex): Matched Work W4241071354 (Web Link: https://openalex.org/works/W4241071354). Populated 1 field(s): OpenAlex ID
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1038/41522.2055-5008 | Dates: [created=2019-7-18] | Date Resolution: created (2019-7-18) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 450] (doaj13k.csv) [DOI=10.1107/s0108767308094567 | OA=W4238755808] "Journal of Synchrotron Radiation"
+        -> Tier 1 (OpenAlex): Matched Work W4238755808 (Web Link: https://openalex.org/works/W4238755808). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 472] (doaj13k.csv) [DOI=10.1080/0020739770080410 | OA=W2043705599] "Applied mathematics and statistics"
+        -> Tier 1 (OpenAlex): Matched Work W2043705599 (Web Link: https://openalex.org/works/W2043705599). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 493] (doaj13k.csv) [DOI=10.15407/biotech | OA=W4253337375] "Biotechnologia Acta"
+        -> Tier 1 (OpenAlex): Matched Work W4253337375 (Web Link: https://openalex.org/works/W4253337375). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 498] (doaj10k.csv) [DOI=10.1016/s0301-679x(96)00035-7 | OA=W2028307854] "Surface engineering and heat treatment"
+        -> Tier 1 (OpenAlex): Matched Work W2028307854 (Web Link: https://openalex.org/works/W2028307854). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 523] (doaj13k.csv) [DOI=10.1038/ng.3140 | OA=W4251890797 | PMID=25352097] "Human Genome Variation"
+        -> Tier 1 (OpenAlex): Matched Work W4251890797 (Web Link: https://openalex.org/works/W4251890797). Populated 1 field(s): OpenAlex ID
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1038/ng.3140 | Dates: [published-online=2014-10-29, published-print=2014-11, issued=2014-10-29, created=2014-10-29] | Date Resolution: published-online (2014-10-29) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 530] (doaj10k.csv) [DOI=10.1002/9781118777305.ch15 | OA=W4230205144] "Cleft Lip, Palate and Craniofacial Anomalies"
+        -> Tier 1 (OpenAlex): Matched Work W4230205144 (Web Link: https://openalex.org/works/W4230205144). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 592] (doaj13k.csv) [DOI=10.5751/ace-00520-070107 | OA=W2320964984] "Avian Conservation and Ecology, Continuing the Niche"
+        -> Tier 1 (OpenAlex): Matched Work W2320964984 (Web Link: https://openalex.org/works/W2320964984). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 625] (doaj13k.csv) [DOI=10.1016/b978-0-12-809633-8.06912-0 | OA=W4236589545] "Plant Hormones ☆"
+        -> Tier 1 (OpenAlex): Matched Work W4236589545 (Web Link: https://openalex.org/works/W4236589545). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 632] (doaj10k.csv) [DOI=10.1002/jlcr.1246 | OA=W1974709756] "Radiation protection of man and the environment"
+        -> Tier 1 (OpenAlex): Matched Work W1974709756 (Web Link: https://openalex.org/works/W1974709756). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 645] (doaj13k.csv) [DOI=10.3109/0142159x.2015.1084468 | OA=W4251948727 | PMID=30179059] "MedEdPublish"
+        -> Tier 1 (OpenAlex): Matched Work W4251948727 (Web Link: https://openalex.org/works/W4251948727). Populated 1 field(s): OpenAlex ID
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.3109/0142159x.2015.1084468 | Dates: [published-online=2015-9, published-print=2015-8-3, issued=2015-8-3, created=2016-2-16] | Date Resolution: published-online (2015-9) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 647] (doaj13k.csv) [DOI=10.3205/000204 | OA=W279997621 | PMID=25587247] "GMS German Medical Science: Best Paper Award 2013"
+        -> Tier 1 (OpenAlex): Matched Work W279997621 (Web Link: https://openalex.org/works/W279997621). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 650] (doaj13k.csv) [DOI=10.1038/sj.bdj.4807556 | OA=W2316283497 | PMID=2064852] "Health and safety at work'"
+        -> Tier 1 (OpenAlex): Matched Work W2316283497 (Web Link: https://openalex.org/works/W2316283497). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 653] (doaj10k.csv) [DOI=10.1017/cbo9780511819643.009 | OA=W1821781259] "Geochronology"
+        -> Tier 1 (OpenAlex): Matched Work W1821781259 (Web Link: https://openalex.org/works/W1821781259). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 655] (doaj13k.csv) [DOI=10.51922/2074-5044.2026.4.117 | OA=W7224135757] "Enterovirus infection in clinical practice"
+        -> Tier 1 (OpenAlex): Matched Work W7224135757 (Web Link: https://openalex.org/works/W7224135757). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 662] (doaj13k.csv) [DOI=10.1002/(issn)2050-1161 | OA=W4238924894] "Sexual Medicine"
+        -> Tier 1 (OpenAlex): Matched Work W4238924894 (Web Link: https://openalex.org/works/W4238924894). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 673] (doaj13k.csv) [DOI=10.1186/s41072-016-0012-4 | OA=W2460418151] "Editorial: Journal of Shipping and Trade"
+        -> Tier 1 (OpenAlex): Matched Work W2460418151 (Web Link: https://openalex.org/works/W2460418151). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 684] (doaj13k.csv) [DOI=10.1038/41537.2334-265x | OA=W4235518741] "npj Schizophrenia"
+        -> Tier 1 (OpenAlex): Matched Work W4235518741 (Web Link: https://openalex.org/works/W4235518741). Populated 1 field(s): OpenAlex ID
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1038/41537.2334-265x | Dates: [created=2019-7-18] | Date Resolution: created (2019-7-18) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 697] (doaj13k.csv) [DOI=10.1055/s-00043283 | OA=W4212800390] "Journal of Digestive Endoscopy"
+        -> Tier 1 (OpenAlex): Matched Work W4212800390 (Web Link: https://openalex.org/works/W4212800390). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 699] (doaj13k.csv) [DOI=10.4103/idoj.idoj_762_23 | OA=W4387967330] "Indian Dermatology Online Journal Editorial Board Meeting, 2023"
+        -> Tier 1 (OpenAlex): Matched Work W4387967330 (Web Link: https://openalex.org/works/W4387967330). Populated 2 field(s): OpenAlex ID, Author
+========================================================================================
+END OF AUDIT LOG [MOD-02-CASCADED-ENRICHMENT] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

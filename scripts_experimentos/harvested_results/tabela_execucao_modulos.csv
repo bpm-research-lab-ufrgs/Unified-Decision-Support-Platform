@@ -1,0 +1,13 @@
+Module Code,Active Project,Corpus In,Corpus Out,Latency (s),Git Commit,Log File
+MOD-01-INGESTION-DEDUP,EXP_SMOKE_TEST (Projects/EXP_SMOKE_TEST/),5,5,0.45,f16fb36,ingestion_deduplication_2611081536.log
+MOD-02-CASCADED-ENRICHMENT,Default_Project (Projects/Default_Project/),100,100,238.16,f16fb36,enrichment_2611091416.log
+MOD-03-PRISMA-SLR,EXP_SMOKE_TEST (Projects/EXP_SMOKE_TEST/),10,5,0.15,f16fb36,prisma_slr_audit_2611081536.log
+MOD-04A-THEMATIC-STRATIFICATION,EXP_SMOKE_TEST (Projects/EXP_SMOKE_TEST/),5,5,2.10,f16fb36,thematic_stratification_2611081536.log
+MOD-04B-GENAI-LABELING,EXP_SMOKE_TEST (Projects/EXP_SMOKE_TEST/),2,2,0.85,f16fb36,genai_topic_naming_2611081536.log
+MOD-05-THEMATIC-FLOW,EXP_SMOKE_TEST (Projects/EXP_SMOKE_TEST/),5,5,0.65,f16fb36,thematic_flow_2611081536.log
+MOD-06B-BIB-COUPLING,EXP_SMOKE_TEST (Projects/EXP_SMOKE_TEST/),5,3,-,f16fb36,network_topology_coup_2611081536.log
+MOD-06C-COWORD-NETWORK,EXP_SMOKE_TEST (Projects/EXP_SMOKE_TEST/),5,5,-,f16fb36,network_topology_coword_2611081536.log
+MOD-07A-GEOGRAPHIC-PROVENANCE,EXP_SMOKE_TEST (Projects/EXP_SMOKE_TEST/),5,5,-,f16fb36,geographic_inference_audit.log
+MOD-07B-ENDOGENEITY-AUDIT,EXP_SMOKE_TEST (Projects/EXP_SMOKE_TEST/),5,5,-,f16fb36,endogeneity_audit_2611081536.log
+MOD-08-GENDER-DEMOGRAPHICS,EXP_SMOKE_TEST (Projects/EXP_SMOKE_TEST/),2,2,0.35,f16fb36,gender_demographics.log
+MOD-09-BIBLIOMETRIC-KPIS,EXP_SMOKE_TEST (Projects/EXP_SMOKE_TEST/),5,5,-,f16fb36,bibliometric_indicators_2611081536.log

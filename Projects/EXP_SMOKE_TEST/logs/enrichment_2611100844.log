@@ -1,0 +1,283 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — 5-TIER CASCADED BIBLIOMETRIC METADATA ENRICHMENT
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : MOD-02-CASCADED-ENRICHMENT
+  Active Project        : Default_Project (Projects/Default_Project/)
+  Timestamp (ISO-8601)  : 2026-11-10 08:44:58
+  Wall-Clock Latency    : 34 minutes 20 seconds (2060.029 s)
+  Corpus Transformation : 1,000 in -> 1,000 out (Delta: +0 records)
+  Global Focus Mode     : Inactive (Full Dataset)
+  Git Commit Hash       : f16fb36
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB total (1.5 GB avail)
+  Core Dependencies     : pandas==2.2.2, numpy==2.0.1, streamlit==1.64.0, scikit-learn==1.7.1, bertopic==0.17.4, sentence-transformers==5.7.0
+  Deterministic Model   : all-MiniLM-L6-v2 (384-dim dense semantic embeddings)
+  Execution Window      : 2026-11-10 08:10:38 -> 2026-11-10 08:44:58
+  Records Evaluated     : 1,000 / 1,000
+  Effective Throughput  : 0.49 records/s (2060.0 ms/record)
+  Overall Hit Rate      : 973 / 1,000 (97.3%)
+  Post-Enrich Dedup     : 0 duplicate records consolidated
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  Fuzzy Record-Linkage Acceptance : composite title+author+year confidence >= 0.82 (or >= 0.78 with author overlap and title_sim >= 0.76); Ratcliff-Obershelp title similarity (Christen, 2012; Visser et al., 2021)
+  Phase 0 Discovery Workers       : 4 concurrent threads (PMID Batch -> Crossref -> OpenAlex -> PubMed -> S2)
+  Tier 1 OpenAlex Batch Size      : 50 DOIs per single HTTP filter request
+  Tier 3 PubMed eFetch Batch      : 100 PMIDs per XML request
+  Tier 4 Semantic Scholar Batch   : 500 DOIs per batch request
+  Ultimate Author Resolution      : False
+  Requested Target Fields         : 9 fields (Author, Title, Abstract, Language, Article References, Times Cited, Publication Year, DOI, Publisher)
+  Source Files in Cluster         : 1 files ({'benchmark_slice': 'batch_04_1000_run_02.csv'})
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  3.1. DOI Identification & Multi-Engine Discovery Summary:
+    - DOIs Present at Ingestion            :     800 / 1,000 (80.0%)
+    - Missing DOI Records Investigated     :     200
+    - DOIs Discovered in Phase 0           :      47 (23.5% hit rate)
+        * via Crossref Works Search        :      47
+        * via OpenAlex BM25 Search         :       0
+        * via PubMed eSearch/eFetch        :       0
+        * via Semantic Scholar Match       :       0
+        * via PubMed PMID Batch            :       0
+    - DOIs Discovered in Tiers 1.5 / 5     :       0
+    - FINAL DOIS INDEXED POST-ENRICHMENT   :     847 / 1,000 (84.7% coverage)
+
+  3.2. Tier-by-Tier Waterfall Resolution & Field Population:
+    - Fully Enriched (100% target fields)  :     665 (66.5%)
+    - Partially Enriched (+ >=1 field)     :     308 (30.8%)
+    - Unresolved (0 new fields found)      :      27 (2.7%)
+    - TIER 1 (OpenAlex Batch API)          :       0 / 847 resolved | 0 field values -> {}
+    - TIER 2 (Crossref REST API)           :     840 / 847 resolved | 4,368 field values -> {'Publisher': 840, 'Author': 837, 'Language': 773, 'Article References': 698, 'Times Cited': 840, 'Abstract': 380}
+    - TIER 3 (PubMed Entrez API)           :     563 / 620 resolved | 563 field values -> {'Abstract': 563}
+    - TIER 4 (Semantic Scholar API)        :      71 / 150 resolved | 71 field values -> {'Abstract': 21, 'Author': 50}
+    - TIER 5 (OpenAlex Fuzzy Title Search) :       0 / 153 resolved | 0 field values -> {}
+    - Post-Enrichment Heuristic Deductions : Affiliations=0, Country=0, Language=0
+
+  3.2.1. Cascaded Architectural Timing & Tier Latency Profiling:
+    - Phase 0 (Concurrent Multi-Engine DOI Discovery) :  300.07 s ( 14.6%)
+    - Tier 1  (OpenAlex Batch API - 50 DOIs/chunk)    :  181.94 s (  8.8%)
+    - Tier 2  (Crossref REST Fallback API)            :  701.65 s ( 34.1%)
+    - Tier 3  (PubMed Entrez XML Batch Engine)        :   79.10 s (  3.8%)
+    - Tier 4  (Semantic Scholar Graph API)            :  705.11 s ( 34.2%)
+    - Tier 5  (Residual OpenAlex Fuzzy Title Search)  :   89.84 s (  4.4%)
+    - Post-Enrichment (Heuristics & Deduplication)    :    0.37 s (  0.0%)
+    - Pipeline Overhead & Data Marshalling            :    1.93 s (  0.1%)
+    - Total Cascaded Pipeline Execution Time          : 2060.03 s (100.0%)
+
+  3.3. Canonical 25-Column Completeness Matrix (Before vs. After Enrichment):
+    # | Canonical Column           |      Before (N, %) |       After (N, %) | Net Gain (Records) |  Delta (%)
+  -------------------------------------------------------------------------------------------------------
+    1 | Author                     |       996 ( 99.6%) |       998 ( 99.8%) |                 +2 |      +0.2%
+    2 | Title                      |     1,000 (100.0%) |     1,000 (100.0%) |                 +0 |      +0.0%
+    3 | OpenAlex ID                |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+    4 | Abstract                   |         0 (  0.0%) |       964 ( 96.4%) |               +964 |     +96.4%
+    5 | Article References         |         0 (  0.0%) |       698 ( 69.8%) |               +698 |     +69.8%
+    6 | Times Cited                |         0 (  0.0%) |       840 ( 84.0%) |               +840 |     +84.0%
+    7 | Publication Year           |     1,000 (100.0%) |     1,000 (100.0%) |                 +0 |      +0.0%
+    8 | DOI                        |       800 ( 80.0%) |       847 ( 84.7%) |                +47 |      +4.7%
+    9 | PMID                       |     1,000 (100.0%) |     1,000 (100.0%) |                 +0 |      +0.0%
+   10 | Publisher                  |         0 (  0.0%) |       840 ( 84.0%) |               +840 |     +84.0%
+   11 | Keywords                   |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+   12 | Affiliations               |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+   13 | Country                    |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+   14 | Document Type              |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+   15 | Language                   |         0 (  0.0%) |       773 ( 77.3%) |               +773 |     +77.3%
+   16 | Open Access                |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+   17 | Funding                    |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+   18 | Concepts                   |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+   19 | Journal                    |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+   20 | Location                   |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+   21 | Address                    |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+   22 | Volume                     |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+   23 | Issue                      |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+   24 | Pages                      |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+   25 | ISSN                       |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+----------------------------------------------------------------------------------------
+[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]
+  4.1. Unresolved / Partially Missing Target Fields (335 / 1,000 records):
+  (Showing stratified sample of 50 out of 335 records with remaining missing fields)
+    - [Row 2] (Unknown File) DOI: 10.1016/s0001-2092(06)62209-6 | Enriched: +5 fields | Missing (1): ['Article References'] | Title: "Evaluating and selecting video equipment for the OR"
+    - [Row 3] (Unknown File) DOI: 10.1016/s1085-5629(00)80023-1 | Enriched: +5 fields | Missing (1): ['Article References'] | Title: "Dermatology practice management assures practice develo"
+    - [Row 4] (Unknown File) DOI: 10.5055/jem.2018.0351 | Enriched: +4 fields | Missing (2): ['Language', 'Article References'] | Title: "Managing uncertainty: Lessons from volcanic lava disrup"
+    - [Row 5] (Unknown File) DOI: No DOI | Enriched: +1 fields | Missing (5): ['Language', 'Article References', 'Times Cited', 'DOI', 'Publisher'] | Title: "[Prosthodontics technological processes and results of "
+    - [Row 7] (Unknown File) DOI: 10.1080/10803548.2008.11076781 | Enriched: +5 fields | Missing (1): ['Article References'] | Title: "Implementation of cold risk management in occupational "
+    - [Row 10] (Unknown File) DOI: 10.1037/ser0000800 | Enriched: +5 fields | Missing (1): ['Article References'] | Title: "Selecting senior leaders in the public sector: Challeng"
+    - [Row 12] (Unknown File) DOI: No DOI | Enriched: +1 fields | Missing (5): ['Language', 'Article References', 'Times Cited', 'DOI', 'Publisher'] | Title: "Listening begins at home"
+    - [Row 14] (Unknown File) DOI: No DOI | Enriched: +1 fields | Missing (5): ['Language', 'Article References', 'Times Cited', 'DOI', 'Publisher'] | Title: "The performance measurement manifesto"
+    - [Row 18] (Unknown File) DOI: No DOI | Enriched: +1 fields | Missing (5): ['Language', 'Article References', 'Times Cited', 'DOI', 'Publisher'] | Title: "Health insurance in India: need for managed care expert"
+    - [Row 22] (Unknown File) DOI: 10.3138/jvme.32.1.31 | Enriched: +5 fields | Missing (1): ['Article References'] | Title: "Understanding the interrelationship of instructional te"
+    - [Row 24] (Unknown File) DOI: No DOI | Enriched: +1 fields | Missing (5): ['Language', 'Article References', 'Times Cited', 'DOI', 'Publisher'] | Title: "Effective executive management in the pharmaceutical in"
+    - [Row 25] (Unknown File) DOI: 10.1037/apl0001341 | Enriched: +5 fields | Missing (1): ['Article References'] | Title: "Dancing with inactive helpers: Effects of team members'"
+    - [Row 26] (Unknown File) DOI: No DOI | Enriched: +1 fields | Missing (5): ['Language', 'Article References', 'Times Cited', 'DOI', 'Publisher'] | Title: "A secure semantic interoperability infrastructure for i"
+    - [Row 27] (Unknown File) DOI: 10.1037/a0028021 | Enriched: +5 fields | Missing (1): ['Article References'] | Title: "Fairness at the collective level: a meta-analytic exami"
+    - [Row 29] (Unknown File) DOI: 10.1037/apl0000161 | Enriched: +5 fields | Missing (1): ['Article References'] | Title: "The evolution and future of diversity at work"
+    - [Row 30] (Unknown File) DOI: 10.1037/apl0000809 | Enriched: +5 fields | Missing (1): ['Article References'] | Title: "The gender equity gap: A multistudy investigation of wi"
+    - [Row 32] (Unknown File) DOI: 10.12927/hcq..17097 | Enriched: +4 fields | Missing (2): ['Language', 'Article References'] | Title: "Changing roles for primary-care physicians: addressing "
+    - [Row 33] (Unknown File) DOI: No DOI | Enriched: +1 fields | Missing (5): ['Language', 'Article References', 'Times Cited', 'DOI', 'Publisher'] | Title: "Can benchmarking be applied to radiation protection? An"
+    - [Row 34] (Unknown File) DOI: 10.1037/apl0000261 | Enriched: +5 fields | Missing (1): ['Article References'] | Title: "Attention to change: A multilevel theory on the process"
+    - [Row 36] (Unknown File) DOI: No DOI | Enriched: +1 fields | Missing (5): ['Language', 'Article References', 'Times Cited', 'DOI', 'Publisher'] | Title: "PERSPECTIVES: Recovery Oriented Services for Persons wi"
+    - [Row 37] (Unknown File) DOI: 10.1093/geront/35.3.349 | Enriched: +5 fields | Missing (1): ['Article References'] | Title: "The PACE evaluation: initial findings"
+    - [Row 38] (Unknown File) DOI: 10.12927/hcpap.2012.23081 | Enriched: +4 fields | Missing (2): ['Language', 'Article References'] | Title: "On leadership and leaders"
+    - [Row 39] (Unknown File) DOI: No DOI | Enriched: +1 fields | Missing (5): ['Language', 'Article References', 'Times Cited', 'DOI', 'Publisher'] | Title: "Six Sigma pricing"
+    - [Row 51] (Unknown File) DOI: No DOI | Enriched: +0 fields | Missing (6): ['Abstract', 'Language', 'Article References', 'Times Cited', 'DOI', 'Publisher'] | Title: "Straightening out the supply chain. The biggest dividen"
+    - [Row 53] (Unknown File) DOI: 10.1300/J115v11n02_02 | Enriched: +5 fields | Missing (1): ['Article References'] | Title: "Quality improvement and health care: an annotated bibli"
+    - [Row 60] (Unknown File) DOI: 10.3233/SHTI220575 | Enriched: +4 fields | Missing (2): ['Language', 'Article References'] | Title: "Mindful Workarounds in Bar Code Medication Administrati"
+    - [Row 61] (Unknown File) DOI: 10.1037/a0021872 | Enriched: +5 fields | Missing (1): ['Article References'] | Title: "Fostering good citizenship through ethical leadership: "
+    - [Row 62] (Unknown File) DOI: No DOI | Enriched: +1 fields | Missing (5): ['Language', 'Article References', 'Times Cited', 'DOI', 'Publisher'] | Title: "The business planning process applied to an in-house co"
+    - [Row 63] (Unknown File) DOI: No DOI | Enriched: +1 fields | Missing (5): ['Language', 'Article References', 'Times Cited', 'DOI', 'Publisher'] | Title: "Global gamesmanship"
+    - [Row 65] (Unknown File) DOI: 10.1300/j010v12n01_02 | Enriched: +5 fields | Missing (1): ['Article References'] | Title: "Social work groups in health care settings: four emergi"
+    - [Row 68] (Unknown File) DOI: No DOI | Enriched: +1 fields | Missing (5): ['Language', 'Article References', 'Times Cited', 'DOI', 'Publisher'] | Title: "Making judgment calls. The ultimate act of leadership"
+    - [Row 75] (Unknown File) DOI: No DOI | Enriched: +1 fields | Missing (5): ['Language', 'Article References', 'Times Cited', 'DOI', 'Publisher'] | Title: "Incontinence and PPS: a new era"
+    - [Row 76] (Unknown File) DOI: No DOI | Enriched: +1 fields | Missing (5): ['Language', 'Article References', 'Times Cited', 'DOI', 'Publisher'] | Title: "Physician compensation based on performance appraisal"
+    - [Row 79] (Unknown File) DOI: 10.1097/00001786-199604000-00006 | Enriched: +5 fields | Missing (1): ['Article References'] | Title: "Tracking skin integrity: a template for hospital and ve"
+    - [Row 81] (Unknown File) DOI: No DOI | Enriched: +1 fields | Missing (5): ['Language', 'Article References', 'Times Cited', 'DOI', 'Publisher'] | Title: "The harder they fall"
+    - [Row 85] (Unknown File) DOI: No DOI | Enriched: +1 fields | Missing (5): ['Language', 'Article References', 'Times Cited', 'DOI', 'Publisher'] | Title: "Keeping it real--building an ROI model for an ambulator"
+    - [Row 91] (Unknown File) DOI: No DOI | Enriched: +1 fields | Missing (5): ['Language', 'Article References', 'Times Cited', 'DOI', 'Publisher'] | Title: "The challenge of auditing mental health"
+    - [Row 100] (Unknown File) DOI: No DOI | Enriched: +1 fields | Missing (5): ['Language', 'Article References', 'Times Cited', 'DOI', 'Publisher'] | Title: "Applying stakeholder analysis to health care administra"
+    - [Row 106] (Unknown File) DOI: 10.3389/fpubh.2022.902648 | Enriched: +5 fields | Missing (1): ['Language'] | Title: "Analysis of the Impact of Supply Chain Relationship Str"
+    - [Row 113] (Unknown File) DOI: 10.15446/rsap.V20n3.62648 | Enriched: +5 fields | Missing (1): ['Language'] | Title: "[Inter-sectorial and inter-institutional cooperation an"
+    - [Row 114] (Unknown File) DOI: 10.1097/00115514-200009000-00005 | Enriched: +5 fields | Missing (1): ['Article References'] | Title: "Creating a vision for the twenty-first century healthca"
+    - [Row 115] (Unknown File) DOI: 10.1097/00005650-199511000-00004 | Enriched: +5 fields | Missing (1): ['Article References'] | Title: "Physicians' response to length-of-stay profiling"
+    - [Row 116] (Unknown File) DOI: No DOI | Enriched: +1 fields | Missing (5): ['Language', 'Article References', 'Times Cited', 'DOI', 'Publisher'] | Title: "Developing future managers: education and practice"
+    - [Row 117] (Unknown File) DOI: 10.1108/sd.2008.05624dad.005 | Enriched: +5 fields | Missing (1): ['Article References'] | Title: "Rules to acquire by"
+    - [Row 128] (Unknown File) DOI: 10.1007/s00267-001-0027-x | Enriched: +4 fields | Missing (2): ['Language', 'Article References'] | Title: "Environmental impacts of the emerging digital economy: "
+    - [Row 135] (Unknown File) DOI: No DOI | Enriched: +1 fields | Missing (5): ['Language', 'Article References', 'Times Cited', 'DOI', 'Publisher'] | Title: "Almost ready: how leaders move up"
+    - [Row 138] (Unknown File) DOI: No DOI | Enriched: +1 fields | Missing (5): ['Language', 'Article References', 'Times Cited', 'DOI', 'Publisher'] | Title: "Informational needs for a product line management syste"
+    - [Row 139] (Unknown File) DOI: No DOI | Enriched: +0 fields | Missing (6): ['Abstract', 'Language', 'Article References', 'Times Cited', 'DOI', 'Publisher'] | Title: "Eight more PVs"
+    - [Row 140] (Unknown File) DOI: 10.1016/s0001-2092(06)60561-9 | Enriched: +5 fields | Missing (1): ['Article References'] | Title: "Developing a central sterile surgical instrument techni"
+    - [Row 141] (Unknown File) DOI: 10.3389/fpsyg.2023.1112644 | Enriched: +5 fields | Missing (1): ['Language'] | Title: "Uncovering paradoxes of compassion at work: a dyadic st"
+
+  4.2. Stratified Record-Level Identifier & Tier Provenance Sample (Showing 50 of 1,000 evaluated records):
+       (Note: Direct verification URLs: https://openalex.org/works/<ID> and https://api.crossref.org/works/<DOI>)
+    * [Row 0] (Unknown File) [DOI=10.1016/s1386-5056(03)00057-1 | PMID=15460753] "Guideline validation in multiple trauma care through business process model"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1016/s1386-5056(03)00057-1 | Dates: [published-print=2003-7, issued=2003-7, created=2003-8-12] | Date Resolution: issued (2003-7) | Populated 5 field(s): Publisher, Author, Language, Article References, Times Cited
+        -> Tier 3 (PubMed): PMID 15460753 (https://pubmed.ncbi.nlm.nih.gov/15460753/) | Populated 1 field(s): Abstract
+    * [Row 1] (Unknown File) [DOI=10.1177/1355819615626189 | PMID=26811375] "Lessons for major system change: centralization of stroke services in two m"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1177/1355819615626189 | Dates: [published-online=2016-1-24, published-print=2016-7, issued=2016-1-24, created=2016-1-25] | Date Resolution: published-online (2016-1-24) | Populated 6 field(s): Abstract, Publisher, Author, Language, Article References, Times Cited
+    * [Row 2] (Unknown File) [DOI=10.1016/s0001-2092(06)62209-6 | PMID=10635426] "Evaluating and selecting video equipment for the OR"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1016/s0001-2092(06)62209-6 | Dates: [published-online=1999-12, published-print=1999-12, issued=1999-12, created=2006-8-24] | Date Resolution: published-online (1999-12) | Populated 5 field(s): Abstract, Publisher, Author, Language, Times Cited
+    * [Row 3] (Unknown File) [DOI=10.1016/s1085-5629(00)80023-1 | PMID=11051448] "Dermatology practice management assures practice development and efficiency"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1016/s1085-5629(00)80023-1 | Dates: [published-print=2000-9, issued=2000-9, created=2007-1-27] | Date Resolution: issued (2000-9) | Populated 4 field(s): Publisher, Author, Language, Times Cited
+        -> Tier 3 (PubMed): PMID 11051448 (https://pubmed.ncbi.nlm.nih.gov/11051448/) | Populated 1 field(s): Abstract
+    * [Row 4] (Unknown File) [DOI=10.5055/jem.2018.0351 | PMID=29542098 | S2=d2777a01cd8396b20bc0c7669901334202820a7a] "Managing uncertainty: Lessons from volcanic lava disruption of transportati"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.5055/jem.2018.0351 | Dates: [published-online=2018-3-5, issued=2018-3-5, created=2018-3-22] | Date Resolution: published-online (2018-3-5) | Populated 4 field(s): Abstract, Publisher, Author, Times Cited
+        -> Tier 4 (Semantic Scholar): Paper ID d2777a01cd8396b20bc0c7669901334202820a7a (https://www.semanticscholar.org/paper/d2777a01cd8396b20bc0c7669901334202820a7a) | Populated 0 field(s): None
+    * [Row 5] (Unknown File) [PMID=21485486] "[Prosthodontics technological processes and results of risk profiling]"
+        -> Tier 3 (PubMed): PMID 21485486 (https://pubmed.ncbi.nlm.nih.gov/21485486/) | Populated 1 field(s): Abstract
+    * [Row 6] (Unknown File) [DOI=10.1089/humc.2019.042 | PMID=31111736 | S2=2105f6f65b011f0c69a6c3d49303bdcf61729772] "The Genetically Modified Organism Medicinal Framework in Europe, United Sta"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1089/humc.2019.042 | Dates: [published-print=2019-9-1, issued=2019-9-1, created=2019-5-21] | Date Resolution: issued (2019-9-1) | Populated 5 field(s): Publisher, Author, Language, Article References, Times Cited
+        -> Tier 3 (PubMed): PMID 31111736 (https://pubmed.ncbi.nlm.nih.gov/31111736/) | Populated 0 field(s): None
+        -> Tier 4 (Semantic Scholar): Paper ID 2105f6f65b011f0c69a6c3d49303bdcf61729772 (https://www.semanticscholar.org/paper/2105f6f65b011f0c69a6c3d49303bdcf61729772) | Populated 1 field(s): Abstract
+    * [Row 7] (Unknown File) [DOI=10.1080/10803548.2008.11076781 | PMID=19080048] "Implementation of cold risk management in occupational safety, occupational"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1080/10803548.2008.11076781 | Dates: [published-online=2015-1-8, published-print=2008-1, issued=2008-1, created=2015-9-2] | Date Resolution: published-online (2015-1-8) | Populated 4 field(s): Publisher, Author, Language, Times Cited
+        -> Tier 3 (PubMed): PMID 19080048 (https://pubmed.ncbi.nlm.nih.gov/19080048/) | Populated 1 field(s): Abstract
+    * [Row 8] (Unknown File) [DOI=10.1007/s10729-024-09669-4 | PMID=38438649] "Applications of data envelopment analysis in acute care hospitals: a system"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1007/s10729-024-09669-4 | Dates: [published-online=2024-3-4, published-print=2024-6, issued=2024-3-4, created=2024-3-4] | Date Resolution: published-online (2024-3-4) | Populated 5 field(s): Publisher, Author, Language, Article References, Times Cited
+        -> Tier 3 (PubMed): PMID 38438649 (https://pubmed.ncbi.nlm.nih.gov/38438649/) | Populated 1 field(s): Abstract
+    * [Row 9] (Unknown File) [DOI=10.1089/neu.2016.4937 | PMID=28745934] "Spinal Cord Injury Clinical Registries: Improving Care across the SCI Care "
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1089/neu.2016.4937 | Dates: [published-print=2017-10-15, issued=2017-10-15, created=2017-7-26] | Date Resolution: issued (2017-10-15) | Populated 5 field(s): Publisher, Author, Language, Article References, Times Cited
+        -> Tier 3 (PubMed): PMID 28745934 (https://pubmed.ncbi.nlm.nih.gov/28745934/) | Populated 1 field(s): Abstract
+    * [Row 10] (Unknown File) [DOI=10.1037/ser0000800 | PMID=37668575] "Selecting senior leaders in the public sector: Challenges and best practice"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1037/ser0000800 | Dates: [published-online=2024-11, issued=2024-11, created=2023-9-5] | Date Resolution: published-online (2024-11) | Populated 4 field(s): Publisher, Author, Language, Times Cited
+        -> Tier 3 (PubMed): PMID 37668575 (https://pubmed.ncbi.nlm.nih.gov/37668575/) | Populated 1 field(s): Abstract
+    * [Row 11] (Unknown File) [DOI=10.3390/s22249860 | PMID=36560226] "Data Integration from Heterogeneous Control Levels for the Purposes of Anal"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.3390/s22249860 | Dates: [published-online=2022-12-15, issued=2022-12-15, created=2022-12-15] | Date Resolution: published-online (2022-12-15) | Populated 6 field(s): Abstract, Publisher, Author, Language, Article References, Times Cited
+    * [Row 12] (Unknown File) [PMID=14619156] "Listening begins at home"
+        -> Tier 3 (PubMed): PMID 14619156 (https://pubmed.ncbi.nlm.nih.gov/14619156/) | Populated 1 field(s): Abstract
+    * [Row 13] (Unknown File) [DOI=10.1002/ajim.22475 | PMID=26075661] "Moving research to practice through partnership: a case study in Asphalt Pa"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1002/ajim.22475 | Dates: [published-online=2015-6-15, published-print=2015-8, issued=2015-6-15, created=2015-6-15] | Date Resolution: published-online (2015-6-15) | Populated 6 field(s): Abstract, Publisher, Author, Language, Article References, Times Cited
+    * [Row 14] (Unknown File) [PMID=10109469] "The performance measurement manifesto"
+        -> Tier 3 (PubMed): PMID 10109469 (https://pubmed.ncbi.nlm.nih.gov/10109469/) | Populated 1 field(s): Abstract
+    * [Row 15] (Unknown File) [DOI=10.1542/hpeds.2025-008427 | PMID=41242532] "To Keep Us on Track: An Equity Dashboard for the Pediatric Emergency Depart"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1542/hpeds.2025-008427 | Dates: [published-online=2025-11-17, published-print=2025-12-1, issued=2025-11-17, created=2025-11-17] | Date Resolution: published-online (2025-11-17) | Populated 6 field(s): Abstract, Publisher, Author, Language, Article References, Times Cited
+    * [Row 16] (Unknown File) [DOI=10.1155/2022/1284289 | PMID=35958775] "Optimization and Analysis of Intelligent Accounting Information System Base"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1155/2022/1284289 | Dates: [published-print=2022-7-31, issued=2022-7-31, created=2022-7-31] | Date Resolution: issued (2022-7-31) | Populated 6 field(s): Abstract, Publisher, Author, Language, Article References, Times Cited
+    * [Row 17] (Unknown File) [DOI=10.1177/1090198112459516 | PMID=23041709] "Promoting energy-balance behaviors among ethnically diverse adolescents: ov"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1177/1090198112459516 | Dates: [published-online=2012-10-4, published-print=2013-10, issued=2012-10-4, created=2012-10-6] | Date Resolution: published-online (2012-10-4) | Populated 6 field(s): Abstract, Publisher, Author, Language, Article References, Times Cited
+    * [Row 18] (Unknown File) [PMID=21473657] "Health insurance in India: need for managed care expertise"
+        -> Tier 3 (PubMed): PMID 21473657 (https://pubmed.ncbi.nlm.nih.gov/21473657/) | Populated 1 field(s): Abstract
+    * [Row 19] (Unknown File) [DOI=10.1016/j.heliyon.2023.e23150 | PMID=38163113] "Process improvement of a paediatric feeding clinic"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1016/j.heliyon.2023.e23150 | Dates: [published-print=2024-1, issued=2024-1, created=2023-12-2] | Date Resolution: issued (2024-1) | Populated 5 field(s): Publisher, Author, Language, Article References, Times Cited
+        -> Tier 3 (PubMed): PMID 38163113 (https://pubmed.ncbi.nlm.nih.gov/38163113/) | Populated 1 field(s): Abstract
+    * [Row 20] (Unknown File) [DOI=10.1371/journal.pone.0266843 | PMID=35421135] "Bridging the knowledge gap between technology and business: An innovation s"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1371/journal.pone.0266843 | Dates: [published-online=2022-4-14, issued=2022-4-14, created=2022-4-14] | Date Resolution: published-online (2022-4-14) | Populated 6 field(s): Abstract, Publisher, Author, Language, Article References, Times Cited
+    * [Row 21] (Unknown File) [DOI=10.1111/risa.12991 | PMID=2969467] "Tiered Approach to Resilience Assessment"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1111/risa.12991 | Dates: [published-online=2018-4-25, published-print=2018-9, issued=2018-4-25, created=2018-4-25] | Date Resolution: published-online (2018-4-25) | Populated 6 field(s): Abstract, Publisher, Author, Language, Article References, Times Cited
+    * [Row 22] (Unknown File) [DOI=10.3138/jvme.32.1.31 | PMID=15834818] "Understanding the interrelationship of instructional technology use and org"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.3138/jvme.32.1.31 | Dates: [published-print=2005-3, issued=2005-3, created=2008-1-11] | Date Resolution: issued (2005-3) | Populated 5 field(s): Abstract, Publisher, Author, Language, Times Cited
+    * [Row 23] (Unknown File) [DOI=10.3390/ijerph17124526 | PMID=32586024] "Chronic Regulatory Focus and Work-Family Conflict among Chinese Workers"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.3390/ijerph17124526 | Dates: [published-online=2020-6-23, issued=2020-6-23, created=2020-6-24] | Date Resolution: published-online (2020-6-23) | Populated 6 field(s): Abstract, Publisher, Author, Language, Article References, Times Cited
+    * [Row 24] (Unknown File) [PMID=18972973] "Effective executive management in the pharmaceutical industry"
+        -> Tier 3 (PubMed): PMID 18972973 (https://pubmed.ncbi.nlm.nih.gov/18972973/) | Populated 1 field(s): Abstract
+    * [Row 25] (Unknown File) [DOI=10.1037/apl0001341 | PMID=41343362] "Dancing with inactive helpers: Effects of team members' prosocial motivatio"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1037/apl0001341 | Dates: [published-online=2026-5, issued=2026-5, created=2025-12-4] | Date Resolution: published-online (2026-5) | Populated 4 field(s): Publisher, Author, Language, Times Cited
+        -> Tier 3 (PubMed): PMID 41343362 (https://pubmed.ncbi.nlm.nih.gov/41343362/) | Populated 1 field(s): Abstract
+    * [Row 26] (Unknown File) [PMID=16823141] "A secure semantic interoperability infrastructure for inter-enterprise shar"
+        -> Tier 3 (PubMed): PMID 16823141 (https://pubmed.ncbi.nlm.nih.gov/16823141/) | Populated 1 field(s): Abstract
+    * [Row 27] (Unknown File) [DOI=10.1037/a0028021 | PMID=22486364] "Fairness at the collective level: a meta-analytic examination of the conseq"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1037/a0028021 | Dates: [published-online=2012-7, issued=2012-7, created=2012-4-9] | Date Resolution: published-online (2012-7) | Populated 4 field(s): Publisher, Author, Language, Times Cited
+        -> Tier 3 (PubMed): PMID 22486364 (https://pubmed.ncbi.nlm.nih.gov/22486364/) | Populated 1 field(s): Abstract
+    * [Row 28] (Unknown File) [DOI=10.4315/0362-028x-69.8.1814 | PMID=16924904 | S2=0a919ef4e1c9b48a2f9b791c37dd6a8045d48687] "Salmonella risk in imported fresh beef, beef preparations, and beef product"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.4315/0362-028x-69.8.1814 | Dates: [published-print=2006-8, issued=2006-8, created=2016-12-1] | Date Resolution: issued (2006-8) | Populated 5 field(s): Publisher, Author, Language, Article References, Times Cited
+        -> Tier 3 (PubMed): PMID 16924904 (https://pubmed.ncbi.nlm.nih.gov/16924904/) | Populated 1 field(s): Abstract
+        -> Tier 4 (Semantic Scholar): Paper ID 0a919ef4e1c9b48a2f9b791c37dd6a8045d48687 (https://www.semanticscholar.org/paper/0a919ef4e1c9b48a2f9b791c37dd6a8045d48687) | Populated 0 field(s): None
+    * [Row 29] (Unknown File) [DOI=10.1037/apl0000161 | PMID=28125255] "The evolution and future of diversity at work"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1037/apl0000161 | Dates: [published-online=2017-3, issued=2017-3, created=2017-1-26] | Date Resolution: published-online (2017-3) | Populated 4 field(s): Publisher, Author, Language, Times Cited
+        -> Tier 3 (PubMed): PMID 28125255 (https://pubmed.ncbi.nlm.nih.gov/28125255/) | Populated 1 field(s): Abstract
+    * [Row 30] (Unknown File) [DOI=10.1037/apl0000809 | PMID=32673026] "The gender equity gap: A multistudy investigation of within-job inequality "
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1037/apl0000809 | Dates: [published-online=2021-5, issued=2021-5, created=2020-7-16] | Date Resolution: published-online (2021-5) | Populated 4 field(s): Publisher, Author, Language, Times Cited
+        -> Tier 3 (PubMed): PMID 32673026 (https://pubmed.ncbi.nlm.nih.gov/32673026/) | Populated 1 field(s): Abstract
+    * [Row 31] (Unknown File) [DOI=10.1002/chp.1340240109 | PMID=15069913] "Using Baldrige criteria to meet or exceed Accreditation Council for Continu"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1002/chp.1340240109 | Dates: [published-print=2004, issued=2004, created=2005-4-21] | Date Resolution: issued (2004) | Populated 5 field(s): Publisher, Author, Language, Article References, Times Cited
+        -> Tier 3 (PubMed): PMID 15069913 (https://pubmed.ncbi.nlm.nih.gov/15069913/) | Populated 1 field(s): Abstract
+    * [Row 32] (Unknown File) [DOI=10.12927/hcq..17097 | PMID=15828571 | S2=b92d4233ad181917e43b9d5b13a0bcf333ba1c2f] "Changing roles for primary-care physicians: addressing challenges and oppor"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.12927/hcq..17097 | Dates: [published-print=2005-3-15, issued=2005-3-15, created=2013-8-31] | Date Resolution: issued (2005-3-15) | Populated 3 field(s): Publisher, Author, Times Cited
+        -> Tier 3 (PubMed): PMID 15828571 (https://pubmed.ncbi.nlm.nih.gov/15828571/) | Populated 1 field(s): Abstract
+        -> Tier 4 (Semantic Scholar): Paper ID b92d4233ad181917e43b9d5b13a0bcf333ba1c2f (https://www.semanticscholar.org/paper/b92d4233ad181917e43b9d5b13a0bcf333ba1c2f) | Populated 0 field(s): None
+    * [Row 33] (Unknown File) [PMID=10938705] "Can benchmarking be applied to radiation protection? And is it useful?"
+        -> Tier 3 (PubMed): PMID 10938705 (https://pubmed.ncbi.nlm.nih.gov/10938705/) | Populated 1 field(s): Abstract
+    * [Row 34] (Unknown File) [DOI=10.1037/apl0000261 | PMID=28933908 | S2=d121e22f25bcfdcbe744cd578c6710f01656b42e] "Attention to change: A multilevel theory on the process of emergent continu"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1037/apl0000261 | Dates: [published-online=2018-1, issued=2018-1, created=2017-9-21] | Date Resolution: published-online (2018-1) | Populated 4 field(s): Publisher, Author, Language, Times Cited
+        -> Tier 3 (PubMed): PMID 28933908 (https://pubmed.ncbi.nlm.nih.gov/28933908/) | Populated 1 field(s): Abstract
+        -> Tier 4 (Semantic Scholar): Paper ID d121e22f25bcfdcbe744cd578c6710f01656b42e (https://www.semanticscholar.org/paper/d121e22f25bcfdcbe744cd578c6710f01656b42e) | Populated 1 field(s): Author
+    * [Row 35] (Unknown File) [DOI=10.1108/jhom-01-2025-0052 | PMID=41037582] "The appropriation dynamics of the norm LHAS: the oscillation between open a"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1108/jhom-01-2025-0052 | Dates: [published-online=2025-10-2, published-print=2026-6-9, issued=2025-10-2, created=2025-10-2] | Date Resolution: published-online (2025-10-2) | Populated 6 field(s): Abstract, Publisher, Author, Language, Article References, Times Cited
+    * [Row 36] (Unknown File) [PMID=32621725] "PERSPECTIVES: Recovery Oriented Services for Persons with Severe Mental Ill"
+        -> Tier 3 (PubMed): PMID 32621725 (https://pubmed.ncbi.nlm.nih.gov/32621725/) | Populated 1 field(s): Abstract
+    * [Row 37] (Unknown File) [DOI=10.1093/geront/35.3.349 | PMID=7622088 | S2=5a4c61f5a0871d63a371ab670d0f58d6ed6fc190] "The PACE evaluation: initial findings"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1093/geront/35.3.349 | Dates: [published-print=1995-6-1, issued=1995-6-1, created=2011-6-20] | Date Resolution: issued (1995-6-1) | Populated 4 field(s): Publisher, Author, Language, Times Cited
+        -> Tier 3 (PubMed): PMID 7622088 (https://pubmed.ncbi.nlm.nih.gov/7622088/) | Populated 1 field(s): Abstract
+        -> Tier 4 (Semantic Scholar): Paper ID 5a4c61f5a0871d63a371ab670d0f58d6ed6fc190 (https://www.semanticscholar.org/paper/5a4c61f5a0871d63a371ab670d0f58d6ed6fc190) | Populated 0 field(s): None
+    * [Row 38] (Unknown File) [DOI=10.12927/hcpap.2012.23081 | PMID=23107908] "On leadership and leaders"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.12927/hcpap.2012.23081 | Dates: [published-print=2012-10-29, issued=2012-10-29, created=2013-8-7] | Date Resolution: issued (2012-10-29) | Populated 3 field(s): Publisher, Author, Times Cited
+        -> Tier 3 (PubMed): PMID 23107908 (https://pubmed.ncbi.nlm.nih.gov/23107908/) | Populated 1 field(s): Abstract
+    * [Row 39] (Unknown File) [PMID=15929409] "Six Sigma pricing"
+        -> Tier 3 (PubMed): PMID 15929409 (https://pubmed.ncbi.nlm.nih.gov/15929409/) | Populated 1 field(s): Abstract
+    * [Row 40] (Unknown File) [DOI=10.1136/bmjopen-2018-025997 | PMID=30787094 | S2=f9bf2f75a75103cb79c5674e1ef6b56645e932fc] "Transnasal Humidified Rapid Insufflation Ventilatory Exchange in children r"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1136/bmjopen-2018-025997 | Dates: [published-online=2019-2-20, published-print=2019-2, issued=2019-2, created=2019-2-20] | Date Resolution: published-online (2019-2-20) | Populated 6 field(s): Abstract, Publisher, Author, Language, Article References, Times Cited
+        -> Tier 4 (Semantic Scholar): Paper ID f9bf2f75a75103cb79c5674e1ef6b56645e932fc (https://www.semanticscholar.org/paper/f9bf2f75a75103cb79c5674e1ef6b56645e932fc) | Populated 1 field(s): Author
+    * [Row 41] (Unknown File) [DOI=10.1016/j.zefq.2010.06.028 | PMID=20951951] "[Process optimisation: from theory to practical implementation]"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1016/j.zefq.2010.06.028 | Dates: [published-print=2010-1, issued=2010-1, created=2010-8-4] | Date Resolution: issued (2010-1) | Populated 5 field(s): Publisher, Author, Language, Article References, Times Cited
+        -> Tier 3 (PubMed): PMID 20951951 (https://pubmed.ncbi.nlm.nih.gov/20951951/) | Populated 1 field(s): Abstract
+    * [Row 42] (Unknown File) [DOI=10.1177/193758671000300207 | PMID=21165871] "Evaluating building performance in healthcare facilities: an organizational"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1177/193758671000300207 | Dates: [published-online=2010-1-1, published-print=2010-1, issued=2010-1, created=2015-2-26] | Date Resolution: published-online (2010-1-1) | Populated 6 field(s): Abstract, Publisher, Author, Language, Article References, Times Cited
+    * [Row 43] (Unknown File) [DOI=10.1371/journal.pone.0196641 | PMID=29768435] "Tuna labels matter in Europe: Mislabelling rates in different tuna products"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1371/journal.pone.0196641 | Dates: [published-online=2018-5-16, issued=2018-5-16, created=2018-5-16] | Date Resolution: published-online (2018-5-16) | Populated 5 field(s): Publisher, Author, Language, Article References, Times Cited
+        -> Tier 3 (PubMed): PMID 29768435 (https://pubmed.ncbi.nlm.nih.gov/29768435/) | Populated 1 field(s): Abstract
+    * [Row 44] (Unknown File) [DOI=10.1108/ijhcqa-02-2014-0022 | PMID=26335168] "An EFQM excellence model for integrated healthcare governance"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1108/ijhcqa-02-2014-0022 | Dates: [published-print=2015-3-9, issued=2015-3-9, created=2015-2-16] | Date Resolution: issued (2015-3-9) | Populated 6 field(s): Abstract, Publisher, Author, Language, Article References, Times Cited
+    * [Row 45] (Unknown File) [DOI=10.1177/09514848261422167 | PMID=41705426] "Healthcare organization mergers and quality of care: Evidence from the Ital"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1177/09514848261422167 | Dates: [published-online=2026-2-18, issued=2026-2-18, created=2026-2-18] | Date Resolution: published-online (2026-2-18) | Populated 6 field(s): Abstract, Publisher, Author, Language, Article References, Times Cited
+    * [Row 46] (Unknown File) [DOI=10.1038/s43016-024-01085-9 | PMID=39753758] "A risk-based approach can guide safe cell line development and cell banking"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1038/s43016-024-01085-9 | Dates: [published-online=2025-1-3, issued=2025-1-3, created=2025-1-3] | Date Resolution: published-online (2025-1-3) | Populated 5 field(s): Publisher, Author, Language, Article References, Times Cited
+        -> Tier 3 (PubMed): PMID 39753758 (https://pubmed.ncbi.nlm.nih.gov/39753758/) | Populated 1 field(s): Abstract
+    * [Row 47] (Unknown File) [DOI=10.1093/annweh/wxx074 | PMID=29028258] "Between-User Reliability of Tier 1 Exposure Assessment Tools Used Under REA"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1093/annweh/wxx074 | Dates: [published-online=2017-8-28, published-print=2017-10, issued=2017-8-28, created=2017-7-26] | Date Resolution: published-online (2017-8-28) | Populated 5 field(s): Publisher, Author, Language, Article References, Times Cited
+        -> Tier 3 (PubMed): PMID 29028258 (https://pubmed.ncbi.nlm.nih.gov/29028258/) | Populated 1 field(s): Abstract
+    * [Row 48] (Unknown File) [DOI=10.1093/intqhc/mzag159 | PMID=42802423] "The I'-chart: a preliminary investigation of an improved individuals chart "
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1093/intqhc/mzag159 | Dates: [published-online=2026-9-26, published-print=2026-10-5, issued=2026-9-26, created=2026-9-26] | Date Resolution: published-online (2026-9-26) | Populated 6 field(s): Abstract, Publisher, Author, Language, Article References, Times Cited
+    * [Row 49] (Unknown File) [DOI=10.1177/1524839906292179 | PMID=1749495] "Formative evaluation of AARP's Active for Life campaign to improve walking "
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1177/1524839906292179 | Dates: [published-online=2007-10-1, published-print=2007-10, issued=2007-10, created=2007-5-9] | Date Resolution: published-online (2007-10-1) | Populated 6 field(s): Abstract, Publisher, Author, Language, Article References, Times Cited
+========================================================================================
+END OF AUDIT LOG [MOD-02-CASCADED-ENRICHMENT] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

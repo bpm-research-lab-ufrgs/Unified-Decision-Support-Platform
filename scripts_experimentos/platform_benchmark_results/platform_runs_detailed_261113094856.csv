@@ -1,0 +1,2 @@
+watermark,mode,fields_count,batch_id,batch_size,is_full_corpus,run_id,slice_file,duration_sec,throughput_rec_sec,throughput_rec_hour,doi_count,doi_coverage_pct,enriched_count,hit_rate_pct,dur_phase0_sec,dur_tier1_sec,dur_tier2_sec,dur_tier3_sec,dur_tier4_sec,dur_tier5_sec,dur_post_sec,dur_overhead_sec,phase0_pct,tier1_pct,tier2_pct,tier3_pct,tier4_pct,tier5_pct,post_pct,overhead_pct
+PLATFORM-OPT-V2,asano_parity,9,1,100,False,1,batch_01_100_run_01.csv,51.134,1.956,7040.3,86,86.0,99,99.0,24.034,5.977,10.79,6.63,2.216,0.001,0.118,0.248,48.1,12.0,21.6,13.3,4.4,0.0,0.2,0.5

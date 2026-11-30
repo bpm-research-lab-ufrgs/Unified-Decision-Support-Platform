@@ -1,0 +1,2 @@
+mode,batch_id,records,mean_duration_sec,mean_phase0_sec,p0_pct,mean_tier1_sec,t1_pct,mean_tier2_sec,t2_pct,mean_tier3_sec,t3_pct,mean_tier4_sec,t4_pct,mean_tier5_sec,t5_pct,mean_post_sec,post_pct
+full_fields,6,10000,486.37,242.53,49.9,84.91,17.5,86.11,17.7,19.46,4.0,21.2,4.4,0.02,0.0,9.26,1.9

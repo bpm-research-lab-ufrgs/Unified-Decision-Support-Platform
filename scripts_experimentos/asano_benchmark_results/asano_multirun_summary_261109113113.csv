@@ -1,0 +1,2 @@
+batch_id,records,num_runs,run_1_sec,run_2_sec,run_3_sec,mean_duration_sec,std_duration_sec,cv_pct,mean_throughput_rec_hour,mean_http_calls
+4,1000,1,7235.37,,,7235.37,0.0,0.0,497.6,8863

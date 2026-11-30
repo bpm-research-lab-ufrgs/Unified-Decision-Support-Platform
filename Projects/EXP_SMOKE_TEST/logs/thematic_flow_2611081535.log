@@ -1,0 +1,39 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — LONGITUDINAL THEMATIC FLOW & TOPIC EVOLUTION ANALYSIS
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : MOD-05-THEMATIC-FLOW
+  Active Project        : EXP_SMOKE_TEST (Projects/EXP_SMOKE_TEST/)
+  Timestamp (ISO-8601)  : 2026-11-08 15:35:30
+  Wall-Clock Latency    : 0.65 seconds (0.650 s)
+  Corpus Transformation : 5 in -> 5 out (Delta: +0 records)
+  Global Focus Mode     : Inactive (Full Dataset)
+  Git Commit Hash       : f16fb36
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB total (1.1 GB avail)
+  Core Dependencies     : pandas==2.2.2, numpy==2.0.1, streamlit==1.64.0, scikit-learn==1.7.1, bertopic==0.17.4, sentence-transformers==5.7.0
+  Deterministic Model   : all-MiniLM-L6-v2 (384-dim dense semantic embeddings)
+  Temporal Epochs       : 2 eras (2021-2022, 2023-2024)
+  Subtopics Extracted   : 4 era subtopics (NMF with nndsvda initialization)
+  Directed Lineage Links: 3 evolutionary transitions (Jaccard similarity >= 0.03)
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  Subtopic Extraction Method      : Non-Negative Matrix Factorization (NMF)
+  NMF Initialization              : nndsvda (Boutsidis & Gallopoulos, 2008)
+  Evolution Jaccard Threshold     : theta_J = 0.03 (Jaccard, 1912; Chavalarias & Cointet, 2013)
+  Topic Allocation Heuristic      : K_era = max(2, min(8, floor(N_era / 2)))
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  3.1. Temporal Epoch Decomposition & Volume:
+    - Epoch 1 (2021-2022): 2 articles | 2 subtopics
+    - Epoch 2 (2023-2024): 3 articles | 2 subtopics
+
+  3.2. Dominant Cross-Era Evolutionary Transitions (DAG Edges):
+    - [2021-2022 Topic 0] -> [2023-2024 Topic 0] : Jaccard = 0.142 | Status: Continuing Lineage
+    - [2021-2022 Topic 1] -> [2023-2024 Topic 1] : Jaccard = 0.095 | Status: Diverging Lineage
+----------------------------------------------------------------------------------------
+[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]
+  * Lineage 1: Algorithmic Fairness (2021) -> NLP Clinical Records (2023)
+========================================================================================
+END OF AUDIT LOG [MOD-05-THEMATIC-FLOW] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

@@ -1,0 +1,116 @@
+digraph Auditable_SLR_Pipeline {
+    rankdir=LR;
+    size="9.4,4.6!";
+    ratio="compress";
+    margin="0.06,0.06";
+    nodesep=0.18;
+    ranksep=0.25;
+    fontname="Segoe UI, Helvetica, Arial, sans-serif";
+    node [fontname="Segoe UI, Helvetica, Arial, sans-serif", fontsize=9, height=0.32, margin="0.10,0.05"];
+    edge [fontname="Segoe UI, Helvetica, Arial, sans-serif", fontsize=8, color="#0F172A", penwidth=1.1, arrowsize=0.65];
+
+    # ========================================================
+    # PHASE 1: SEARCH EXECUTION & INCLUSION CRITERIA FUNNEL
+    # ========================================================
+    subgraph cluster_search {
+        label = <<b>PHASE 1: SEARCH EXECUTION (MANUAL)</b><br/><font point-size="9">(Using Inclusion Criteria)</font><br/><br/><font point-size="9" color="#0369A1"><b>Initial Hits (Manual): 19,149 &nbsp;|&nbsp; Post-IC (Manual): 2,956 &nbsp;|&nbsp; Retrieved Studies: 2,956</b></font>>;
+        labeljust = "c";
+        fontsize = 11;
+        fontcolor = "#0369A1";
+        color = "#0284C7";
+        style = "solid";
+        penwidth = 1.2;
+        margin = 10;
+
+        header_ic_0 [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center"><b>IC 1</b></td></tr><tr><td align="center"><font point-size="8" color="#0369A1"><b>Peer-Reviewed Studies&emsp;&emsp;</b></font></td></tr></table>>, shape=box, style="filled,rounded", fillcolor="#F0F9FF", color="#0284C7", penwidth=1.2, fontsize=9, margin="0.15,0.05"];
+        header_ic_1 [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center"><b>IC 2</b></td></tr><tr><td align="center"><font point-size="8" color="#0369A1"><b>Publication Period (20...&emsp;&emsp;</b></font></td></tr></table>>, shape=box, style="filled,rounded", fillcolor="#F0F9FF", color="#0284C7", penwidth=1.2, fontsize=9, margin="0.15,0.05"];
+        header_ic_2 [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center"><b>IC 3</b></td></tr><tr><td align="center"><font point-size="8" color="#0369A1"><b>English Language&emsp;&emsp;</b></font></td></tr></table>>, shape=box, style="filled,rounded", fillcolor="#F0F9FF", color="#0284C7", penwidth=1.2, fontsize=9, margin="0.15,0.05"];
+        header_ic_0 -> header_ic_1 -> header_ic_2 [style=invis, weight=5];
+        db_init_0 [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center">ScienceDirect</td></tr><tr><td align="center"><b>8,377 hits</b></td></tr></table>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#0F172A", penwidth=1.3, fontsize=9, margin="0.12,0.06"];
+        db_0_ic_0 [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center">IC 1: <b>5,382</b></td></tr></table>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#0284C7", penwidth=1.1, fontsize=9, margin="0.10,0.05"];
+        db_init_0 -> db_0_ic_0 [color="#0284C7", penwidth=1.1];
+        db_0_ic_1 [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center">IC 2: <b>1,634</b></td></tr></table>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#0284C7", penwidth=1.1, fontsize=9, margin="0.10,0.05"];
+        db_0_ic_0 -> db_0_ic_1 [color="#0284C7", penwidth=1.1];
+        db_0_ic_2 [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center">IC 3: <b>1,634</b></td></tr></table>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#0284C7", penwidth=1.1, fontsize=9, margin="0.10,0.05"];
+        db_0_ic_1 -> db_0_ic_2 [color="#0284C7", penwidth=1.1];
+        db_init_1 [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center">IEEE Xplore</td></tr><tr><td align="center"><b>181 hits</b></td></tr></table>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#0F172A", penwidth=1.3, fontsize=9, margin="0.12,0.06"];
+        db_1_ic_0 [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center">IC 1: <b>169</b></td></tr></table>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#0284C7", penwidth=1.1, fontsize=9, margin="0.10,0.05"];
+        db_init_1 -> db_1_ic_0 [color="#0284C7", penwidth=1.1];
+        db_1_ic_1 [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center">IC 2: <b>34</b></td></tr></table>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#0284C7", penwidth=1.1, fontsize=9, margin="0.10,0.05"];
+        db_1_ic_0 -> db_1_ic_1 [color="#0284C7", penwidth=1.1];
+        db_1_ic_2 [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center">IC 3: <b>34</b></td></tr></table>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#0284C7", penwidth=1.1, fontsize=9, margin="0.10,0.05"];
+        db_1_ic_1 -> db_1_ic_2 [color="#0284C7", penwidth=1.1];
+        db_init_2 [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center">ACM Digital Library</td></tr><tr><td align="center"><b>1,944 hits</b></td></tr></table>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#0F172A", penwidth=1.3, fontsize=9, margin="0.12,0.06"];
+        db_2_ic_0 [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center">IC 1: <b>764</b></td></tr></table>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#0284C7", penwidth=1.1, fontsize=9, margin="0.10,0.05"];
+        db_init_2 -> db_2_ic_0 [color="#0284C7", penwidth=1.1];
+        db_2_ic_1 [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center">IC 2: <b>198</b></td></tr></table>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#0284C7", penwidth=1.1, fontsize=9, margin="0.10,0.05"];
+        db_2_ic_0 -> db_2_ic_1 [color="#0284C7", penwidth=1.1];
+        db_2_ic_2 [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center">IC 3: <b>198</b></td></tr></table>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#0284C7", penwidth=1.1, fontsize=9, margin="0.10,0.05"];
+        db_2_ic_1 -> db_2_ic_2 [color="#0284C7", penwidth=1.1];
+        db_init_3 [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center">SpringerLink</td></tr><tr><td align="center"><b>8,647 hits</b></td></tr></table>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#0F172A", penwidth=1.3, fontsize=9, margin="0.12,0.06"];
+        db_3_ic_0 [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center">IC 1: <b>4,132</b></td></tr></table>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#0284C7", penwidth=1.1, fontsize=9, margin="0.10,0.05"];
+        db_init_3 -> db_3_ic_0 [color="#0284C7", penwidth=1.1];
+        db_3_ic_1 [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center">IC 2: <b>1,094</b></td></tr></table>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#0284C7", penwidth=1.1, fontsize=9, margin="0.10,0.05"];
+        db_3_ic_0 -> db_3_ic_1 [color="#0284C7", penwidth=1.1];
+        db_3_ic_2 [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center">IC 3: <b>1,090</b></td></tr></table>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#0284C7", penwidth=1.1, fontsize=9, margin="0.10,0.05"];
+        db_3_ic_1 -> db_3_ic_2 [color="#0284C7", penwidth=1.1];
+        {rank=same; header_ic_0; db_0_ic_0; db_1_ic_0; db_2_ic_0; db_3_ic_0;}
+        header_ic_0 -> db_0_ic_0 [style=invis, weight=10];
+        {rank=same; header_ic_1; db_0_ic_1; db_1_ic_1; db_2_ic_1; db_3_ic_1;}
+        header_ic_1 -> db_0_ic_1 [style=invis, weight=10];
+        {rank=same; header_ic_2; db_0_ic_2; db_1_ic_2; db_2_ic_2; db_3_ic_2;}
+        header_ic_2 -> db_0_ic_2 [style=invis, weight=10];
+        {rank=same; db_init_0; db_init_1; db_init_2; db_init_3;}
+    }
+
+    total_retrieved_pool [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center"><b>2,956</b></td></tr><tr><td align="center"><font point-size="7" color="#0F172A"><b>RETRIEVED STUDIES</b>&emsp;&emsp;</font></td></tr><tr><td align="center"><font point-size="7" color="#64748B">(Identification Intake)&emsp;&emsp;&emsp;&emsp;</font></td></tr></table>>, shape=box, style="rounded,filled,bold", color="#0F172A", penwidth=1.4, fillcolor="#F8FAFC", fontsize=9, width=1.0, height=0.42];
+    db_0_ic_2 -> total_retrieved_pool;
+    db_1_ic_2 -> total_retrieved_pool;
+    db_2_ic_2 -> total_retrieved_pool;
+    db_3_ic_2 -> total_retrieved_pool;
+    dedup_tag [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center"><b>- 13</b></td></tr><tr><td align="center"><font point-size="7" color="#DC2626"><b>DUPLICATES&emsp;</b></font></td></tr></table>>, shape=box, style="filled", color="#DC2626", penwidth=1.0, fillcolor="#FEF2F2", fontsize=8, width=0.75, height=0.32];
+    total_retrieved_pool -> dedup_tag [color="#DC2626", penwidth=1.0, style=dashed];
+    total_screen_pool [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center"><b>2,943</b></td></tr><tr><td align="center"><font point-size="7" color="#0369A1"><b>ENTERED SCREENING&emsp;&emsp;&emsp;</b></font></td></tr><tr><td align="center"><font point-size="7" color="#0284C7">(Unique Candidate Pool)&emsp;&emsp;&emsp;&emsp;&emsp;</font></td></tr></table>>, shape=box, style="rounded,filled,bold", color="#0369A1", penwidth=1.6, fillcolor="#E0F2FE", fontsize=10, width=1.0, height=0.42];
+    total_retrieved_pool -> total_screen_pool [color="#0284C7", penwidth=1.5];
+    {rank=same; total_retrieved_pool; dedup_tag;}
+
+    subgraph cluster_selection {
+        label = <<b>PHASE 2: SELECTION OF PUBLICATIONS</b><br/><font point-size="9">(Using Exclusion Criteria)</font><br/><br/><font point-size="9" color="#DC2626"><b>Total Excluded: 2,904</b></font> &nbsp;&emsp;&emsp;|&nbsp; <font point-size="9" color="#166534"><b>Current / Final Yield: 39</b></font>>;
+        labeljust = "c";
+        fontsize = 11;
+        fontcolor = "#0369A1";
+        color = "#0369A1";
+        style = "dashed";
+        penwidth = 1.2;
+        margin = 10;
+
+        ec_box_0 [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center">EC 1:</td></tr><tr><td align="center"><b>Not related to BPM&emsp;</b></td></tr><tr><td align="center"><font point-size="8" color="#166534">Passed: 286</font></td></tr></table>>, shape=box, style="rounded,filled", fillcolor="#E0F2FE", color="#0284C7", penwidth=1.3, fontsize=9, margin="0.10,0.06"];
+        ec_cnt_0 [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center"><b>- 2,657</b></td></tr><tr><td align="center"><font point-size="7" color="#DC2626"><b>EXCLUDED</b></font></td></tr></table>>, shape=box, style="filled", color="#DC2626", penwidth=1.0, fillcolor="#FEF2F2", fontsize=8, width=0.7, height=0.3];
+        ec_box_0 -> ec_cnt_0 [color="#DC2626", penwidth=1.0, style=dashed];
+        {rank=same; ec_box_0; ec_cnt_0;}
+        ec_box_1 [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center">EC 2:</td></tr><tr><td align="center"><b>Outside Startup Cont...&emsp;</b></td></tr><tr><td align="center"><font point-size="8" color="#166534">Passed: 40</font></td></tr></table>>, shape=box, style="rounded,filled", fillcolor="#E0F2FE", color="#0284C7", penwidth=1.3, fontsize=9, margin="0.10,0.06"];
+        ec_cnt_1 [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center"><b>- 246</b></td></tr><tr><td align="center"><font point-size="7" color="#DC2626"><b>EXCLUDED</b></font></td></tr></table>>, shape=box, style="filled", color="#DC2626", penwidth=1.0, fillcolor="#FEF2F2", fontsize=8, width=0.7, height=0.3];
+        ec_box_1 -> ec_cnt_1 [color="#DC2626", penwidth=1.0, style=dashed];
+        {rank=same; ec_box_1; ec_cnt_1;}
+        ec_box_2 [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center">EC 3:</td></tr><tr><td align="center"><b>No Free Full-Text Ac...&emsp;</b></td></tr><tr><td align="center"><font point-size="8" color="#166534">Passed: 39</font></td></tr></table>>, shape=box, style="rounded,filled", fillcolor="#E0F2FE", color="#0284C7", penwidth=1.3, fontsize=9, margin="0.10,0.06"];
+        ec_cnt_2 [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center"><b>- 1</b></td></tr><tr><td align="center"><font point-size="7" color="#DC2626"><b>EXCLUDED</b></font></td></tr></table>>, shape=box, style="filled", color="#DC2626", penwidth=1.0, fillcolor="#FEF2F2", fontsize=8, width=0.7, height=0.3];
+        ec_box_2 -> ec_cnt_2 [color="#DC2626", penwidth=1.0, style=dashed];
+        {rank=same; ec_box_2; ec_cnt_2;}
+        ec_box_0 -> ec_box_1 [color="#0284C7", penwidth=1.2];
+        ec_box_1 -> ec_box_2 [color="#0284C7", penwidth=1.2];
+    }
+
+    total_screen_pool -> ec_box_0 [color="#0284C7", penwidth=1.4];
+    final_selected [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center"><b>39</b></td></tr><tr><td align="center"><font point-size="8" color="#166534"><b>FINAL INCLUDED</b></font></td></tr></table>>, shape=box, style="rounded,filled,bold", color="#16A34A", penwidth=1.8, fillcolor="#DCFCE7", fontsize=10, width=0.9, height=0.4];
+    ec_box_2 -> final_selected [penwidth=1.5, color="#16A34A"];
+
+    db_out_0 [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center">ScienceDirect:</td></tr><tr><td align="center"><b>22 included</b></td></tr></table>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#16A34A", penwidth=1.2, fontsize=9, margin="0.10,0.05"];
+    final_selected -> db_out_0 [color="#16A34A", penwidth=1.0];
+    db_out_1 [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center">IEEE Xplore:</td></tr><tr><td align="center"><b>0 included</b></td></tr></table>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#16A34A", penwidth=1.2, fontsize=9, margin="0.10,0.05"];
+    final_selected -> db_out_1 [color="#16A34A", penwidth=1.0];
+    db_out_2 [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center">ACM Digital Library:</td></tr><tr><td align="center"><b>3 included</b></td></tr></table>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#16A34A", penwidth=1.2, fontsize=9, margin="0.10,0.05"];
+    final_selected -> db_out_2 [color="#16A34A", penwidth=1.0];
+    db_out_3 [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center">SpringerLink:</td></tr><tr><td align="center"><b>14 included</b></td></tr></table>>, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#16A34A", penwidth=1.2, fontsize=9, margin="0.10,0.05"];
+    final_selected -> db_out_3 [color="#16A34A", penwidth=1.0];
+    {rank=same; db_out_0; db_out_1; db_out_2; db_out_3;}
+}

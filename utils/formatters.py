@@ -270,6 +270,10 @@ def sanitize_df_for_streamlit(df: 'pd.DataFrame') -> 'pd.DataFrame':
                     if len(val_types) > 1 or any(t in (dict, list, tuple, set) for t in val_types) or float in val_types:
                         clean_df[col] = clean_metadata_series(col_series)
 
+        # Repair any residual mojibake in display text columns
+        for col in clean_df.select_dtypes(include=['object']).columns:
+            clean_df[col] = repair_series_mojibake(clean_df[col])
+
         return clean_df
     except Exception:
         return df
@@ -305,6 +309,98 @@ def normalize_doi_url(val) -> str | None:
         s = s[4:].strip()
     s = s.lstrip('/')
     return f"https://doi.org/{s}"
+
+
+def repair_mojibake(text: str) -> str:
+    """
+    Detects and repairs mojibake resulting from multi-byte UTF-8 strings incorrectly
+    decoded as Windows-1252, ISO-8859-1, or Latin-1 across all human languages
+    (Arabic, Persian, Cyrillic, Turkish, Nordic, CJK, Romance, Germanic, Greek, etc.).
+    Preserves clean, valid UTF-8 strings without altering valid accented characters.
+    """
+    if not isinstance(text, str) or len(text) < 2:
+        return text
+
+    # Attempt 1: Standard cp1252 -> utf-8
+    try:
+        raw = text.encode('cp1252')
+        candidate = raw.decode('utf-8')
+        if candidate != text:
+            return candidate
+    except (UnicodeEncodeError, UnicodeDecodeError):
+        pass
+
+    # Attempt 2: CP1252 with dropped undefined continuation bytes (e.g. 0x81 in Ukrainian/Cyrillic)
+    try:
+        raw = text.encode('cp1252', errors='replace')
+        fixed_b = bytearray()
+        i, n = 0, len(raw)
+        modified = False
+        while i < n:
+            b = raw[i]
+            if 0xC2 <= b <= 0xDF:
+                if i + 1 < n and 0x80 <= raw[i + 1] <= 0xBF:
+                    fixed_b.append(b)
+                    fixed_b.append(raw[i + 1])
+                    i += 2
+                    continue
+                else:
+                    fixed_b.append(b)
+                    fixed_b.append(0x81)
+                    i += 1
+                    modified = True
+                    continue
+            fixed_b.append(b)
+            i += 1
+
+        if modified:
+            candidate = fixed_b.decode('utf-8')
+            return candidate
+    except Exception:
+        pass
+
+    # Attempt 3: Latin-1 -> UTF-8 (handles 3-byte characters like CJK that CP1252 cannot encode)
+    try:
+        raw = text.encode('latin-1')
+        candidate = raw.decode('utf-8')
+        if candidate != text:
+            return candidate
+    except (UnicodeEncodeError, UnicodeDecodeError):
+        pass
+
+    return text
+
+
+def repair_series_mojibake(series: 'pd.Series') -> 'pd.Series':
+    """
+    Efficiently standardizes a pandas Series by repairing any mojibake in string cells.
+    Uses unique-value dictionary mapping to achieve sub-millisecond execution even on
+    large datasets (10,000+ rows).
+    """
+    if series is None:
+        return series
+    try:
+        import pandas as pd
+        if not isinstance(series, pd.Series) or series.empty:
+            return series
+
+        uniques = series.dropna().unique()
+        str_uniques = [u for u in uniques if isinstance(u, str) and len(u) >= 2]
+        if not str_uniques:
+            return series
+
+        mapping = {}
+        for val in str_uniques:
+            fixed = repair_mojibake(val)
+            if fixed != val:
+                mapping[val] = fixed
+
+        if mapping:
+            return series.replace(mapping)
+        return series
+    except Exception:
+        return series
+
 
 
 

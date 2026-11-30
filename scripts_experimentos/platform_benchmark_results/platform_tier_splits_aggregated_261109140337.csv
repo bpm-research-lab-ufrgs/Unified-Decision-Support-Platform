@@ -1,0 +1,5 @@
+mode,batch_id,records,mean_duration_sec,mean_phase0_sec,p0_pct,mean_tier1_sec,t1_pct,mean_tier2_sec,t2_pct,mean_tier3_sec,t3_pct,mean_tier4_sec,t4_pct,mean_tier5_sec,t5_pct,mean_post_sec,post_pct
+asano_parity,1,100,0.01,0.0,9.1,0.01,45.5,0.0,18.2,0.0,9.1,0.0,9.1,0.0,0.0,0.0,0.0
+asano_parity,2,250,0.03,0.0,11.5,0.01,50.0,0.0,15.4,0.0,7.7,0.0,7.7,0.0,3.8,0.0,3.8
+full_fields,1,100,0.01,0.0,8.8,0.01,44.1,0.0,17.6,0.0,8.8,0.0,8.8,0.0,0.0,0.0,0.0
+full_fields,2,250,0.03,0.0,11.4,0.01,49.4,0.0,15.2,0.0,7.6,0.0,7.6,0.0,3.8,0.0,3.8

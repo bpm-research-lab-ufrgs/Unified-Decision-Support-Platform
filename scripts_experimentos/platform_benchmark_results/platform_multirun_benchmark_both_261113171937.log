@@ -1,0 +1,52 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — MULTI-RUN PLATFORM BENCHMARK (EXPERIMENT E3)
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : BENCHMARK-PLATFORM-MULTIRUN
+  Benchmark Watermark   : PLATFORM-OPT-V5 (Intra-Run Caches Active + Inter-Run Flush + Lossless Key Failover)
+  Active Project        : Unified_Decision_Support_Platform (Cascaded Enrichment Engine)
+  Timestamp (ISO-8601)  : 2026-11-13 17:27:43
+  Wall-Clock Latency    : 482.62 s (8.04 min / 0.13 h)
+  Corpus Transformation : 6 completed run(s) across 2 evaluation tiers
+  Execution Concurrency : Multi-Threaded (4 concurrent worker threads in Phase 0)
+  Git Commit Hash       : Unversioned/Clean
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  Corpus Query Keyword          : 'Business Process Management' (PubMed N = 10,000)
+  Evaluation Modes              : ASANO_PARITY (9 fields), FULL_FIELDS (25 fields)
+  Replication Count (Runs)      : 3 test runs per batch tier
+  OpenAlex Polite Rate Limit    : ~6.6 req/s (Batch size = 50 DOIs per HTTP filter)
+  PubMed eFetch Batch Size      : 100 PMIDs per XML request (NCBI polite pool)
+  Semantic Scholar Batch Size   : 500 DOIs per POST request
+  Fuzzy Record-Linkage Match    : composite title+author+year >= 0.82 (Christen, 2012)
+  Cold Cache Flush              : Always True Per-Run (Intra-Run Caches Enabled, Purged Before & After Each Run)
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  3.1. Multi-Run Scalability & Throughput Across Disjoint Batches (Mean ± Std):
+  Mode           | Batch    |  Records |  Runs |  Run 1 (s) |  Run 2 (s) |  Run 3 (s) | Mean Dur (s) |  Std (s) |  CV (%) | Throughput (rec/h)
+  ---------------------------------------------------------------------------------------------------------------------------------------
+  ASANO_PARITY   | Batch 04 |    1,000 |     3 |      77.97 |      77.29 |      77.54 |        77.60 |     0.34 |    0.4% |            46392.7
+  FULL_FIELDS    | Batch 04 |    1,000 |     3 |      85.78 |      82.36 |      81.42 |        83.19 |     2.29 |    2.8% |            43297.8
+
+  3.2. Asano-Parity (9 Fields) vs. Full Attributes (25 Fields) Overhead Analysis:
+  Batch    |  Records |   Parity Dur (s) |   Full Dur (s) |    Delta (s) |   Overhead (%) | Statistical Conclusion          
+  -------------------------------------------------------------------------------------------------------------------
+  Batch 04 |    1,000 |            77.60 |          83.19 |        +5.59 |          +7.2% | Moderate delta (+7.2%)          
+
+  3.3. Granular Architectural Tier Latency Profiling (Cascaded Waterfall Means):
+  Mode           | Batch    |  Records |  Phase 0 (s) |   Tier 1 (s) |   Tier 2 (s) |   Tier 3 (s) |   Tier 4 (s) |   Tier 5 (s) |   Post (s) |  Total Dur (s)
+  -------------------------------------------------------------------------------------------------------------------------------------------------
+  ASANO_PARITY   | Batch 04 |    1,000 | 27.15 (35.0%) | 11.38 (14.7%) |  2.86 (3.7%) |  1.76 (2.3%) | 32.31 (41.6%) |  0.00 (0.0%) | 0.72 (0.9%) |          77.60
+  FULL_FIELDS    | Batch 04 |    1,000 | 23.84 (28.7%) |  7.79 (9.4%) |  6.53 (7.8%) |  0.88 (1.1%) | 41.28 (49.6%) |  0.00 (0.0%) | 0.67 (0.8%) |          83.19
+----------------------------------------------------------------------------------------
+[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]
+  Total Batches Evaluated  : 1
+  Total Replicate Runs     : 6
+  Total Records Processed  : 6,000 record evaluations
+  Overall Mean Hit Rate    : 97.8%
+  Overall Mean DOI Coverage: 83.9%
+========================================================================================
+END OF AUDIT LOG [BENCHMARK-PLATFORM-MULTIRUN] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

@@ -1,0 +1,5 @@
+batch,records_count,duration_sec,throughput_rec_sec,throughput_rec_hour,http_calls
+1,5,0.75,6.711,24159.4,35
+2,5,0.74,6.777,24396.0,35
+3,5,0.74,6.782,24414.8,35
+4,5,0.74,6.759,24332.7,35

@@ -1,0 +1,77 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — GEOGRAPHIC PROVENANCE & TRANSNATIONAL COLLABORATION
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : MOD-07A-GEOGRAPHIC-PROVENANCE
+  Active Project        : Rita_v1-1 (Projects/Rita_v1-1/)
+  Timestamp (ISO-8601)  : 2026-11-28 11:16:13
+  Corpus Transformation : 478 in -> 461 out (Delta: -17 records)
+  Global Focus Mode     : Inactive (Full Dataset)
+  No-Author Filter      : Active (Default)
+  Git Commit Hash       : 38bd92f
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB total (1.0 GB avail)
+  Core Dependencies     : pandas==2.2.2, numpy==2.0.1, streamlit==1.64.0, scikit-learn==1.7.1, bertopic==0.17.4, sentence-transformers==5.7.0
+  Deterministic Model   : all-MiniLM-L6-v2 (384-dim dense semantic embeddings)
+  Explicit Country at Intake: 461 (96.4%)
+  Recovered via 3-Layer Regex: +0 (0.0%)
+  Total Geographic Coverage: 461 / 478 (96.4%)
+  Distinct Countries Mapped: 17 countries
+  3-Way Origin (vs. Brazil): Domestic-Only: 425 (92.2%) | Bilateral Host Co-Authorship: 14 (3.0%) | Exclusively External: 22 (4.8%)
+  International Co-Authorship: 17 multi-country papers (3.7%) | 10 bilateral links
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  Layer 1 Gazetteer               : Sovereign nations, ISO codes, and multilingual exonyms (Brasil, Deutschland, Espana, etc.)
+  Layer 2 Sub-National Regex      : US States, Brazilian Federative Units (UF), Canadian Provinces, European/Asian hubs
+  Layer 3 Academic Dictionary     : 500+ global universities, research institutes (CNRS, CSIC, Max Planck, Fiocruz, etc.) & TLDs
+  Conference Venue Exclusion      : Strict exclusion of 'Location' field to prevent mistaking conference venues for author origin
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  3.1. Corpus Geographic Completeness & Heuristic Recovery Waterfall:
+    - Total Publications in Corpus          :     478 (100.0%)
+    - Affiliations Metadata Present         :     471 ( 98.5%)
+    - Author Address Metadata Present       :     471 ( 98.5%)
+    - Explicit Country Present in Raw Data  :     461 ( 96.4%)
+    - Country Recovered via 3-Layer Regex   :       0 (  0.0%)
+    - TOTAL GEOGRAPHIC PROVENANCE IDENTIFIED:     461 ( 96.4%)
+    - Unresolved Records (Missing Country)  :      17 (  3.6%)
+    - Modal Country (Brazil            ):     425 domestic (92.2%) | 14 bilateral (3.0%) | 22 ext.-only (4.8%)
+
+  3.2. Top-20 Most Productive Countries in Corpus:
+  Rank | Country                        | Publications | Corpus Share (%) | Heuristic Recovered
+  --------------------------------------------------------------------------------------------
+     1 | Brazil                         |          439 |            91.8% |                   0
+     2 | Portugal                       |            8 |             1.7% |                   0
+     3 | United States                  |            8 |             1.7% |                   0
+     4 | Canada                         |            5 |             1.0% |                   0
+     5 | Germany                        |            3 |             0.6% |                   0
+     6 | Indonesia                      |            2 |             0.4% |                   0
+     7 | Spain                          |            2 |             0.4% |                   0
+     8 | France                         |            2 |             0.4% |                   0
+     9 | Morocco                        |            1 |             0.2% |                   0
+    10 | South Korea                    |            1 |             0.2% |                   0
+    11 | United Kingdom                 |            1 |             0.2% |                   0
+    12 | India                          |            1 |             0.2% |                   0
+    13 | Bulgaria                       |            1 |             0.2% |                   0
+    14 | Tunisia                        |            1 |             0.2% |                   0
+    15 | Australia                      |            1 |             0.2% |                   0
+    16 | Switzerland                    |            1 |             0.2% |                   0
+    17 | Argentina                      |            1 |             0.2% |                   0
+
+  3.3. Top-15 Transnational Co-Authorship Bilateral Partnerships:
+    [01] Brazil                 <-> United States          :     6 joint publications
+    [02] Brazil                 <-> Canada                 :     3 joint publications
+    [03] South Korea            <-> United States          :     1 joint publications
+    [04] Brazil                 <-> United Kingdom         :     1 joint publications
+    [05] Brazil                 <-> Germany                :     1 joint publications
+    [06] France                 <-> Tunisia                :     1 joint publications
+    [07] Brazil                 <-> France                 :     1 joint publications
+    [08] Brazil                 <-> Portugal               :     1 joint publications
+    [09] Brazil                 <-> Switzerland            :     1 joint publications
+    [10] Argentina              <-> United States          :     1 joint publications
+----------------------------------------------------------------------------------------
+[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]
+  Showing 0 of 0 publications recovered via 3-Layer Heuristic Deduction:
+========================================================================================
+END OF AUDIT LOG [MOD-07A-GEOGRAPHIC-PROVENANCE] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

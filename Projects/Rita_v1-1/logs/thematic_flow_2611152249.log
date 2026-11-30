@@ -1,0 +1,55 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — LONGITUDINAL THEMATIC FLOW & NMF EVOLUTION DAG
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : MOD-05-THEMATIC-FLOW
+  Active Project        : Rita_v1-1 (Projects/Rita_v1-1/)
+  Timestamp (ISO-8601)  : 2026-11-15 22:49:00
+  Corpus Transformation : 478 in -> 478 out (Delta: +0 records)
+  Global Focus Mode     : Inactive (Full Dataset)
+  No-Author Filter      : Active (Hidden: 5 no-author records)
+  Git Commit Hash       : f16fb36
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB total (1.1 GB avail)
+  Core Dependencies     : pandas==2.2.2, numpy==2.0.1, streamlit==1.64.0, scikit-learn==1.7.1, bertopic==0.17.4, sentence-transformers==5.7.0
+  Deterministic Model   : all-MiniLM-L6-v2 (384-dim dense semantic embeddings)
+  Temporal Eras Partitioned: 4 eras (2004-2012, 2013-2018, 2019-2024, 2025-2026)
+  Total NMF Topic Nodes : 12 nodes across 4 eras
+  Active Evolutionary Links: 6 directed transitions (Mean Sim=0.2925, Max=0.4293)
+  GenAI Node Labels Active: 0 labeled nodes
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  Sub-Topic Matrix Factorization  : NMF init=nndsvda, max_iter=200, random_state=42 (Boutsidis & Gallopoulos, 2008)
+  TF-IDF Representation           : max_df=0.95 (if N_era>5), min_df=2 (if N_era>2); (1,2) n-grams; normalized basis weights
+  Adaptive Era Topic Count K(N)   : K = max(3, min(12, floor(N_era/35)))
+  Top Lexical Descriptor Set      : Top-25 weighted NMF basis words + Top-3 medoid titles per era sub-topic
+  Longitudinal Continuity Metric  : Hybrid Weighted Jaccard + Inclusion Index >= 0.12 (Cobo et al., 2011; Greene et al., 2014; engineering threshold)
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  3.1. Temporal Era & NMF Sub-Topic Node Inventory (with Evolutionary Event Classification):
+  Node ID   | Era Window  |  Docs | Evolutionary Event         | Display Label / AI Name          | Top-5 NMF Keywords
+  ----------------------------------------------------------------------------------------------------------------------
+  E1_T1     | 2004-2012   |    63 | Foundational Era • Single  | 2004-2012: T1                    | data, software, engineering, language, business
+  E1_T2     | 2004-2012   |     9 | Foundational Era • Dissolu | 2004-2012: T2                    | revista, rita, informática, revista informática, aplicada
+  E1_T3     | 2004-2012   |    49 | Foundational Era • Diverge | 2004-2012: T3                    | sistemas, modelo, fuzzy, algoritmos, imagens
+  E2_T1     | 2013-2018   |    59 | Continuation • Dissolution | 2013-2018: T1                    | agentes, software, dados, sistemas, humanities
+  E2_T2     | 2013-2018   |    48 | Continuation               | 2013-2018: T2                    | programming, data, computer, image, system
+  E2_T3     | 2013-2018   |    25 | Continuation • Dissolution | 2013-2018: T3                    | imagens, detecção, método, leucócitos, características
+  E3_T1     | 2019-2024   |    28 | Emergence (Born) • Single  | 2019-2024: T1                    | cloud, energy, availability, computing, service
+  E3_T2     | 2019-2024   |    81 | Continuation               | 2019-2024: T2                    | neural, learning, machine, data, convolutional
+  E3_T3     | 2019-2024   |     8 | Emergence (Born) • Dissolu | 2019-2024: T3                    | process, business process, business, management, conceptual
+  E4_T1     | 2025-2026   |    46 | Continuation               | 2025-2026: T1                    | segmentation, neural, learning, network, image
+  E4_T2     | 2025-2026   |    14 | Emergence (Born)           | 2025-2026: T2                    | cancer, skin, breast, breast cancer, diagnosis
+  E4_T3     | 2025-2026   |    48 | Continuation               | 2025-2026: T3                    | detection, object, production, object detection, counting
+----------------------------------------------------------------------------------------
+[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]
+  Top-6 Strongest Longitudinal Thematic Lineages (by Hybrid Similarity):
+  [01] 2019-2024 (Topic 2) --> 2025-2026 (Topic 1) | Sim = 0.4293 | Weight = 347
+  [02] 2004-2012 (Topic 3) --> 2013-2018 (Topic 1) | Sim = 0.4032 | Weight = 197
+  [03] 2013-2018 (Topic 2) --> 2019-2024 (Topic 2) | Sim = 0.3235 | Weight = 155
+  [04] 2004-2012 (Topic 1) --> 2013-2018 (Topic 2) | Sim = 0.2761 | Weight = 173
+  [05] 2004-2012 (Topic 3) --> 2013-2018 (Topic 3) | Sim = 0.1648 | Weight = 80
+  [06] 2019-2024 (Topic 1) --> 2025-2026 (Topic 3) | Sim = 0.1581 | Weight = 44
+========================================================================================
+END OF AUDIT LOG [MOD-05-THEMATIC-FLOW] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

@@ -105,6 +105,107 @@ def remove_blank_rows(df: pd.DataFrame) -> pd.DataFrame:
     return df_valid
 
 # ---------------------------------------------------------
+# RIS Fallback Parsing Logic (handles non-standard tags like DESCRIPTORS and bare 'ER  -')
+# ---------------------------------------------------------
+_RIS_TAG_RE = re.compile(r'^([A-Z0-9_]{2,20})\s{1,4}-\s*(.*)$')
+_RIS_KEY_MAP = {
+    'TY': 'type_of_reference',
+    'T1': 'title',
+    'TI': 'title',
+    'CT': 'title',
+    'A1': 'authors',
+    'AU': 'authors',
+    'A2': 'secondary_authors',
+    'ED': 'secondary_authors',
+    'Y1': 'year',
+    'PY': 'year',
+    'JF': 'journal_name',
+    'JO': 'journal_name',
+    'JA': 'journal_name',
+    'T2': 'secondary_title',
+    'J2': 'secondary_title',
+    'N2': 'abstract',
+    'AB': 'abstract',
+    'KW': 'keywords',
+    'DE': 'keywords',
+    'DESCRIPTORS': 'keywords',
+    'DO': 'doi',
+    'SP': 'start_page',
+    'EP': 'end_page',
+    'VL': 'volume',
+    'IS': 'issue',
+    'PB': 'publisher',
+    'SN': 'issn',
+    'AD': 'address',
+    'CY': 'location',
+    'LA': 'language',
+    'UR': 'url',
+    'L1': 'url',
+    'L2': 'url',
+    'ID': 'id',
+    'AN': 'id',
+    'PMID': 'pmid',
+    'M3': 'm3',
+    'N1': 'notes',
+}
+_RIS_LIST_FIELDS = {'authors', 'secondary_authors', 'keywords'}
+
+
+def _parse_ris_fallback(text: str) -> list[dict]:
+    """Tolerant RIS parser for exports that fail rispy (e.g. PsycNET DESCRIPTORS or bare 'ER  -')."""
+    entries: list[dict] = []
+    current: dict = {}
+    last_field: str | None = None
+
+    for raw_line in text.splitlines():
+        line = raw_line.rstrip('\r\n')
+        stripped = line.strip()
+        if not stripped:
+            continue
+
+        match = _RIS_TAG_RE.match(line)
+        if match:
+            tag, val = match.group(1), match.group(2).strip()
+            if tag == 'ER':
+                if current:
+                    entries.append(current)
+                    current = {}
+                last_field = None
+                continue
+            if tag == 'TY' and current:
+                entries.append(current)
+                current = {}
+
+            field = _RIS_KEY_MAP.get(tag, tag.lower())
+            last_field = field
+            if field in _RIS_LIST_FIELDS:
+                current.setdefault(field, [])
+                if val:
+                    if tag == 'DESCRIPTORS' and ';' in val:
+                        current[field].extend(p.strip() for p in val.split(';') if p.strip())
+                    else:
+                        current[field].append(val)
+            else:
+                if field in current and current[field]:
+                    current[field] = f"{current[field]}; {val}" if val else current[field]
+                else:
+                    current[field] = val
+        elif last_field and stripped:
+            if last_field in _RIS_LIST_FIELDS:
+                if current.get(last_field):
+                    current[last_field][-1] = f"{current[last_field][-1]} {stripped}"
+                else:
+                    current[last_field] = [stripped]
+            else:
+                prev = current.get(last_field, '')
+                current[last_field] = f"{prev} {stripped}".strip()
+
+    if current:
+        entries.append(current)
+    return entries
+
+
+# ---------------------------------------------------------
 # NBIB Parsing Logic
 # ---------------------------------------------------------
 def parse_nbib(text: str) -> pd.DataFrame:
@@ -311,7 +412,7 @@ def normalize_columns(df: pd.DataFrame) -> pd.DataFrame:
         "pmid": "PMID", "pubmed id": "PMID", "pm": "PMID",
         "pmcid": "PMCID", "pubmed central id": "PMCID", "pmc": "PMCID",
         "eid": "Scopus ID", "scopus id": "Scopus ID",
-        "submission id": "Local ID", "id": "Local ID", "an": "Local ID", "oid": "Local ID", "lid": "Local ID", "accession number": "Local ID", "ut": "Local ID",
+        "submission id": "Local ID", "id": "Local ID", "an": "Local ID", "oid": "Local ID", "lid": "Local ID", "accession number": "Local ID", "accession_number": "Local ID", "ut": "Local ID",
         "openalex id": "OpenAlex ID", "openalex_id": "OpenAlex ID", "openalex": "OpenAlex ID",
         "issn": "ISSN", "issns": "ISSN", "journal issn (print version)": "ISSN", "journal eissn (online version)": "ISSN", "sn": "ISSN", "eissn": "ISSN", "pissn": "ISSN", "ei": "ISSN",
         "isbn": "ISBN", "isbns": "ISBN", "bn": "ISBN",
@@ -320,7 +421,7 @@ def normalize_columns(df: pd.DataFrame) -> pd.DataFrame:
 
         # 2. Títulos e Conteúdo
         "title": "Title", "article title": "Title", "document title": "Title", "título": "Title", "titulo": "Title", 
-        "documenttitle": "Title", "journal title": "Title", "ti": "Title", "t1": "Title",
+        "documenttitle": "Title", "ti": "Title", "t1": "Title",
         "primary_title": "Title", "primary title": "Title", "item title": "Title", "item_title": "Title",
         "short title": "Short Title", "shorttitle": "Short Title",
 
@@ -350,14 +451,14 @@ def normalize_columns(df: pd.DataFrame) -> pd.DataFrame:
         "wc": "Concepts", "sc": "Concepts", "web of science categories": "Concepts", "web of science category": "Concepts", "research areas": "Concepts", "research area": "Concepts",
 
         # 5. Contexto de Publicação (Distinção de Journal vs Publisher vs Detalhes)
-        "journal": "Journal", "journal name": "Journal", "source title": "Journal", "publicationname": "Journal", "publication name": "Journal", 
+        "journal": "Journal", "journal name": "Journal", "journal title": "Journal", "source title": "Journal", "publicationname": "Journal", "publication name": "Journal", 
         "publication title": "Journal", "book series title": "Journal", "book_series_title": "Journal",
         "journal/book": "Journal", "source": "Journal", "booktitle": "Journal", "jt": "Journal", "jf": "Journal", "so": "Journal", 
-        "j2": "Journal", "t2": "Journal", "j9": "Journal", "ji": "Journal", "abbreviated source title": "Journal", "conference": "Journal", "proceedings": "Journal", "series": "Journal",
+        "j2": "Journal", "t2": "Journal", "j9": "Journal", "ji": "Journal", "secondary title": "Journal", "secondary_title": "Journal", "secondary_titles": "Journal", "abbreviated source title": "Journal", "conference": "Journal", "proceedings": "Journal", "series": "Journal",
         "publisher": "Publisher", "editor": "Publisher", "editors": "Publisher", "pb": "Publisher", "pu": "Publisher", "host organization": "Publisher", "publishing house": "Publisher",
         "volume": "Volume", "vol": "Volume", "vl": "Volume", "vi": "Volume", "journal volume": "Volume",
         "issue": "Issue", "is": "Issue", "ip": "Issue", "number": "Issue", "no": "Issue", "journal issue": "Issue",
-        "pages": "Pages", "page": "Pages", "page start": "Pages", "page end": "Pages", "start page": "Pages", "end page": "Pages", "sp": "Pages", "ep": "Pages", "bp": "Pages", "pg": "Pages", 
+        "pages": "Pages", "page": "Pages", "page start": "Pages", "page end": "Pages", "start page": "Pages", "end page": "Pages", "start_page": "Pages", "end_page": "Pages", "sp": "Pages", "ep": "Pages", "bp": "Pages", "pg": "Pages", 
         "pages count": "Pages", "article number": "Pages", "artno": "Pages", "art. no.": "Pages", "ar": "Pages",
 
         # 6. Métricas, Datas e Impacto
@@ -481,13 +582,19 @@ def normalize_columns(df: pd.DataFrame) -> pd.DataFrame:
 
     # Author Standardization: Ensure all author names are in Western format (First Name First) and academic degrees are stripped
     if 'Author' in df.columns:
-        from features.gender import standardize_author_string
+        from utils.author_utils import standardize_author_string
         def _std_author(val):
             if pd.notna(val) and str(val).strip() and str(val).strip().lower() not in ('nan', '<na>', 'none'):
                 std = standardize_author_string(str(val))
                 return std if std else val
             return val
         df['Author'] = df['Author'].apply(_std_author)
+
+    # Universal Mojibake & Encoding Repair: Fix characters corrupted by legacy ANSI/CP1252 export
+    from utils.formatters import repair_series_mojibake
+    for col in df.columns:
+        if col != 'DOI' and df[col].dtype == 'object':
+            df[col] = repair_series_mojibake(df[col])
 
     return df
 
@@ -617,10 +724,29 @@ def parse_file(uploaded_file) -> pd.DataFrame:
         df = parsed_df
     elif ext == 'ris':
         text = uploaded_file.getvalue().decode("utf-8", errors='ignore')
-        entries = rispy.loads(text)
+        entries = None
+        try:
+            normalized_ris = re.sub(r'^(ER\s*-)\s*$', r'\1 ', text, flags=re.MULTILINE)
+            entries = rispy.loads(normalized_ris)
+        except Exception:
+            entries = _parse_ris_fallback(text)
         df = pd.DataFrame(entries)
         if 'authors' in df.columns: df.rename(columns={'authors': 'Author'}, inplace=True)
         if 'year' in df.columns: df.rename(columns={'year': 'Publication Year'}, inplace=True)
+        if 'secondary_title' in df.columns:
+            if 'journal_name' in df.columns:
+                df['Journal'] = df['journal_name'].combine_first(df['secondary_title'])
+            else:
+                df['Journal'] = df['secondary_title']
+        elif 'journal_name' in df.columns:
+            df['Journal'] = df['journal_name']
+        if 'start_page' in df.columns:
+            if 'end_page' in df.columns:
+                p_mask = df['start_page'].notna() & df['end_page'].notna()
+                df['Pages'] = df['start_page'].astype(str)
+                df.loc[p_mask, 'Pages'] = df.loc[p_mask, 'start_page'].astype(str) + '-' + df.loc[p_mask, 'end_page'].astype(str)
+            else:
+                df['Pages'] = df['start_page']
         for tag in ['doi', 'do', 'di', 'DO', 'DI', 'url', 'ur', 'l3', 'm3']:
             if tag in df.columns:
                 extracted = df[tag].apply(extract_valid_doi)
@@ -628,7 +754,7 @@ def parse_file(uploaded_file) -> pd.DataFrame:
                     df['DOI'] = extracted if 'DOI' not in df.columns else df['DOI'].combine_first(extracted)
         for col in df.columns:
             if df[col].apply(lambda x: isinstance(x, (list, tuple))).any():
-                df[col] = df[col].apply(lambda x: ", ".join(map(str, x)) if isinstance(x, (list, tuple)) else x)
+                df[col] = df[col].apply(lambda x: "; ".join(map(str, x)) if isinstance(x, (list, tuple)) else x)
     elif ext == 'bib':
         text = uploaded_file.getvalue().decode("utf-8", errors='ignore')
         bib_database = bibtexparser.loads(text)
@@ -640,10 +766,51 @@ def parse_file(uploaded_file) -> pd.DataFrame:
                     df['DOI'] = extracted if 'DOI' not in df.columns else df['DOI'].combine_first(extracted)
         for col in df.columns:
             if df[col].apply(lambda x: isinstance(x, (list, tuple))).any():
-                df[col] = df[col].apply(lambda x: ", ".join(map(str, x)) if isinstance(x, (list, tuple)) else x)
+                df[col] = df[col].apply(lambda x: "; ".join(map(str, x)) if isinstance(x, (list, tuple)) else x)
     elif ext == 'nbib':
         text = uploaded_file.getvalue().decode("utf-8", errors='ignore')
         df = parse_nbib(text)
+    # [NOTE: XML parsing disabled for this version]
+    # elif ext == 'xml':
+    #     text_bytes = uploaded_file.getvalue()
+    #     try:
+    #         import xml.etree.ElementTree as ET
+    #         root = ET.fromstring(text_bytes)
+    #         records = root.findall('.//record')
+    #         entries = []
+    #         for rec in records:
+    #             d = {child.tag: (child.text or "").strip() for child in rec}
+    #             if not d:
+    #                 continue
+    #             pdate = d.get('publicationDate', '')
+    #             cdate = d.get('coverDate', '')
+    #             m_yr = re.search(r'\b(18\d{2}|19\d{2}|20\d{2})\b', pdate or cdate or "")
+    #             yr = m_yr.group(1) if m_yr else (pdate[:4] if len(pdate) >= 4 and pdate[:4].isdigit() else "")
+    #             pstart = d.get('pageStart', '')
+    #             pend = d.get('pageEnd', '')
+    #             pages = f"{pstart}-{pend}" if (pstart and pend) else (pstart or pend or "")
+    #             entries.append({
+    #                 'Title': d.get('title', ''),
+    #                 'Author': d.get('contributors', ''),
+    #                 'Journal': d.get('source', ''),
+    #                 'Publication Year': yr,
+    #                 'Volume': d.get('volume', ''),
+    #                 'Issue': d.get('issue', ''),
+    #                 'Pages': pages,
+    #                 'DOI': d.get('doi', ''),
+    #                 'ISSN': d.get('issns', ''),
+    #                 'ISBN': d.get('isbns', ''),
+    #                 'Publisher': d.get('publisher', ''),
+    #                 'Keywords': d.get('subjects', ''),
+    #                 'Abstract': d.get('abstract', ''),
+    #                 'Document Type': d.get('docTypes', '') or d.get('pubTypes', '') or 'Article',
+    #                 'Language': d.get('language', ''),
+    #                 'URL': d.get('plink', ''),
+    #                 'Local ID': d.get('an', '')
+    #             })
+    #         df = pd.DataFrame(entries)
+    #     except Exception as e:
+    #         raise ValueError(f"Could not parse XML file '{uploaded_file.name}': {e}")
     else:
         raise ValueError(f"Unsupported file format: {ext}")
         

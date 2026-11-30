@@ -1,0 +1,27 @@
+{
+  "project_name": "EXP_SMOKE_TEST",
+  "generated_at": "2026-11-11 23:05:30",
+  "total_records": 5,
+  "affiliations_present": 5,
+  "affiliations_pct": 100.0,
+  "address_present": 0,
+  "address_pct": 0.0,
+  "explicit_country_count": 5,
+  "explicit_country_pct": 100.0,
+  "heuristic_deduced_count": 0,
+  "heuristic_deduced_pct": 0.0,
+  "total_identified_count": 5,
+  "total_identified_pct": 100.0,
+  "missing_country_count": 0,
+  "missing_country_pct": 0.0,
+  "top_countries": {
+    "Brazil": 3,
+    "United States": 2,
+    "Germany": 1,
+    "Japan": 1,
+    "France": 1,
+    "United Kingdom": 1
+  },
+  "recovered_countries_breakdown": {},
+  "deduced_records_sample": []
+}

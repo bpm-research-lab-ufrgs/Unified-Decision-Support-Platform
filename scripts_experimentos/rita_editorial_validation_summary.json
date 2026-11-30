@@ -1,0 +1,153 @@
+{
+  "corpus_master": 483,
+  "working_with_author": 478,
+  "unregistered_crossref_dois": 5,
+  "paratext_confusion": {
+    "tp": 13,
+    "fp": 0,
+    "fn": 1,
+    "tn": 462,
+    "recall": 0.9285714285714286
+  },
+  "cognates_ufrgs_new": [],
+  "endogeneity": {
+    "raw_n": 38,
+    "raw_A": 471,
+    "raw_pct": 8.07,
+    "strict_n": 28,
+    "strict_A": 458,
+    "strict_pct": 6.11,
+    "latency_ms_mean": 0.76,
+    "latency_ms_std": 0.12,
+    "pdf_all_coauthors_n": 27,
+    "pdf_all_coauthors_pct": 5.79,
+    "pdf_corresponding_only_n": 19,
+    "pdf_corresponding_only_pct": 4.08,
+    "article_agreement_466": 461,
+    "article_agreement_pct": 98.93
+  },
+  "top_institutions_research": [
+    {
+      "Institution": "Universidade de São Paulo",
+      "Articles": 51,
+      "Share_Pct": 11.14,
+      "Is_Publisher": false
+    },
+    {
+      "Institution": "Universidade Federal de Viçosa",
+      "Articles": 29,
+      "Share_Pct": 6.33,
+      "Is_Publisher": false
+    },
+    {
+      "Institution": "Universidade Federal do Rio Grande do Sul",
+      "Articles": 28,
+      "Share_Pct": 6.11,
+      "Is_Publisher": true
+    },
+    {
+      "Institution": "Universidade Federal de Pernambuco",
+      "Articles": 22,
+      "Share_Pct": 4.8,
+      "Is_Publisher": false
+    },
+    {
+      "Institution": "Universidade Tecnológica Federal do Paraná",
+      "Articles": 21,
+      "Share_Pct": 4.59,
+      "Is_Publisher": false
+    },
+    {
+      "Institution": "Universidade Federal de São Carlos",
+      "Articles": 21,
+      "Share_Pct": 4.59,
+      "Is_Publisher": false
+    },
+    {
+      "Institution": "Universidade Federal de Uberlândia",
+      "Articles": 19,
+      "Share_Pct": 4.15,
+      "Is_Publisher": false
+    },
+    {
+      "Institution": "UNICAMP",
+      "Articles": 18,
+      "Share_Pct": 3.93,
+      "Is_Publisher": false
+    },
+    {
+      "Institution": "Universidade Federal de Minas Gerais",
+      "Articles": 15,
+      "Share_Pct": 3.28,
+      "Is_Publisher": false
+    },
+    {
+      "Institution": "Universidade Federal de Santa Catarina",
+      "Articles": 13,
+      "Share_Pct": 2.84,
+      "Is_Publisher": false
+    }
+  ],
+  "geography_working": {
+    "total_geo": 461,
+    "host_country": "Brazil",
+    "domestic_only": 425,
+    "domestic_pct": 92.19088937093277,
+    "bilateral_host": 14,
+    "bilateral_host_pct": 3.036876355748373,
+    "exclusively_external": 22,
+    "exclusively_external_pct": 4.772234273318872,
+    "any_foreign_participation": 36,
+    "any_foreign_pct": 7.809110629067245,
+    "multinational_total": 17,
+    "multinational_pct": 3.68763557483731
+  },
+  "geography_research": {
+    "total_geo": 448,
+    "host_country": "Brazil",
+    "domestic_only": 412,
+    "domestic_pct": 91.96428571428571,
+    "bilateral_host": 14,
+    "bilateral_host_pct": 3.125,
+    "exclusively_external": 22,
+    "exclusively_external_pct": 4.910714285714286,
+    "any_foreign_participation": 36,
+    "any_foreign_pct": 8.035714285714286,
+    "multinational_total": 17,
+    "multinational_pct": 3.7946428571428568
+  },
+  "country_set_exact_agreement": {
+    "agree": 438,
+    "total": 446,
+    "pct": 98.21
+  },
+  "lotka_unids_research": {
+    "n_authors": 1266,
+    "alpha_mle": 3.2173931688414275,
+    "se_alpha": 0.07749285139446652,
+    "ks_stat": 0.005181943242665188,
+    "singletons_pct": 85.3870458135861,
+    "max_articles": 11
+  },
+  "lotka_dadosrita_reestimated_mle": {
+    "n_authors": 1258,
+    "alpha_mle": 3.195949409925173,
+    "se_alpha": 0.07674185972054104,
+    "ks_stat": 0.0042712522284684695,
+    "singletons_pct": 85.53259141494436,
+    "max_articles": 11
+  },
+  "crossref_native_stats": {
+    "cr_total": 474,
+    "cr_with_refs": 0,
+    "cr_with_abs": 309
+  },
+  "year_diff_distribution": {
+    "0": 399,
+    "1": 73,
+    "3": 2,
+    "-1": 2
+  },
+  "year_diff_total": 77,
+  "year_compared_total": 476
+}

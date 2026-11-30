@@ -1,0 +1,128 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — 5-TIER CASCADED BIBLIOMETRIC METADATA ENRICHMENT
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : MOD-02-CASCADED-ENRICHMENT
+  Active Project        : Default_Project (Projects/Default_Project/)
+  Timestamp (ISO-8601)  : 2026-11-09 13:31:43
+  Wall-Clock Latency    : 39.32 seconds (39.318 s)
+  Corpus Transformation : 10 in -> 10 out (Delta: +0 records)
+  Global Focus Mode     : Inactive (Full Dataset)
+  Git Commit Hash       : f16fb36
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB total (1.5 GB avail)
+  Core Dependencies     : pandas==2.2.2, numpy==2.0.1, streamlit==1.64.0, scikit-learn==1.7.1, bertopic==0.17.4, sentence-transformers==5.7.0
+  Deterministic Model   : all-MiniLM-L6-v2 (384-dim dense semantic embeddings)
+  Execution Window      : 2026-11-09 13:31:04 -> 2026-11-09 13:31:43
+  Records Evaluated     : 10 / 10
+  Effective Throughput  : 0.25 records/s (3931.8 ms/record)
+  Overall Hit Rate      : 10 / 10 (100.0%)
+  Post-Enrich Dedup     : 0 duplicate records consolidated
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  Fuzzy Record-Linkage Acceptance : composite title+author+year confidence >= 0.82 (or >= 0.78 with author overlap and title_sim >= 0.76); Ratcliff-Obershelp title similarity (Christen, 2012; Visser et al., 2021)
+  Phase 0 Discovery Workers       : 4 concurrent threads (PMID Batch -> Crossref -> OpenAlex -> PubMed -> S2)
+  Tier 1 OpenAlex Batch Size      : 50 DOIs per single HTTP filter request
+  Tier 3 PubMed eFetch Batch      : 100 PMIDs per XML request
+  Tier 4 Semantic Scholar Batch   : 500 DOIs per batch request
+  Ultimate Author Resolution      : False
+  Requested Target Fields         : 6 fields (Abstract, Language, Article References, Times Cited, Publisher, Author)
+  Source Files in Cluster         : 0 files (Single/Unspecified)
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  3.1. DOI Identification & Multi-Engine Discovery Summary:
+    - DOIs Present at Ingestion            :       5 / 10 (50.0%)
+    - Missing DOI Records Investigated     :       5
+    - DOIs Discovered in Phase 0           :       3 (60.0% hit rate)
+        * via Crossref Works Search        :       0
+        * via OpenAlex BM25 Search         :       0
+        * via PubMed eSearch/eFetch        :       0
+        * via Semantic Scholar Match       :       0
+        * via PubMed PMID Batch            :       3
+    - DOIs Discovered in Tiers 1.5 / 5     :       0
+    - FINAL DOIS INDEXED POST-ENRICHMENT   :       8 / 10 (80.0% coverage)
+
+  3.2. Tier-by-Tier Waterfall Resolution & Field Population:
+    - Fully Enriched (100% target fields)  :       4 (40.0%)
+    - Partially Enriched (+ >=1 field)     :       6 (60.0%)
+    - Unresolved (0 new fields found)      :       0 (0.0%)
+    - TIER 1 (OpenAlex Batch API)          :      10 / 8 resolved | 61 field values -> {'OpenAlex ID': 10, 'Author': 10, 'Abstract': 8, 'Times Cited': 10, 'Publisher': 9, 'Language': 10, 'Article References': 4}
+    - TIER 2 (Crossref REST API)           :       1 / 6 resolved | 1 field values -> {'Publisher': 1}
+    - TIER 3 (PubMed Entrez API)           :       1 / 2 resolved | 1 field values -> {'Abstract': 1}
+    - TIER 4 (Semantic Scholar API)        :       0 / 2 resolved | 0 field values -> {}
+    - TIER 5 (OpenAlex Fuzzy Title Search) :       0 / 0 resolved | 0 field values -> {}
+    - Post-Enrichment Heuristic Deductions : Affiliations=0, Country=0, Language=0
+
+  3.3. Canonical 25-Column Completeness Matrix (Before vs. After Enrichment):
+    # | Canonical Column           |      Before (N, %) |       After (N, %) | Net Gain (Records) |  Delta (%)
+  -------------------------------------------------------------------------------------------------------
+    1 | Author                     |        10 (100.0%) |        10 (100.0%) |                 +0 |      +0.0%
+    2 | Title                      |        10 (100.0%) |        10 (100.0%) |                 +0 |      +0.0%
+    3 | OpenAlex ID                |         0 (  0.0%) |        10 (100.0%) |                +10 |    +100.0%
+    4 | Abstract                   |         0 (  0.0%) |         9 ( 90.0%) |                 +9 |     +90.0%
+    5 | Article References         |         0 (  0.0%) |         4 ( 40.0%) |                 +4 |     +40.0%
+    6 | Times Cited                |         0 (  0.0%) |        10 (100.0%) |                +10 |    +100.0%
+    7 | Publication Year           |        10 (100.0%) |        10 (100.0%) |                 +0 |      +0.0%
+    8 | DOI                        |         5 ( 50.0%) |         8 ( 80.0%) |                 +3 |     +30.0%
+    9 | PMID                       |        10 (100.0%) |        10 (100.0%) |                 +0 |      +0.0%
+   10 | Publisher                  |         0 (  0.0%) |        10 (100.0%) |                +10 |    +100.0%
+   11 | Keywords                   |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+   12 | Affiliations               |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+   13 | Country                    |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+   14 | Document Type              |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+   15 | Language                   |         0 (  0.0%) |        10 (100.0%) |                +10 |    +100.0%
+   16 | Open Access                |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+   17 | Funding                    |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+   18 | Concepts                   |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+   19 | Journal                    |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+   20 | Location                   |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+   21 | Address                    |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+   22 | Volume                     |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+   23 | Issue                      |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+   24 | Pages                      |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+   25 | ISSN                       |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+----------------------------------------------------------------------------------------
+[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]
+  4.1. Unresolved / Partially Missing Target Fields (6 / 10 records):
+    - [Row 0] (Unknown File) DOI: No DOI | Enriched: +6 fields | Missing (1): ['Article References'] | Title: "Lean healthcare"
+    - [Row 2] (Unknown File) DOI: 10.69554/CDTA8583 | Enriched: +6 fields | Missing (1): ['Article References'] | Title: "Synergy potential between business continuity managemen"
+    - [Row 3] (Unknown File) DOI: 10.1002/9781119199205.ch23 | Enriched: +6 fields | Missing (1): ['Article References'] | Title: "Time-driven activity-based costing"
+    - [Row 6] (Unknown File) DOI: 10.1108/ijhcqa.2012.06225daa.001 | Enriched: +5 fields | Missing (2): ['Abstract', 'Article References'] | Title: "Streamlining process within organizations"
+    - [Row 7] (Unknown File) DOI: No DOI | Enriched: +6 fields | Missing (1): ['Article References'] | Title: "Inventory management--a business issue"
+    - [Row 8] (Unknown File) DOI: 10.69554/vozm5865 | Enriched: +6 fields | Missing (1): ['Article References'] | Title: "Tooling for optimal resilience"
+
+  4.2. Stratified Record-Level Identifier & Tier Provenance Sample (Showing 10 of 10 evaluated records):
+       (Note: Direct verification URLs: https://openalex.org/works/<ID> and https://api.crossref.org/works/<DOI>)
+    * [Row 0] (Unknown File) [OA=W4299662374 | PMID=18615998] "Lean healthcare"
+        -> Tier 1.5 (OpenAlex via PMID 18615998): Matched Work W4299662374 (https://openalex.org/works/W4299662374). Populated 6 field(s): OpenAlex ID, Author, Abstract, Times Cited, Publisher, Language
+    * [Row 1] (Unknown File) [DOI=10.1186/1472-6963-11-173 | OA=W2145113331 | PMID=21787403] "Lessons from the business sector for successful knowledge management in hea"
+        -> Tier 1 (OpenAlex): Matched Work W2145113331 (Web Link: https://openalex.org/works/W2145113331). Populated 7 field(s): OpenAlex ID, Author, Abstract, Article References, Times Cited, Publisher, Language
+    * [Row 2] (Unknown File) [DOI=10.69554/cdta8583 | OA=W4413257981 | PMID=40817454] "Synergy potential between business continuity management and incident respo"
+        -> Tier 1 (OpenAlex): Matched Work W4413257981 (Web Link: https://openalex.org/works/W4413257981). Populated 6 field(s): OpenAlex ID, Author, Abstract, Times Cited, Publisher, Language
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.69554/cdta8583 | Dates: [published-online=2025-8-17, issued=2025-8-17, created=2025-8-17] | Date Resolution: published-online (2025-8-17) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 3] (Unknown File) [DOI=10.1002/9781119199205.ch23 | OA=W3122524612 | PMID=15559451 | S2=08c714d791ff3ff72f5ddd408eb6e76605a292b0] "Time-driven activity-based costing"
+        -> Tier 1 (OpenAlex): Matched Work W3122524612 (Web Link: https://openalex.org/works/W3122524612). Populated 6 field(s): OpenAlex ID, Author, Abstract, Times Cited, Publisher, Language
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1002/9781119199205.ch23 | Dates: [published-online=2015-10-3, published-print=2012-1-2, issued=2012-1-2, created=2015-10-3] | Date Resolution: published-online (2015-10-3) | Populated 0 field(s): None (preserved earlier tier values)
+        -> Tier 4 (Semantic Scholar): Paper ID 08c714d791ff3ff72f5ddd408eb6e76605a292b0 (https://www.semanticscholar.org/paper/08c714d791ff3ff72f5ddd408eb6e76605a292b0) | Populated 0 field(s): None
+    * [Row 4] (Unknown File) [DOI=10.1016/j.jvir.2012.05.044 | OA=W1998536260 | PMID=228419] "The interventional radiology business plan"
+        -> Tier 1 (OpenAlex): Matched Work W1998536260 (Web Link: https://openalex.org/works/W1998536260). Populated 6 field(s): OpenAlex ID, Author, Article References, Times Cited, Publisher, Language
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1016/j.jvir.2012.05.044 | Dates: [published-print=2012-9, issued=2012-9, created=2012-7-28] | Date Resolution: issued (2012-9) | Populated 0 field(s): None (preserved earlier tier values)
+        -> Tier 3 (PubMed): PMID 228419 (https://pubmed.ncbi.nlm.nih.gov/228419/) | Populated 1 field(s): Abstract
+    * [Row 5] (Unknown File) [DOI=10.1177/216507999704500204 | OA=W151493560 | PMID=9146105] "Successful business process design. Business plan development for the occup"
+        -> Tier 1 (OpenAlex): Matched Work W151493560 (Web Link: https://openalex.org/works/W151493560). Populated 6 field(s): OpenAlex ID, Author, Abstract, Article References, Times Cited, Language
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1177/216507999704500204 | Dates: [published-online=1997-2-1, published-print=1997-2, issued=1997-2, created=2018-9-17] | Date Resolution: published-online (1997-2-1) | Populated 1 field(s): Publisher
+    * [Row 6] (Unknown File) [DOI=10.1108/ijhcqa.2012.06225daa.001 | OA=W2406869800 | PMID=22755478 | S2=109fd6a127a7160ca8910d5de7c84847de6dea1c] "Streamlining process within organizations"
+        -> Tier 1 (OpenAlex): Matched Work W2406869800 (Web Link: https://openalex.org/works/W2406869800). Populated 5 field(s): OpenAlex ID, Author, Times Cited, Publisher, Language
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1108/ijhcqa.2012.06225daa.001 | Dates: [published-print=2012-4-27, issued=2012-4-27, created=2014-11-13] | Date Resolution: issued (2012-4-27) | Populated 0 field(s): None (preserved earlier tier values)
+        -> Tier 3 (PubMed): PMID 22755478 (https://pubmed.ncbi.nlm.nih.gov/22755478/) | Populated 0 field(s): None
+        -> Tier 4 (Semantic Scholar): Paper ID 109fd6a127a7160ca8910d5de7c84847de6dea1c (https://www.semanticscholar.org/paper/109fd6a127a7160ca8910d5de7c84847de6dea1c) | Populated 0 field(s): None
+    * [Row 7] (Unknown File) [OA=W2418111298 | PMID=10152535] "Inventory management--a business issue"
+        -> Tier 1.5 (OpenAlex via PMID 10152535): Matched Work W2418111298 (https://openalex.org/works/W2418111298). Populated 6 field(s): OpenAlex ID, Author, Abstract, Times Cited, Publisher, Language
+    * [Row 8] (Unknown File) [DOI=10.69554/vozm5865 | OA=W3027387636 | PMID=32438955] "Tooling for optimal resilience"
+        -> Tier 1 (OpenAlex): Matched Work W3027387636 (Web Link: https://openalex.org/works/W3027387636). Populated 6 field(s): OpenAlex ID, Author, Abstract, Times Cited, Publisher, Language
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.69554/vozm5865 | Dates: [published-online=2020-6-1, issued=2020-6-1, created=2024-7-25] | Date Resolution: published-online (2020-6-1) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 9] (Unknown File) [DOI=10.1097/01.nor.0000310606.55000.99 | OA=W2056346565 | PMID=18300683] "Orthopaedic service lines-revisited"
+        -> Tier 1 (OpenAlex): Matched Work W2056346565 (Web Link: https://openalex.org/works/W2056346565). Populated 7 field(s): OpenAlex ID, Author, Abstract, Article References, Times Cited, Publisher, Language
+========================================================================================
+END OF AUDIT LOG [MOD-02-CASCADED-ENRICHMENT] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

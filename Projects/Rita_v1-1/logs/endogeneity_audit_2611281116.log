@@ -1,0 +1,37 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — INSTITUTIONAL ENDOGENEITY GOVERNANCE AUDIT (UNIVERSIDADE FEDERAL DO RIO GRANDE DO SUL)
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : MOD-07B-ENDOGENEITY-AUDIT
+  Active Project        : Rita_v1-1 (Projects/Rita_v1-1/)
+  Timestamp (ISO-8601)  : 2026-11-28 11:16:14
+  Corpus Transformation : 478 in -> 458 out (Delta: -20 records)
+  Global Focus Mode     : Inactive (Full Dataset)
+  No-Author Filter      : Active (Default)
+  Git Commit Hash       : 38bd92f
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB total (1.0 GB avail)
+  Core Dependencies     : pandas==2.2.2, numpy==2.0.1, streamlit==1.64.0, scikit-learn==1.7.1, bertopic==0.17.4, sentence-transformers==5.7.0
+  Deterministic Model   : all-MiniLM-L6-v2 (384-dim dense semantic embeddings)
+  Audited Host Institution: Universidade Federal do Rio Grande do Sul
+  Paratext Filter Mode  : Strict Research-Only (13 editorial paratext item(s) isolated)
+  Endogenous Articles (Sum d): 28 / 458 analyzed papers
+  Endogeneity Index (E_inst): 6.11% (Regulatory Ceiling: 20.0%)
+  Unfiltered Reference (E_raw): 38 / 471 (8.07%)
+  Compliance Margin (Delta): +13.89% -> COMPLIANT (Within Regulatory Threshold)
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  Primary Target Institution      : Universidade Federal do Rio Grande do Sul
+  Regulatory Ceiling (Threshold_ref): 20.0% (CAPES / SciELO / DOAJ Governance Standard)
+  Paratext Exclusion Criterion    : True (Document Type + canonical editorial title + collective author filter)
+  Cognates & Acronyms Audited     : 1 term(s) (['Universidade Federal do Rio Grande do Sul'])
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  - Audited Valid Denominator (A)       :     458
+  - Endogenous Articles Identified      :      28
+  - Institutional Endogeneity (E_inst)  :   6.11%
+  - Unfiltered Reference (E_raw)        :   8.07% (38/471)
+  - Execution Latency (100-run mean)    : 0.76 +/- 0.12 ms
+========================================================================================
+END OF AUDIT LOG [MOD-07B-ENDOGENEITY-AUDIT] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

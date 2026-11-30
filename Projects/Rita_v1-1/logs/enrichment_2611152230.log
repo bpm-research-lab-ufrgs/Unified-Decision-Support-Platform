@@ -1,0 +1,118 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — 5-TIER CASCADED BIBLIOMETRIC METADATA ENRICHMENT
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : MOD-02-CASCADED-ENRICHMENT
+  Active Project        : Rita_v1-1 (Projects/Rita_v1-1/)
+  Timestamp (ISO-8601)  : 2026-11-15 22:30:22
+  Wall-Clock Latency    : 2.74 seconds (2.735 s)
+  Corpus Transformation : 483 in -> 483 out (Delta: +0 records)
+  Global Focus Mode     : Inactive (Full Dataset)
+  No-Author Filter      : Active (Hidden: 5 no-author records)
+  Git Commit Hash       : f16fb36
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB total (1.2 GB avail)
+  Core Dependencies     : pandas==2.2.2, numpy==2.0.1, streamlit==1.64.0, scikit-learn==1.7.1, bertopic==0.17.4, sentence-transformers==5.7.0
+  Deterministic Model   : all-MiniLM-L6-v2 (384-dim dense semantic embeddings)
+  Execution Window      : 2026-11-15 22:30:20 -> 2026-11-15 22:30:22
+  Records Evaluated     : 7 / 483
+  Effective Throughput  : 2.56 records/s (390.8 ms/record)
+  Overall Hit Rate      : 2 / 7 (28.6%)
+  Post-Enrich Dedup     : 0 duplicate records consolidated
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  Fuzzy Record-Linkage Acceptance : composite title+author+year confidence >= 0.82 (or >= 0.78 with author overlap and title_sim >= 0.76); Ratcliff-Obershelp title similarity (Christen, 2012; Visser et al., 2021)
+  Phase 0 Discovery Workers       : 8 concurrent threads (PMID Batch [OpenAlex+PubMed] -> Crossref -> OpenAlex -> PubMed -> S2)
+  Tier 1 OpenAlex Batch Size      : 50 DOIs per single HTTP filter request (4 concurrent batches)
+  Tier 3 PubMed eFetch Batch      : 100 PMIDs per XML request
+  Tier 4 Semantic Scholar Batch   : 500 DOIs per batch request
+  Ultimate Author Resolution      : False
+  Requested Target Fields         : 1 fields (Author)
+  Source Files in Cluster         : 1 files ({'articles-RITA-simplified.csv': 483})
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  3.1. DOI Identification & Multi-Engine Discovery Summary:
+    - DOIs Present at Ingestion            :     483 / 483 (100.0%)
+    - Missing DOI Records Investigated     :       0
+    - DOIs Discovered in Phase 0           :       0 (0.0% hit rate)
+        * via Crossref Works Search        :       0
+        * via OpenAlex BM25 Search         :       0
+        * via PubMed eSearch/eFetch        :       0
+        * via Semantic Scholar Match       :       0
+        * via PubMed PMID Batch            :       0
+    - DOIs Discovered in Tiers 1.5 / 5     :       0
+    - FINAL DOIS INDEXED POST-ENRICHMENT   :     483 / 483 (100.0% coverage)
+
+  3.2. Tier-by-Tier Waterfall Resolution & Field Population:
+    - Fully Enriched (100% target fields)  :       2 (28.6%)
+    - Partially Enriched (+ >=1 field)     :       0 (0.0%)
+    - Unresolved (0 new fields found)      :       5 (71.4%)
+    - TIER 1 (OpenAlex Batch API)          :       2 / 7 resolved | 4 field values -> {'OpenAlex ID': 2, 'Author': 2}
+    - TIER 2 (Crossref REST API)           :       0 / 5 resolved | 0 field values -> {}
+    - TIER 3 (PubMed Entrez API)           :       0 / 0 resolved | 0 field values -> {}
+    - TIER 4 (Semantic Scholar API)        :       0 / 0 resolved | 0 field values -> {}
+    - TIER 5 (OpenAlex Fuzzy Title Search) :       0 / 0 resolved | 0 field values -> {}
+    - Post-Enrichment Heuristic Deductions : Affiliations=0, Country=0, Language=0
+
+  3.2.1. Cascaded Architectural Timing & Tier Latency Profiling:
+    - Phase 0 (Concurrent Multi-Engine DOI Discovery) :    0.00 s (  0.0%)
+    - Tier 1  (OpenAlex Batch API - 50 DOIs/chunk)    :    1.94 s ( 70.9%)
+    - Tier 2  (Crossref REST Fallback API)            :    0.00 s (  0.1%)
+    - Tier 3  (PubMed Entrez XML Batch Engine)        :    0.00 s (  0.0%)
+    - Tier 4  (Semantic Scholar Graph API)            :    0.00 s (  0.0%)
+    - Tier 5  (Residual OpenAlex Fuzzy Title Search)  :    0.00 s (  0.0%)
+    - Post-Enrichment (Heuristics & Deduplication)    :    0.59 s ( 21.7%)
+    - Pipeline Overhead & Data Marshalling            :    0.20 s (  7.3%)
+    - Total Cascaded Pipeline Execution Time          :    2.74 s (100.0%)
+
+  3.3. Canonical 25-Column Completeness Matrix (Before vs. After Enrichment):
+    # | Canonical Column           |      Before (N, %) |       After (N, %) | Net Gain (Records) |  Delta (%)
+  -------------------------------------------------------------------------------------------------------
+    1 | Author                     |       478 ( 99.0%) |       478 ( 99.0%) |                 +0 |      +0.0%
+    2 | Title                      |       483 (100.0%) |       483 (100.0%) |                 +0 |      +0.0%
+    3 | OpenAlex ID                |       477 ( 98.8%) |       477 ( 98.8%) |                 +0 |      +0.0%
+    4 | Abstract                   |       477 ( 98.8%) |       477 ( 98.8%) |                 +0 |      +0.0%
+    5 | Article References         |       416 ( 86.1%) |       416 ( 86.1%) |                 +0 |      +0.0%
+    6 | Times Cited                |       478 ( 99.0%) |       478 ( 99.0%) |                 +0 |      +0.0%
+    7 | Publication Year           |       478 ( 99.0%) |       478 ( 99.0%) |                 +0 |      +0.0%
+    8 | DOI                        |       483 (100.0%) |       483 (100.0%) |                 +0 |      +0.0%
+    9 | PMID                       |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+   10 | Publisher                  |       478 ( 99.0%) |       478 ( 99.0%) |                 +0 |      +0.0%
+   11 | Keywords                   |       477 ( 98.8%) |       477 ( 98.8%) |                 +0 |      +0.0%
+   12 | Affiliations               |       471 ( 97.5%) |       471 ( 97.5%) |                 +0 |      +0.0%
+   13 | Country                    |       461 ( 95.4%) |       461 ( 95.4%) |                 +0 |      +0.0%
+   14 | Document Type              |       478 ( 99.0%) |       478 ( 99.0%) |                 +0 |      +0.0%
+   15 | Language                   |       477 ( 98.8%) |       477 ( 98.8%) |                 +0 |      +0.0%
+   16 | Open Access                |       478 ( 99.0%) |       478 ( 99.0%) |                 +0 |      +0.0%
+   17 | Funding                    |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+   18 | Concepts                   |       477 ( 98.8%) |       477 ( 98.8%) |                 +0 |      +0.0%
+   19 | Journal                    |       478 ( 99.0%) |       478 ( 99.0%) |                 +0 |      +0.0%
+   20 | Location                   |       477 ( 98.8%) |       477 ( 98.8%) |                 +0 |      +0.0%
+   21 | Address                    |       471 ( 97.5%) |       471 ( 97.5%) |                 +0 |      +0.0%
+   22 | Volume                     |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+   23 | Issue                      |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+   24 | Pages                      |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+   25 | ISSN                       |       476 ( 98.6%) |       476 ( 98.6%) |                 +0 |      +0.0%
+----------------------------------------------------------------------------------------
+[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]
+  4.1. Unresolved / Partially Missing Target Fields (5 / 7 records):
+    - [Row 472] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.150980 | Enriched: +0 fields | Missing (1): ['Author'] | Title: "Two-Dimensional Image Processing for Fault Diagnosis in"
+    - [Row 473] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.126544 | Enriched: +0 fields | Missing (1): ['Author'] | Title: "Provision and Collection of Safety Evidence: A Systemat"
+    - [Row 474] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.134925 | Enriched: +0 fields | Missing (1): ['Author'] | Title: "A Random Generation of Haskell Programs Applied to Opti"
+    - [Row 475] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.130630 | Enriched: +0 fields | Missing (1): ['Author'] | Title: "Power Allocation in Orthogonal Frequency Division Multi"
+    - [Row 476] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.125288 | Enriched: +0 fields | Missing (1): ['Author'] | Title: "Optimization Inspired by the Organization of Interiors "
+
+  4.2. Stratified Record-Level Identifier & Tier Provenance Sample (Showing 7 of 7 evaluated records):
+       (Note: Direct verification URLs: https://openalex.org/works/<ID> and https://api.crossref.org/works/<DOI>)
+    * [Row 243] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.65061 | OA=W2419502006] "Escola Gaúcha de Bioinformática 2015"
+        -> Tier 1 (OpenAlex): Matched Work W2419502006 (Web Link: https://openalex.org/works/W2419502006). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 416] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.150105 | OA=W7126435274] "A Systematic Literature Review of Autonomous Line-Following Robots using Re"
+        -> Tier 1 (OpenAlex): Matched Work W7126435274 (Web Link: https://openalex.org/works/W7126435274). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 472] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.150980] "Two-Dimensional Image Processing for Fault Diagnosis in Centrifugal Pumps: "
+    * [Row 473] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.126544] "Provision and Collection of Safety Evidence: A Systematic Literature Review"
+    * [Row 474] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.134925] "A Random Generation of Haskell Programs Applied to Optimization Testing in "
+    * [Row 475] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.130630] "Power Allocation in Orthogonal Frequency Division Multiplexing-based Wirele"
+    * [Row 476] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.125288] "Optimization Inspired by the Organization of Interiors Applied to Cluster A"
+========================================================================================
+END OF AUDIT LOG [MOD-02-CASCADED-ENRICHMENT] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

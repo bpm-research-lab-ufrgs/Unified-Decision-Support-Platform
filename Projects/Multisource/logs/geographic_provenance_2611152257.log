@@ -1,0 +1,123 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — GEOGRAPHIC PROVENANCE & TRANSNATIONAL COLLABORATION
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : MOD-07A-GEOGRAPHIC-PROVENANCE
+  Active Project        : Multisource (Projects/Multisource/)
+  Timestamp (ISO-8601)  : 2026-11-15 22:57:30
+  Corpus Transformation : 38,018 in -> 34,196 out (Delta: -3,822 records)
+  Global Focus Mode     : Inactive (Full Dataset)
+  No-Author Filter      : Active (Hidden: 18,041 no-author records)
+  Git Commit Hash       : f16fb36
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB total (1.1 GB avail)
+  Core Dependencies     : pandas==2.2.2, numpy==2.0.1, streamlit==1.64.0, scikit-learn==1.7.1, bertopic==0.17.4, sentence-transformers==5.7.0
+  Deterministic Model   : all-MiniLM-L6-v2 (384-dim dense semantic embeddings)
+  Explicit Country at Intake: 34,830 (91.6%)
+  Recovered via 3-Layer Regex: +233 (0.6%)
+  Total Geographic Coverage: 34,196 / 38,018 (89.9%)
+  Distinct Countries Mapped: 82 countries
+  International Co-Authorship: 8,359 multi-country papers (24.4%) | 2242 bilateral links
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  Layer 1 Gazetteer               : Sovereign nations, ISO codes, and multilingual exonyms (Brasil, Deutschland, Espana, etc.)
+  Layer 2 Sub-National Regex      : US States, Brazilian Federative Units (UF), Canadian Provinces, European/Asian hubs
+  Layer 3 Academic Dictionary     : 500+ global universities, research institutes (CNRS, CSIC, Max Planck, Fiocruz, etc.) & TLDs
+  Conference Venue Exclusion      : Strict exclusion of 'Location' field to prevent mistaking conference venues for author origin
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  3.1. Corpus Geographic Completeness & Heuristic Recovery Waterfall:
+    - Total Publications in Corpus          :  38,018 (100.0%)
+    - Affiliations Metadata Present         :  32,694 ( 86.0%)
+    - Author Address Metadata Present       :  32,524 ( 85.5%)
+    - Explicit Country Present in Raw Data  :  34,830 ( 91.6%)
+    - Country Recovered via 3-Layer Regex   :     233 (  0.6%)
+    - TOTAL GEOGRAPHIC PROVENANCE IDENTIFIED:  34,196 ( 89.9%)
+    - Unresolved Records (Missing Country)  :   3,822 ( 10.1%)
+
+  3.2. Top-20 Most Productive Countries in Corpus:
+  Rank | Country                        | Publications | Corpus Share (%) | Heuristic Recovered
+  --------------------------------------------------------------------------------------------
+     1 | United States                  |        7,873 |            20.7% |                  53
+     2 | China                          |        6,611 |            17.4% |                   0
+     3 | United Kingdom                 |        3,163 |             8.3% |                   4
+     4 | India                          |        2,301 |             6.1% |                   3
+     5 | Brazil                         |        1,922 |             5.1% |                   1
+     6 | Germany                        |        1,764 |             4.6% |                   0
+     7 | Italy                          |        1,620 |             4.3% |                   0
+     8 | Spain                          |        1,303 |             3.4% |                   0
+     9 | Canada                         |        1,272 |             3.3% |                   2
+    10 | Australia                      |        1,176 |             3.1% |                   0
+    11 | Turkey                         |        1,117 |             2.9% |                  35
+    12 | France                         |          935 |             2.5% |                   0
+    13 | South Korea                    |          913 |             2.4% |                  15
+    14 | Japan                          |          817 |             2.1% |                   0
+    15 | Netherlands                    |          807 |             2.1% |                   0
+    16 | Switzerland                    |          737 |             1.9% |                   0
+    17 | Saudi Arabia                   |          671 |             1.8% |                   4
+    18 | Poland                         |          541 |             1.4% |                   3
+    19 | Iran                           |          514 |             1.4% |                   8
+    20 | Singapore                      |          434 |             1.1% |                   5
+
+  3.3. Top-15 Transnational Co-Authorship Bilateral Partnerships:
+    [01] United Kingdom         <-> United States          :   694 joint publications
+    [02] China                  <-> United States          :   479 joint publications
+    [03] Canada                 <-> United States          :   405 joint publications
+    [04] Germany                <-> United States          :   333 joint publications
+    [05] Australia              <-> United Kingdom         :   275 joint publications
+    [06] China                  <-> United Kingdom         :   271 joint publications
+    [07] Germany                <-> United Kingdom         :   249 joint publications
+    [08] India                  <-> United States          :   245 joint publications
+    [09] Australia              <-> United States          :   245 joint publications
+    [10] Italy                  <-> United States          :   244 joint publications
+    [11] Brazil                 <-> United States          :   218 joint publications
+    [12] Brazil                 <-> Romania                :   189 joint publications
+    [13] Italy                  <-> United Kingdom         :   183 joint publications
+    [14] France                 <-> United States          :   180 joint publications
+    [15] Netherlands            <-> United States          :   178 joint publications
+----------------------------------------------------------------------------------------
+[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]
+  Showing 40 of 233 publications recovered via 3-Layer Heuristic Deduction:
+  [Row 22020] Deduced: [Croatia] | Source Text: "Hrvatska elektroprivreda, Zagreb, Croatia" | Title: "Intelligence Beyond Human Limits: The Evolution and Imp"
+  [Row 22709] Deduced: [Turkey] | Source Text: "Research & Development Center, Vakıf Participation, Istanbul, Turkey; Resea" | Title: "The Language Model Revolution: LLM and SLM Analysis"
+  [Row 22715] Deduced: [Venezuela] | Source Text: "Red de Investigación Koinonía, Maracaibo, Zulia, Venezuela" | Title: "Reflexiones sobre el uso de la inteligencia artificial "
+  [Row 23195] Deduced: [Slovakia] | Source Text: "Air Transport Department, University of ŽHina, Žilina, Slovakia; Air Transp" | Title: "Analysis of the introduction of artificial intelligence"
+  [Row 23625] Deduced: [Hungary] | Source Text: "Óbuda University Keleti Károly Faculty of Business and Management, Budapest" | Title: "Habits of Using Artificial Intelligence in the Lives of"
+  [Row 23945] Deduced: [Peru] | Source Text: "Clínica Stella Maris, Lima, Perú" | Title: "Inteligencia artificial en neumología ¿aliada clínica o"
+  [Row 24375] Deduced: [Peru] | Source Text: "Departamento de Matemáticas,  Peru; Departamento de Sanidad Vegetal,  Peru;" | Title: "Early detection of citrus leafminer (Phyllocnistis citr"
+  [Row 24550] Deduced: [Turkey] | Source Text: "Department of Emergency Medicine, Mardin Training and Research Hospital, Ar" | Title: "Artificial intelligence as a second reader for pneumoth"
+  [Row 25360] Deduced: [Ecuador] | Source Text: "Centro Internacional de Investigación y Formación Avanzada, Ambato, Tungura" | Title: "Agricultura 4.0: sistemas de información geográfica e i"
+  [Row 25711] Deduced: [Ecuador] | Source Text: "Policía Nacional del Ecuador, Quito" | Title: "Análisis sobre la integración de la inteligencia artifi"
+  [Row 25757] Deduced: [Peru] | Source Text: "Corte Superior de Justicia de Lima Norte. ⁠ Lima, ⁠Perú" | Title: "Ciencias jurídicas en la era digital: revisión sistemát"
+  [Row 25851] Deduced: [Iran] | Source Text: "Department of Psychology and Counseling, ARYAN Institute of Science and Tec" | Title: "AI-based recognition of facial and micro-expressions fo"
+  [Row 25852] Deduced: [Turkey] | Source Text: "Department of General Surgery, Medicana International Hospital, Istanbul, T" | Title: "Artificial intelligence for acute appendicitis diagnosi"
+  [Row 26053] Deduced: [Turkey] | Source Text: "R&D and Innovation Department, KFT Bilişim Sistemleri A.Ş., Istanbul, Turke" | Title: "Ethics in the Age of Artificial Intelligence"
+  [Row 26072] Deduced: [United States] | Source Text: "Anglo Latin Culture Research Center, 369 Florida, EE. UU; Carlisle Construc" | Title: "Integration of artificial intelligence and traditional "
+  [Row 26217] Deduced: [United States] | Source Text: "Observatorio de Riesgos Catastróficos Globales, Baltimore, Estados Unidos" | Title: "La securitización de la inteligencia artificial: un aná"
+  [Row 26341] Deduced: [Croatia] | Source Text: "Department of Multimedia, University North Varazdin, Croatia; Department of" | Title: "Artificial Intelligence in Higher Education: Opportunit"
+  [Row 26365] Deduced: [Brazil] | Source Text: "Instituto Federal de Educação" | Title: "Personalización del aprendizaje en la transformación di"
+  [Row 29694] Deduced: [Peru] | Source Text: "Hospital Regional de Lambayeque, Chiclayo, Perú" | Title: "Inteligencia artificial en ensayos clínicos: ¿estamos p"
+  [Row 29739] Deduced: [Turkey] | Source Text: "Sincan Education and Research Hospital, Home Health Service. Istanbul, Turk" | Title: "Medicina familiar e Inteligência Artificial: um toque h"
+  [Row 30454] Deduced: [Peru] | Source Text: "Investigador independiente, Lima, Perú" | Title: "¿Humanizar o no humanizar? he ahí el dilema: Implicanci"
+  [Row 30534] Deduced: [Peru] | Source Text: "Investigador Independiente. Lima, Perú" | Title: "La objeción de conciencia en el diseño de inteligencia "
+  [Row 30835] Deduced: [Pakistan] | Source Text: "DecodingEdu, Gojra, Pakistan; Medical Education, ABWA Medical College, Fais" | Title: "Ethical engagement with artificial intelligence in facu"
+  [Row 30962] Deduced: [Turkey] | Source Text: "Kayseri Faculty of Medicine, Department of Urology, Health Sciences Univers" | Title: "Artificial intelligence versus classical scoring system"
+  [Row 31042] Deduced: [South Korea] | Source Text: "Division of Cardiology, Department of Internal Medicine, Incheon Sejong Hos" | Title: "Detection and prognostic stratification of left ventric"
+  [Row 31284] Deduced: [Turkey] | Source Text: "Samsun Science and Art Center, Turkey" | Title: "Analysis of Factors Affecting Academic Success with Mac"
+  [Row 31300] Deduced: [Ecuador] | Source Text: "Instituto Superior Tecnológico para el Desarrollo (ISPADE) (Quito, Ecuador)" | Title: "La inteligencia artificial y la transformación de las e"
+  [Row 31639] Deduced: [Ecuador] | Source Text: "Investigador independiente (Quito, Ecuador)" | Title: "Caso 700 IA: Entre la protección de datos personales y "
+  [Row 32005] Deduced: [Latvia] | Source Text: "Riga Nordic University, Riga, Latvia; Scientific Institute for Natural Neur" | Title: "Intelligent Systems in Cognitive-Adaptive Learning: An "
+  [Row 32075] Deduced: [Israel] | Source Text: "Condip Strategy Advisors, Modiin, Israel" | Title: "From Cyber Diplomacy to Ethical AI Governance: Toward a"
+  [Row 32088] Deduced: [Egypt] | Source Text: "Valeo, Cairo, Egypt; Capital University, Cairo, Egypt" | Title: "Quality Verification for AI Agents’ Outputs in Automoti"
+  [Row 32187] Deduced: [Egypt] | Source Text: "Intella, Cairo, Egypt" | Title: "Comparative Analysis of Classical and Large-Scale Multi"
+  [Row 32305] Deduced: [Nigeria, Morocco] | Source Text: "Mathematics and Computer Science Department, Elizade University, Ilara-Moki" | Title: "Evaluating Free AI Grading Tools: A Multicriteria Decis"
+  [Row 32309] Deduced: [Morocco] | Source Text: "Faculty of Science Aïn Chock Casablanca, Research laboratory of Data Engine" | Title: "Next-Generation Smart Health: Harnessing the Power of L"
+  [Row 32364] Deduced: [Malaysia] | Source Text: "BSCT Technologies Sdn Bhd, Kuala Lumpur, Malaysia" | Title: "Formation Over Retrieval: The Living Reference as a Con"
+  [Row 32429] Deduced: [Tunisia] | Source Text: "Higher Institute of Technological Studies of Sfax, Sfax, Tunisia; ReDCAD la" | Title: "Leveraging Artificial Intelligence and Knowledge Manage"
+  [Row 32455] Deduced: [Ecuador] | Source Text: "Instituto Tecnológico Superior Vida Nueva, Quito, Ecuador" | Title: "Interactive NFC System: Multisensory Platform for Early"
+  [Row 32667] Deduced: [Egypt] | Source Text: "Brightskies Technology, Cairo, Egypt; Smart Eye AB, Cairo, Egypt" | Title: "Automotive Systems Layered AI Assurance"
+  [Row 32690] Deduced: [Uruguay] | Source Text: "Ceibal, Montevideo, Uruguay" | Title: "Computational Thinking with LLMs and Students: Evidence"
+  [Row 32702] Deduced: [Russia] | Source Text: "Department of System Design, Russian State University A.H. Kosygin (Technol" | Title: "User emotional mechanisms and consumption conversion in"
+========================================================================================
+END OF AUDIT LOG [MOD-07A-GEOGRAPHIC-PROVENANCE] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

@@ -1,0 +1,112 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — CO-CITATION NETWORK
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : MOD-06A-COCITATION
+  Active Project        : Multisource (Projects/Multisource/)
+  Timestamp (ISO-8601)  : 2026-11-15 23:21:16
+  Corpus Transformation : 38,018 in -> 139 out (Delta: -37,879 records)
+  Global Focus Mode     : Inactive (Full Dataset)
+  No-Author Filter      : Active (Hidden: 18,041 no-author records)
+  Git Commit Hash       : f16fb36
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB total (1.1 GB avail)
+  Core Dependencies     : pandas==2.2.2, numpy==2.0.1, streamlit==1.64.0, scikit-learn==1.7.1, bertopic==0.17.4, sentence-transformers==5.7.0
+  Deterministic Model   : all-MiniLM-L6-v2 (384-dim dense semantic embeddings)
+  Graph Order & Size    : |V| = 139 nodes | |E| = 100 edges
+  Topological Density   : 0.01043 | Mean Degree: 1.44 | Connected Components: 52
+  Detected Communities  : 54 communities (via Louvain)
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  Network Modality                : Co-Citation Network (A^T A (Small, 1973))
+  Community Detection             : Louvain (Blondel et al., 2008 / Clauset et al., 2004 / Raghavan et al., 2007)
+  Active Sizing Centrality        : Degree
+  Mega-Reference Pruning Cap      : d_r <= 500 citations per shared reference (prevents O(N^2) hairballs)
+  PyVis Offline Bundle            : cdn_resources='in_line'
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  3.1. Community Partition Distribution:
+  Cluster ID   |  Nodes |V_c| |    Share (%)
+  ------------------------------------------
+  Cluster 1    |           11 |         7.9%
+  Cluster 2    |           10 |         7.2%
+  Cluster 3    |            5 |         3.6%
+  Cluster 4    |            5 |         3.6%
+  Cluster 5    |            4 |         2.9%
+  Cluster 6    |            4 |         2.9%
+  Cluster 7    |            4 |         2.9%
+  Cluster 8    |            3 |         2.2%
+  Cluster 9    |            3 |         2.2%
+  Cluster 10   |            3 |         2.2%
+  Cluster 11   |            2 |         1.4%
+  Cluster 12   |            2 |         1.4%
+  Cluster 13   |            2 |         1.4%
+  Cluster 14   |            2 |         1.4%
+  Cluster 15   |            2 |         1.4%
+  Cluster 16   |            2 |         1.4%
+  Cluster 17   |            2 |         1.4%
+  Cluster 18   |            2 |         1.4%
+  Cluster 19   |            2 |         1.4%
+  Cluster 20   |            2 |         1.4%
+  Cluster 21   |            2 |         1.4%
+  Cluster 22   |            2 |         1.4%
+  Cluster 23   |            2 |         1.4%
+  Cluster 24   |            2 |         1.4%
+  Cluster 25   |            2 |         1.4%
+  Cluster 26   |            2 |         1.4%
+  Cluster 27   |            2 |         1.4%
+  Cluster 28   |            2 |         1.4%
+  Cluster 29   |            2 |         1.4%
+  Cluster 30   |            2 |         1.4%
+  Cluster 31   |            2 |         1.4%
+  Cluster 32   |            2 |         1.4%
+  Cluster 33   |            2 |         1.4%
+  Cluster 34   |            2 |         1.4%
+  Cluster 35   |            2 |         1.4%
+  Cluster 36   |            2 |         1.4%
+  Cluster 37   |            2 |         1.4%
+  Cluster 38   |            2 |         1.4%
+  Cluster 39   |            2 |         1.4%
+  Cluster 40   |            2 |         1.4%
+  Cluster 41   |            2 |         1.4%
+  Cluster 42   |            2 |         1.4%
+  Cluster 43   |            2 |         1.4%
+  Cluster 44   |            2 |         1.4%
+  Cluster 45   |            2 |         1.4%
+  Cluster 46   |            2 |         1.4%
+  Cluster 47   |            2 |         1.4%
+  Cluster 48   |            2 |         1.4%
+  Cluster 49   |            2 |         1.4%
+  Cluster 50   |            2 |         1.4%
+  Cluster 51   |            2 |         1.4%
+  Cluster 52   |            2 |         1.4%
+  Cluster 53   |            2 |         1.4%
+  Cluster 54   |            1 |         0.7%
+----------------------------------------------------------------------------------------
+[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]
+  Top-20 Most Central Nodes Ranked by Degree (with all 5 Scientometric Centralities):
+  Rank | Cluster | Degree | Betweenness | Closeness | Eigenvector | PageRank | Reference / Paper Label
+  --------------------------------------------------------------------------------------------------------------------
+     1 | C-2     |      8 |      0.0183 |    0.0944 |      0.0000 |   0.0231 | Artificial intelligence in gastroenterology: A s
+     2 | C-1     |      8 |      0.0127 |    0.0888 |      0.0000 |   0.0230 | Artificial Intelligence in Colorectal Cancer Scr
+     3 | C-1     |      8 |      0.0163 |    0.0944 |      0.0000 |   0.0198 | Role of artificial intelligence in the detection
+     4 | C-4     |      5 |      0.0070 |    0.0697 |      0.0000 |   0.0112 | Artificial Intelligence in Colonoscopy: Where Ar
+     5 | C-3     |      4 |      0.0000 |    0.0290 |      0.0000 |   0.0096 | The Constrained Disorder Principle: Beyond Biolo
+     6 | C-3     |      4 |      0.0002 |    0.0290 |      0.0000 |   0.0091 | The Co-Piloting Model for Using Artificial Intel
+     7 | C-3     |      3 |      0.0000 |    0.0232 |      0.0000 |   0.0065 | The Constrained Disorder Principle Accounts for 
+     8 | C-4     |      3 |      0.0000 |    0.0521 |      0.0000 |   0.0071 | The role of artificial intelligence in adenoma d
+     9 | C-4     |      3 |      0.0000 |    0.0521 |      0.0000 |   0.0074 | Comparative Performance of Artificial Intelligen
+    10 | C-3     |      3 |      0.0000 |    0.0232 |      0.0000 |   0.0062 | Department of Medicine 2040: Implementing a Cons
+    11 | C-5     |      3 |      0.0003 |    0.0217 |      0.0000 |   0.0138 | Artificial intelligence-assisted diagnosis of oc
+    12 | C-4     |      3 |      0.0000 |    0.0521 |      0.0000 |   0.0069 | Effectiveness of artificial intelligence-assiste
+    13 | C-6     |      2 |      0.0002 |    0.0163 |      0.0000 |   0.0104 | Artificial Intelligence in Drug Discovery and De
+    14 | C-6     |      2 |      0.0002 |    0.0163 |      0.0000 |   0.0094 | Artificial intelligence revolution in drug disco
+    15 | C-54    |      2 |      0.0000 |    0.0000 |      0.0000 |   0.0072 | Artificial intelligence in cardiovascular practi
+    16 | C-2     |      2 |      0.0070 |    0.0686 |      0.0000 |   0.0074 | Challenges and opportunities in the application 
+    17 | C-10    |      2 |      0.0000 |    0.0145 |      0.0000 |   0.0078 | The promise of artificial intelligence and deep 
+    18 | C-10    |      2 |      0.0000 |    0.0145 |      0.0000 |   0.0074 | Applications of artificial intelligence in nucle
+    19 | C-2     |      2 |      0.0000 |    0.0638 |      0.0000 |   0.0063 | Artificial Intelligence—The Rising Star in the F
+    20 | C-2     |      2 |      0.0000 |    0.0638 |      0.0000 |   0.0066 | Emerging role of artificial intelligence in gast
+========================================================================================
+END OF AUDIT LOG [MOD-06A-COCITATION] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

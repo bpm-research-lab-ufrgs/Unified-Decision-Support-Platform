@@ -1,0 +1,41 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — INSTITUTIONAL ENDOGENEITY GOVERNANCE AUDIT (UFRGS)
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : MOD-07B-ENDOGENEITY-AUDIT
+  Active Project        : EXP_SMOKE_TEST (Projects/EXP_SMOKE_TEST/)
+  Timestamp (ISO-8601)  : 2026-11-11 23:05:30
+  Corpus Transformation : 5 in -> 5 out (Delta: +0 records)
+  Global Focus Mode     : Inactive (Full Dataset)
+  Git Commit Hash       : f16fb36
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB total (1.4 GB avail)
+  Core Dependencies     : pandas==2.2.2, numpy==2.0.1, streamlit==1.64.0, scikit-learn==1.7.1, bertopic==0.17.4, sentence-transformers==5.7.0
+  Deterministic Model   : all-MiniLM-L6-v2 (384-dim dense semantic embeddings)
+  Audited Host Institution: Universidade Federal do Rio Grande do Sul (UFRGS)
+  Endogenous Articles (Sum d): 3 / 5 analyzed papers
+  Endogeneity Index (E_inst): 60.00% (Regulatory Ceiling: 20.0%)
+  Compliance Margin (Delta): -40.00% -> NON-COMPLIANT (Exceeds Threshold)
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  Primary Target Institution      : Universidade Federal do Rio Grande do Sul (UFRGS)
+  Regulatory Ceiling (Threshold_ref): 20.0% (CAPES / SciELO Standard)
+  Cognates & Acronyms Audited     : UFRGS, Rio Grande do Sul, Federal do Rio Grande
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  - Total Corpus Records                :       5
+  - Valid Records with Affiliations (A) :       5 (100.0%)
+  - Endogenous Articles Identified      :       3
+  - Exogenous Articles Identified       :       2
+  - Institutional Endogeneity (E_inst)  :  60.00%
+  - Regulatory Ceiling (Threshold_ref)  :  20.00%
+  - Regulatory Margin (Delta_ref)       :  -40.00%
+  - Official Audit Verdict              : NON-COMPLIANT
+----------------------------------------------------------------------------------------
+[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]
+  Complete Nominal List of Identified Endogenous Articles (3 records):
+  [01] Row 0 | Year: 2023 | DOI: 10.1016/j.jbi.2023.104001 | 'Deep Learning for NLP in Clinical Records'
+       Matched Affiliation: Universidade Federal do Rio Grande do Sul (UFRGS), Porto Alegre, Brazil
+========================================================================================
+END OF AUDIT LOG [MOD-07B-ENDOGENEITY-AUDIT] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

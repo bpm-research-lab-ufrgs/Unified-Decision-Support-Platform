@@ -1,0 +1,91 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — PRECURSOR REPLICATION & MULTI-RUN BENCHMARK (ASANO ET AL., 2026)
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : BENCHMARK-ASANO-MULTIRUN
+  Active Project        : Precursor_Baseline (Asano et al., 2026 / PubMed BPM Corpus)
+  Timestamp (ISO-8601)  : 2026-11-08 18:09:40
+  Wall-Clock Latency    : 110.69 s (1.84 min / 0.03 h)
+  Corpus Transformation : 9 completed run(s) across 3 disjoint batch tiers
+  Global Focus Mode     : Inactive (Disjoint Partitioning Strategy)
+  Git Commit Hash       : Unversioned/Clean
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB
+  Total HTTP API Calls  : 6,909 requests recorded by telemetry interceptor
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  Corpus Query Keyword          : 'Business Process Management' (PubMed N = 10,000)
+  Disjoint Batch Sizes          : 100, 250, 500, 1000, 5000 (Non-overlapping row slices)
+  Replication Count (Runs)      : 3 test runs per batch tier
+  API Endpoint Backbone         : https://api.crossref.org/works/{search_term}
+  Execution Concurrency         : Synchronous Sequential (Worker Threads = 1)
+  HTTP Request Timeout          : 10.0 seconds
+  Cache Isolation Mechanism     : Zero overlap between batches; fresh memory reload per run
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  3.1. Multi-Run Scalability & Throughput Across Disjoint Batches (Mean ± Std):
+  Batch    |  Records |  Runs |  Run 1 (s) |  Run 2 (s) |  Run 3 (s) | Mean Dur (s) |  Std (s) |  CV (%) |  Vazão (art/h)
+  -------------------------------------------------------------------------------------------------------------------
+  Batch 01 |      100 |     3 |       3.74 |       3.71 |       3.70 |         3.71 |     0.02 |    0.6% |        96925.0
+  Batch 02 |      250 |     3 |      11.20 |      11.23 |      11.16 |        11.20 |     0.04 |    0.3% |        80376.0
+  Batch 03 |      500 |     3 |      21.90 |      21.96 |      21.98 |        21.95 |     0.04 |    0.2% |        82003.3
+
+  3.2. Column Split Timing Aggregated Across Replicate Runs:
+  Batch    | Column Name          | Crossref Field       | Mean Initial Missing |  Mean Filled | Mean Dur (s) |  Std Dur (s) |   HTTP Calls
+  -----------------------------------------------------------------------------------------------------------------------------
+  Batch 01 | Author               | author               |                  0.0 |          0.0 |         0.01 |         0.00 |            0
+  Batch 01 | Title                | title                |                  0.0 |          0.0 |         0.01 |         0.00 |            0
+  Batch 01 | Abstract             | abstract             |                100.0 |          0.0 |         0.53 |         0.00 |           33
+  Batch 01 | Language             | language             |                100.0 |          0.0 |         0.53 |         0.01 |           33
+  Batch 01 | Article References   | reference            |                100.0 |          0.0 |         0.52 |         0.00 |           33
+  Batch 01 | Times Cited          | is-referenced-by-count |                100.0 |         33.0 |         0.53 |         0.00 |           33
+  Batch 01 | Publication Year     | created              |                  0.0 |          0.0 |         0.01 |         0.00 |            0
+  Batch 01 | DOI                  | DOI                  |                 67.0 |          0.0 |         1.06 |         0.01 |           67
+  Batch 01 | Publisher            | publisher            |                100.0 |          0.0 |         0.52 |         0.00 |           33
+  Batch 02 | Author               | author               |                  2.0 |          0.0 |         0.02 |         0.00 |            0
+  Batch 02 | Title                | title                |                  0.0 |          0.0 |         0.02 |         0.00 |            0
+  Batch 02 | Abstract             | abstract             |                250.0 |          0.0 |         1.79 |         0.01 |          113
+  Batch 02 | Language             | language             |                250.0 |          0.0 |         1.79 |         0.01 |          113
+  Batch 02 | Article References   | reference            |                250.0 |          0.0 |         1.79 |         0.01 |          113
+  Batch 02 | Times Cited          | is-referenced-by-count |                250.0 |        113.0 |         1.82 |         0.02 |          113
+  Batch 02 | Publication Year     | created              |                  0.0 |          0.0 |         0.02 |         0.00 |            0
+  Batch 02 | DOI                  | DOI                  |                137.0 |          0.0 |         2.16 |         0.01 |          137
+  Batch 02 | Publisher            | publisher            |                250.0 |          0.0 |         1.79 |         0.00 |          113
+  Batch 03 | Author               | author               |                  8.0 |          0.0 |         0.05 |         0.00 |            1
+  Batch 03 | Title                | title                |                  0.0 |          0.0 |         0.03 |         0.01 |            0
+  Batch 03 | Abstract             | abstract             |                500.0 |          0.0 |         3.45 |         0.02 |          217
+  Batch 03 | Language             | language             |                500.0 |          0.0 |         3.46 |         0.05 |          217
+  Batch 03 | Article References   | reference            |                500.0 |          0.0 |         3.49 |         0.06 |          217
+  Batch 03 | Times Cited          | is-referenced-by-count |                500.0 |        217.0 |         3.48 |         0.03 |          217
+  Batch 03 | Publication Year     | created              |                  0.0 |          0.0 |         0.03 |         0.00 |            0
+  Batch 03 | DOI                  | DOI                  |                283.0 |          0.0 |         4.49 |         0.02 |          283
+  Batch 03 | Publisher            | publisher            |                500.0 |          0.0 |         3.48 |         0.05 |          217
+
+  3.3. HTTP Telemetry & Latency Distribution Across Replicates (ms):
+    - Mean HTTP Latency          : 15.30 ms
+    - Median HTTP Latency (p50)  : 15.22 ms
+    - 95th Percentile (p95)      : 15.60 ms
+    - Min / Max HTTP Latency     : 15.03 ms / 48.18 ms
+    - Successful 200 OK Rate     : 100.0%
+    - Errors / Rate Limits (429) : 0 requests
+----------------------------------------------------------------------------------------
+[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]
+  Top 15 Slowest Synchronous Network Calls:
+  [01]    48.2 ms | Status: 200 | Batch 2 | Run 2 | Col: Times Cited        | URL: https://api.crossref.org/works/10.1097/00006247-200303000-00017
+  [02]    42.4 ms | Status: 200 | Batch 3 | Run 1 | Col: Publisher          | URL: https://api.crossref.org/works/10.1016/0091-7435(83)90225-6
+  [03]    41.3 ms | Status: 200 | Batch 3 | Run 2 | Col: Article References | URL: https://api.crossref.org/works/10.1080/713843985
+  [04]    39.9 ms | Status: 200 | Batch 3 | Run 1 | Col: Abstract           | URL: https://api.crossref.org/works/10.1016/j.jacr.2004.12.002
+  [05]    34.5 ms | Status: 200 | Batch 3 | Run 2 | Col: Article References | URL: https://api.crossref.org/works/10.1016/0024-6301(91)90046-q
+  [06]    31.6 ms | Status: 200 | Batch 3 | Run 3 | Col: Language           | URL: https://api.crossref.org/works/10.1016/j.jacr.2004.01.018
+  [07]    31.1 ms | Status: 200 | Batch 3 | Run 1 | Col: Publisher          | URL: https://api.crossref.org/works/10.1016/j.socscimed.2021.113949
+  [08]    25.7 ms | Status: 200 | Batch 3 | Run 3 | Col: Language           | URL: https://api.crossref.org/works/10.1186/s41256-025-00448-4
+  [09]    25.5 ms | Status: 200 | Batch 3 | Run 2 | Col: Article References | URL: https://api.crossref.org/works/10.1016/s1061-9259(00)80040-5
+  [10]    23.9 ms | Status: 200 | Batch 3 | Run 3 | Col: Language           | URL: https://api.crossref.org/works/10.1371/journal.pone.0281664
+  [11]    22.8 ms | Status: 200 | Batch 3 | Run 1 | Col: Abstract           | URL: https://api.crossref.org/works/10.1186/s12905-026-04369-3
+  [12]    22.7 ms | Status: 200 | Batch 3 | Run 3 | Col: Times Cited        | URL: https://api.crossref.org/works/10.1093/heapol/czz110
+  [13]    19.5 ms | Status: 200 | Batch 3 | Run 3 | Col: Language           | URL: https://api.crossref.org/works/10.1016/j.jacr.2005.11.012
+  [14]    19.1 ms | Status: 200 | Batch 3 | Run 1 | Col: Publisher          | URL: https://api.crossref.org/works/10.1186/s12889-025-21297-3
+  [15]    17.9 ms | Status: 200 | Batch 3 | Run 2 | Col: DOI                | URL: https://api.crossref.org/works/The challenge of auditing mental health
+========================================================================================
+END OF AUDIT LOG [BENCHMARK-ASANO-MULTIRUN] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

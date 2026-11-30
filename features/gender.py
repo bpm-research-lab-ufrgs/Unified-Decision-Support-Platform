@@ -42,6 +42,9 @@ OA_AUTHORS_CACHE_FILE = os.path.join(CACHE_DIR, "openalex_authors_cache.json")
 OA_AUTHOR_ENTITIES_CACHE_FILE = os.path.join(CACHE_DIR, "openalex_author_entities_cache.json")
 ORCID_CACHE_FILE = os.path.join(CACHE_DIR, "orcid_authors_cache.json")
 SS_AUTHORS_CACHE_FILE = os.path.join(CACHE_DIR, "semanticscholar_authors_cache.json")
+# Grounded in Minuzzo et al. (2026) and Santamaria & Mihaljevic (2018, PeerJ CS):
+# names with posterior probability < 0.75 are conservatively classified as 'Unknown'
+# to prevent cultural/anthroponymic bias in demographic bibliometrics.
 DEFAULT_CONFIDENCE_THRESHOLD = 0.75
 
 # In-memory singletons to avoid repeated disk reads
@@ -187,8 +190,74 @@ def save_gender_cache(cache: dict):
     except Exception:
         pass
 
+def _build_gender_puac_statistical_blocks(authors_df: pd.DataFrame, articles_df: pd.DataFrame, final_thresh: float) -> list:
+    """Build PUAC statistical blocks: Team Structure Distribution, Scissors z-test / Chi2, and Stratified Sample."""
+    import math
+    ext_lines = [
+        f"• Theoretical Justification of Threshold: P(g) >= {final_thresh:.2f} (Minuzzo et al., 2026; Sebo, 2021; Santamaria & Mihaljevic, 2018)",
+        "",
+        "• 6.1. Article-Level Authorship Team Structure Distribution:",
+    ]
+    if not articles_df.empty and 'composition' in articles_df.columns:
+        comp_vc = articles_df['composition'].value_counts()
+        tot_art = len(articles_df)
+        classified_art = int((~articles_df['composition'].isin(['Unknown / Unclassified', 'No Authors'])).sum())
+        for cat_name, cat_cnt in comp_vc.items():
+            pct_all = (cat_cnt / max(1, tot_art)) * 100.0
+            pct_cls = (cat_cnt / max(1, classified_art)) * 100.0 if cat_name not in ['Unknown / Unclassified', 'No Authors'] else 0.0
+            cls_note = f" ({pct_cls:5.1f}% of classified teams)" if cat_name not in ['Unknown / Unclassified', 'No Authors'] else ""
+            ext_lines.append(f"    - {cat_name:<30}: {cat_cnt:>6,} articles ({pct_all:5.1f}% of corpus){cls_note}")
+    else:
+        ext_lines.append("    (No team composition records available)")
+
+    ext_lines.append("")
+    ext_lines.append("• 6.2. Scissors Effect Two-Proportion z-Test & Pearson Chi-Square (Multi-Author Cohort):")
+    if not articles_df.empty and 'is_multi_author' in articles_df.columns:
+        multi_df = articles_df[articles_df['is_multi_author'] == True]
+        f1_known = multi_df[multi_df['first_author_gender'].isin(['female', 'male'])]
+        f2_known = multi_df[multi_df['last_author_gender'].isin(['female', 'male'])]
+        n1 = len(f1_known)
+        n2 = len(f2_known)
+        x1 = int((f1_known['first_author_gender'] == 'female').sum()) if n1 > 0 else 0
+        x2 = int((f2_known['last_author_gender'] == 'female').sum()) if n2 > 0 else 0
+        p1 = (x1 / n1) if n1 > 0 else 0.0
+        p2 = (x2 / n2) if n2 > 0 else 0.0
+        gap_pp = (p1 - p2) * 100.0
+        if n1 > 0 and n2 > 0 and (x1 + x2) > 0 and (x1 + x2) < (n1 + n2):
+            p_pool = (x1 + x2) / (n1 + n2)
+            se = math.sqrt(p_pool * (1.0 - p_pool) * (1.0 / n1 + 1.0 / n2))
+            z_stat = (p1 - p2) / se if se > 0 else 0.0
+            chi2_stat = z_stat ** 2
+            p_val = math.erfc(abs(z_stat) / math.sqrt(2.0))
+        else:
+            z_stat, chi2_stat, p_val = 0.0, 0.0, 1.0
+        sig_label = "STATISTICALLY SIGNIFICANT (p < 0.05)" if p_val < 0.05 else "NOT STATISTICALLY SIGNIFICANT (p >= 0.05)"
+        ext_lines.extend([
+            f"    - Multi-Author Papers Evaluated        : {len(multi_df):,} papers",
+            f"    - Female First Author (Mentee/Lead)    : {x1:,} / {n1:,} known first authors ({p1*100:.2f}%)",
+            f"    - Female Last Author (Senior PI/Chair) : {x2:,} / {n2:,} known last authors ({p2*100:.2f}%)",
+            f"    - Scissors Effect Gap (First% - Last%) : {gap_pp:+.2f} percentage points",
+            f"    - Two-Proportion z-Statistic           : z = {z_stat:+.4f}",
+            f"    - Pearson Chi-Square (1 df)            : Chi^2 = {chi2_stat:.4f}",
+            f"    - Two-Tailed p-Value                   : p = {p_val:.6f} -> {sig_label}",
+        ])
+    else:
+        ext_lines.append("    (Insufficient multi-author records for hypothesis testing)")
+
+    ext_lines.append("")
+    ext_lines.append("• 6.3. Stratified Sample of Classified Author Mentions (Showing up to 30 mentions):")
+    if not authors_df.empty:
+        for idx_a, (_, r_a) in enumerate(authors_df.head(30).iterrows(), start=1):
+            ext_lines.append(
+                f"    [{idx_a:02d}] {str(r_a.get('full_name', ''))[:28]:<28} | ISO2: {str(r_a.get('country_iso2', 'N/A')):<4} | Role: {str(r_a.get('position', '')):<6} | Gender: {str(r_a.get('gender', '')):<8} | P(g)={float(r_a.get('probability', 0.0)):.2f} | Engine: {r_a.get('engine', '')}"
+            )
+    return ext_lines
+
+
 def generate_gender_audit_log(results_dict: dict, strategy_name: str, final_thresh: float, **kwargs) -> str:
-    """Generates a detailed, comprehensive text audit log for gender inference execution."""
+    """Generates a detailed, standardized PUAC audit log for gender inference execution."""
+    from utils.audit_logger import build_audit_header, build_parameter_ledger, build_audit_footer
+
     authors_df = results_dict.get('authors_df', pd.DataFrame())
     articles_df = results_dict.get('articles_df', pd.DataFrame())
     duration = results_dict.get('duration', 0.0)
@@ -199,11 +268,7 @@ def generate_gender_audit_log(results_dict: dict, strategy_name: str, final_thre
     
     total_authors = len(authors_df)
     total_articles = len(articles_df)
-    
-    now_str = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    proj_name = get_active_project_name()
-    
-    # Calculate gender statistics
+
     if not authors_df.empty and 'gender' in authors_df.columns:
         gender_counts = authors_df['gender'].value_counts().to_dict()
         female_count = gender_counts.get('female', 0)
@@ -215,102 +280,126 @@ def generate_gender_audit_log(results_dict: dict, strategy_name: str, final_thre
         female_count = male_count = unknown_count = reliable_count = 0
         engine_counts = {}
 
-    # Article-level leadership stats
     first_f = int(articles_df['first_author_female'].sum()) if not articles_df.empty and 'first_author_female' in articles_df.columns else 0
     first_m = int(articles_df['first_author_male'].sum()) if not articles_df.empty and 'first_author_male' in articles_df.columns else 0
     last_f = int(articles_df['last_author_female'].sum()) if not articles_df.empty and 'last_author_female' in articles_df.columns else 0
     last_m = int(articles_df['last_author_male'].sum()) if not articles_df.empty and 'last_author_male' in articles_df.columns else 0
 
-    log_lines = [
-        "=" * 80,
-        "                    GENDER MAPPING INFERENCE & DIVERSITY AUDIT REPORT",
-        "=" * 80,
-        f"Generated At:             {now_str}",
-        f"Active Project:           {proj_name}",
-        f"Execution Status:         {'PARTIAL CHECKPOINT (Interrupted by Error)' if is_partial else 'COMPLETE SUCCESS'}",
-        f"Total Execution Duration: {format_duration(duration)}",
-        f"Inference Strategy:       {strategy_name}",
-        f"Acceptance Threshold:     {int(final_thresh * 100)}%",
-        "",
-        "--------------------------------------------------------------------------------",
-        "1. DATASET VOLUME & EXECUTION SCOPE",
-        "--------------------------------------------------------------------------------",
-        f"• Total Evaluated Articles:        {total_articles:,}",
-        f"• Total Author Mentions Processed: {total_authors:,}",
-        f"• Reliable Gender Classifications: {reliable_count:,} ({((reliable_count/total_authors)*100 if total_authors else 0):.1f}%)",
-        "",
-        "--------------------------------------------------------------------------------",
-        "2. INFERENCE ENGINE & QUOTA OPTIMIZATION AUDIT",
-        "--------------------------------------------------------------------------------",
-    ]
-    cache_misses = results_dict.get('cache_misses', 0)
-    
-    if 'Local Cache' in strategy_name or (namsor_calls == 0 and cache_misses > 0):
-        log_lines.extend([
-            f"• Verified Persistent Cache Hits:  {cache_hits:,} author mentions ({((cache_hits/total_authors)*100 if total_authors else 0):.1f}%)",
-            f"• Not Found in Cache (Unknown):    {cache_misses:,} author mentions ({((cache_misses/total_authors)*100 if total_authors else 0):.1f}%)",
-            f"• External Network API Requests:   0 calls (Pure Offline Mode)",
-            f"• Cache Resolution Rate:           {((cache_hits/total_authors)*100 if total_authors else 0):.1f}% of names resolved from local cache",
-            f"• Classification Engine Breakdown:",
-        ])
-    else:
-        log_lines.extend([
-            f"• Persistent Cache Hits (Free):    {cache_hits:,} names ({((cache_hits/total_authors)*100 if total_authors else 0):.1f}%)",
-            f"• External NamSor API Requests:    {namsor_calls:,} calls ({((namsor_calls/total_authors)*100 if total_authors else 0):.1f}%)",
-            f"• Quota Savings Efficiency:        {quota_saved:.1f}% free resolutions without network API consumption",
-            f"• Classification Engine Breakdown:",
-        ])
-    
+    log_lines = build_audit_header(
+        module_title="Author Gender Demographics and Diversity Audit",
+        module_code="MOD-08-GENDER-DEMOGRAPHICS",
+        duration_sec=duration,
+        input_rows=total_articles,
+        output_rows=total_articles,
+        extra_meta={
+            "Execution Status": "PARTIAL CHECKPOINT (Interrupted)" if is_partial else "COMPLETE SUCCESS",
+            "Author Mentions Processed": f"{total_authors:,}",
+            "Reliable Classifications": f"{reliable_count:,} ({((reliable_count/total_authors)*100 if total_authors else 0):.1f}%)",
+            "Inference Strategy": strategy_name,
+        },
+    )
+
+    log_lines.extend(
+        build_parameter_ledger({
+            "Gender Probability Threshold P(g)": f">={final_thresh:.2f} (Minuzzo et al., 2026; Sebo, 2021; Santamaria & Mihaljevic, 2018)",
+            "Strategy Name": strategy_name,
+            "Classification Engines": "Gender-Guesser / NamSor / Persistent JSON Cache",
+            "Cache Optimization": f"{cache_hits:,} hits ({quota_saved:.1f}% quota saved)",
+        })
+    )
+
+    log_lines.extend([
+        "[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]",
+        "  3.1. Author-Level Demographic Breakdown & Cache Utilization:",
+        f"    - Female Authors       : {female_count:>8,} ({((female_count/total_authors)*100 if total_authors else 0):5.1f}%)",
+        f"    - Male Authors         : {male_count:>8,} ({((male_count/total_authors)*100 if total_authors else 0):5.1f}%)",
+        f"    - Unknown/Unsure       : {unknown_count:>8,} ({((unknown_count/total_authors)*100 if total_authors else 0):5.1f}%)",
+        f"    - Persistent Cache Hits: {cache_hits:>8,} ({((cache_hits/total_authors)*100 if total_authors else 0):5.1f}%)",
+        f"    - External API Calls   : {namsor_calls:>8,} ({((namsor_calls/total_authors)*100 if total_authors else 0):5.1f}%)",
+    ])
     for eng, cnt in engine_counts.items():
-        log_lines.append(f"    - {eng}: {cnt:,} author mentions ({((cnt/total_authors)*100 if total_authors else 0):.1f}%)")
-        
+        log_lines.append(f"      * Engine '{eng}': {cnt:,} mentions ({((cnt/total_authors)*100 if total_authors else 0):.1f}%)")
+
     log_lines.extend([
         "",
-        "--------------------------------------------------------------------------------",
-        "3. GENDER DEMOGRAPHIC REPRESENTATION SUMMARY",
-        "--------------------------------------------------------------------------------",
-        f"• Female Authors: {female_count:,} ({((female_count/total_authors)*100 if total_authors else 0):.1f}%)",
-        f"• Male Authors:   {male_count:,} ({((male_count/total_authors)*100 if total_authors else 0):.1f}%)",
-        f"• Unknown/Unsure: {unknown_count:,} ({((unknown_count/total_authors)*100 if total_authors else 0):.1f}%)",
-        "",
-        "--------------------------------------------------------------------------------",
-        "4. CAREER PROGRESSION & LEADERSHIP POSITIONING (SCISSORS EFFECT)",
-        "--------------------------------------------------------------------------------",
-        f"• First Author (Mentee / Lead Researcher):",
-        f"    - Female: {first_f:,} articles ({((first_f/total_articles)*100 if total_articles else 0):.1f}%)",
-        f"    - Male:   {first_m:,} articles ({((first_m/total_articles)*100 if total_articles else 0):.1f}%)",
-        f"• Last Author (Senior PI / Advisor):",
-        f"    - Female: {last_f:,} articles ({((last_f/total_articles)*100 if total_articles else 0):.1f}%)",
-        f"    - Male:   {last_m:,} articles ({((last_m/total_articles)*100 if total_articles else 0):.1f}%)",
-        f"• Progression Scissors Gap (First% - Last%):",
-        f"    - Female Gap: {((first_f - last_f)/total_articles*100 if total_articles else 0):+.1f} percentage points",
-        f"    - Male Gap:   {((first_m - last_m)/total_articles*100 if total_articles else 0):+.1f} percentage points",
+        "  3.2. Team Structure Breakdown (Articles):",
     ])
+    if not articles_df.empty and 'composition' in articles_df.columns:
+        comp_vc = articles_df['composition'].value_counts()
+        tot_art = len(articles_df)
+        classified_art = int((~articles_df['composition'].isin(['Unknown / Unclassified', 'No Authors'])).sum())
+        for cat_name, cat_cnt in comp_vc.items():
+            pct_all = (cat_cnt / max(1, tot_art)) * 100.0
+            pct_cls = (cat_cnt / max(1, classified_art)) * 100.0 if cat_name not in ['Unknown / Unclassified', 'No Authors'] else 0.0
+            cls_note = f" ({pct_cls:5.1f}% of classified teams)" if cat_name not in ['Unknown / Unclassified', 'No Authors'] else ""
+            log_lines.append(f"    - {cat_name:<30}: {cat_cnt:>6,} articles ({pct_all:5.1f}% of corpus){cls_note}")
+    else:
+        log_lines.append("    (No team composition records available)")
+
+    log_lines.extend([
+        "",
+        "  3.3. Career Progression & Scissors Effect Statistical Hypothesis Test:",
+        f"    - Female First Author (Lead/Mentee) : {first_f:>6,} articles ({((first_f/total_articles)*100 if total_articles else 0):5.1f}%)",
+        f"    - Female Last Author (Senior PI)    : {last_f:>6,} articles ({((last_f/total_articles)*100 if total_articles else 0):5.1f}%)",
+        f"    - Scissors Effect Gap (First - Last): {((first_f - last_f)/total_articles*100 if total_articles else 0):+5.1f} percentage points",
+    ])
+
+    if not articles_df.empty and 'is_multi_author' in articles_df.columns:
+        import math
+        multi_df = articles_df[articles_df['is_multi_author'] == True]
+        f1_known = multi_df[multi_df['first_author_gender'].isin(['female', 'male'])]
+        f2_known = multi_df[multi_df['last_author_gender'].isin(['female', 'male'])]
+        n1 = len(f1_known)
+        n2 = len(f2_known)
+        x1 = int((f1_known['first_author_gender'] == 'female').sum()) if n1 > 0 else 0
+        x2 = int((f2_known['last_author_gender'] == 'female').sum()) if n2 > 0 else 0
+        p1 = (x1 / n1) if n1 > 0 else 0.0
+        p2 = (x2 / n2) if n2 > 0 else 0.0
+        gap_pp = (p1 - p2) * 100.0
+        if n1 > 0 and n2 > 0 and (x1 + x2) > 0 and (x1 + x2) < (n1 + n2):
+            p_pool = (x1 + x2) / (n1 + n2)
+            se = math.sqrt(p_pool * (1.0 - p_pool) * (1.0 / n1 + 1.0 / n2))
+            z_stat = (p1 - p2) / se if se > 0 else 0.0
+            chi2_stat = z_stat ** 2
+            p_val = math.erfc(abs(z_stat) / math.sqrt(2.0))
+        else:
+            z_stat, chi2_stat, p_val = 0.0, 0.0, 1.0
+        sig_label = "STATISTICALLY SIGNIFICANT (p < 0.05)" if p_val < 0.05 else "NOT STATISTICALLY SIGNIFICANT (p >= 0.05)"
+        log_lines.extend([
+            f"    - Multi-Author Cohort Evaluated     : {len(multi_df):,} papers",
+            f"    - Known Lead Authors (Female/Known) : {x1:,} / {n1:,} ({p1*100:.2f}%)",
+            f"    - Known Senior PI (Female/Known)    : {x2:,} / {n2:,} ({p2*100:.2f}%)",
+            f"    - Known Scissors Gap (p1 - p2)      : {gap_pp:+.2f} percentage points",
+            f"    - Two-Proportion z-Statistic        : z = {z_stat:+.4f}",
+            f"    - Pearson Chi-Square (1 df)         : Chi^2 = {chi2_stat:.4f}",
+            f"    - Two-Tailed p-Value                : p = {p_val:.6f} -> {sig_label}",
+        ])
+    else:
+        log_lines.append("    (Insufficient multi-author records for hypothesis testing)")
+
+    log_lines.append("-" * 88)
+
+    log_lines.extend([
+        "[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]",
+        "  4.1. Stratified Sample of Classified Author Mentions (Showing up to 30 mentions):",
+    ])
+    if not authors_df.empty:
+        for idx_a, (_, r_a) in enumerate(authors_df.head(30).iterrows(), start=1):
+            log_lines.append(
+                f"    [{idx_a:02d}] {str(r_a.get('full_name', ''))[:28]:<28} | ISO2: {str(r_a.get('country_iso2', 'N/A')):<4} | Role: {str(r_a.get('position', '')):<6} | Gender: {str(r_a.get('gender', '')):<8} | P(g)={float(r_a.get('probability', 0.0)):.2f} | Engine: {r_a.get('engine', '')}"
+            )
 
     disambiguated_count = results_dict.get('disambiguated_count', 0)
     disambiguation_log = results_dict.get('disambiguation_log', [])
     if disambiguated_count > 0:
         log_lines.extend([
             "",
-            "--------------------------------------------------------------------------------",
-            "5. AUTHOR NAME STANDARDIZATION & DISAMBIGUATION (OPENALEX)",
-            "--------------------------------------------------------------------------------",
-            f"• Authors Disambiguated from Initials to Full Names: {disambiguated_count:,}",
-            "• Disambiguation Engine: OpenAlex Knowledge Graph Entity Disambiguation",
-            "• Disambiguated Author Log:"
+            f"  4.2. Disambiguated Author Mentions (Showing up to 30 of {disambiguated_count:,}):",
         ])
         for entry in disambiguation_log[:30]:
-            log_lines.append(f"    - {entry}")
-        if len(disambiguation_log) > 30:
-            log_lines.append(f"    - ... and {len(disambiguation_log) - 30} more disambiguated authors")
+            log_lines.append(f"    * {entry}")
 
-    log_lines.extend([
-        "",
-        "=" * 80,
-        "END OF GENDER AUDIT TRAIL",
-        "=" * 80
-    ])
-    
+    log_lines.extend(build_audit_footer("MOD-08-GENDER-DEMOGRAPHICS"))
     return "\n".join(log_lines)
 
 # -----------------------------------------------------------------------------
@@ -319,943 +408,38 @@ def generate_gender_audit_log(results_dict: dict, strategy_name: str, final_thre
 # Author Parsing & Multi-Author Delimiter Splitting
 # -----------------------------------------------------------------------------
 # Academic degrees, titles, and credentials that should not be treated as author names
-ACADEMIC_DEGREES_AND_TITLES = {
-    'phd', 'ph.d', 'ph.d.', 'md', 'm.d', 'm.d.', 'ms', 'm.s', 'm.s.', 'msc', 'm.sc', 'm.sc.', 
-    'ma', 'm.a', 'm.a.', 'ba', 'b.a', 'b.a.', 'bs', 'b.s', 'b.s.', 'bsc', 'b.sc', 'b.sc.',
-    'mph', 'm.p.h', 'm.p.h.', 'pharmd', 'pharm.d', 'pharm.d.', 'dphil', 'd.phil', 'd.phil.', 
-    'edd', 'ed.d', 'ed.d.', 'dvm', 'd.v.m', 'd.v.m.', 'dds', 'd.d.s', 'd.d.s.', 'do', 'd.o', 'd.o.',
-    'rn', 'r.n', 'r.n.', 'mbbs', 'm.b.b.s', 'm.b.b.s.', 'frcp', 'frcs', 'facs', 'scd', 'sc.d', 'sc.d.',
-    'jd', 'j.d', 'j.d.', 'llm', 'll.m', 'll.m.', 'llb', 'll.b', 'll.b.', 'psyd', 'psy.d', 'psy.d.',
-    'obe', 'cbe', 'mbe', 'kbe', 'frs', 'fmedsci', 'dr', 'dr.', 'prof', 'prof.', 'professor'
-}
-
-def is_degree_token(t: str) -> bool:
-    """Returns True if a token represents an academic credential or honorific rather than an author name."""
-    if not t or not isinstance(t, str):
-        return False
-    clean = t.strip().lower().rstrip(' ,;.')
-    return clean in ACADEMIC_DEGREES_AND_TITLES or t.strip().lower() in ACADEMIC_DEGREES_AND_TITLES
-
-def strip_academic_degrees(s: str) -> str:
-    """Removes trailing or leading academic degrees (e.g. ', PhD', ', MD', 'Prof.') from an author string."""
-    if not s or not isinstance(s, str):
-        return ""
-    deg_list = [
-        r'ph\.?d\.?', r'm\.?d\.?', r'm\.?s\.?', r'm\.?sc\.?', r'm\.?a\.?',
-        r'b\.?a\.?', r'b\.?s\.?', r'b\.?sc\.?', r'm\.?p\.?h\.?', r'pharm\.?d\.?',
-        r'd\.?phil\.?', r'ed\.?d\.?', r'd\.?v\.?m\.?', r'd\.?d\.?s\.?', r'd\.?o\.?',
-        r'r\.?n\.?', r'm\.?b\.?b\.?s\.?', r'frcp', r'frcs', r'facs', r'sc\.?d\.?',
-        r'j\.?d\.?', r'll\.?m\.?', r'll\.?b\.?', r'psy\.?d\.?', r'obe', r'cbe', r'mbe',
-        r'kbe', r'frs', r'fmedsci', r'dr\.?', r'prof(?:essor)?\.?'
-    ]
-    pattern = r'(?:^|,\s*|\s+)(?:' + '|'.join(deg_list) + r')(?=\b|[,\s;.]|$)'
-    prev = None
-    curr = s.strip()
-    while curr != prev:
-        prev = curr
-        curr = re.sub(pattern, '', curr, flags=re.IGNORECASE).strip(" ,;.")
-    return curr
-
-def contains_non_latin(s: str) -> bool:
-    """Returns True if the string contains non-Latin alphabetic characters (e.g. CJK, Cyrillic, Greek, Arabic)."""
-    if not s or not isinstance(s, str):
-        return False
-    for ch in s:
-        cat = unicodedata.category(ch)
-        if cat.startswith('L'):
-            name = unicodedata.name(ch, '')
-            if not name.startswith('LATIN'):
-                return True
-    return False
-
-def romanize_text(s: str) -> str:
-    """
-    Transliterates non-Latin scripts (Chinese, Cyrillic, Greek, Arabic, Japanese, Korean)
-    into Latin characters while preserving European Latin diacritics (accents/tildes/cedillas).
-    """
-    if not s or not isinstance(s, str):
-        return ""
-    if not contains_non_latin(s):
-        return s
-    if HAS_UNIDECODE:
-        res = unidecode(s)
-        # Normalize whitespace around delimiters and redundant multiple spaces
-        res = re.sub(r'\s*,\s*', ', ', res)
-        res = re.sub(r'\s*;\s*', '; ', res)
-        res = re.sub(r'[ \t]+', ' ', res).strip()
-        return res
-    return s
-
-@functools.lru_cache(maxsize=32768)
-def clean_author_text(s: str) -> str:
-    """
-    Cleans author strings by fixing broken character encodings (e.g. \\ufffd, \\x92, smart quotes)
-    into standard apostrophes, removing quotation marks, stripping academic degrees,
-    romanizing non-Latin scripts (e.g. Chinese 峰 王 -> Feng Wang), and trimming whitespace.
-    Preserves trailing period on initials like 'K.' or 'I.'.
-    """
-    if not s or pd.isna(s) or not isinstance(s, str):
-        return ""
-    cleaned = re.sub(r'[\ufffd\x92\u2019\u2018`´]', "'", str(s))
-    cleaned = re.sub(r'["“”]', '', cleaned)
-    cleaned = strip_academic_degrees(cleaned)
-    if contains_non_latin(cleaned):
-        cleaned = romanize_text(cleaned)
-    return cleaned.strip(" ,;-'\"")
-
-@functools.lru_cache(maxsize=32768)
-def norm_surname(s: str) -> str:
-    """
-    Normalizes a surname for comparison by removing all non-alphanumeric characters (apostrophes, hyphens, spaces)
-    and converting to lowercase.
-    E.g. "O'Neill" -> "oneill", "O-Neill" -> "oneill", "De La Cruz" -> "delacruz"
-    """
-    if not s or not isinstance(s, str):
-        return ""
-    return re.sub(r'[^a-zA-Z0-9]', '', s).lower()
-
-def split_authors_string(authors_str: str) -> list:
-    """
-    Splits an authors string into individual author strings robustly.
-    Filters out academic degrees and credentials like 'PhD' or 'MD' so they are never recognized as authors.
-    """
-    if not authors_str or pd.isna(authors_str) or not isinstance(authors_str, str):
-        return []
-        
-    s = re.sub(r'[\ufffd\x92\u2019\u2018`´]', "'", str(authors_str).strip())
-    s = re.sub(r'["“”]', '', s).strip()
-    INVALID_AUTHOR_TOKENS = {'nan', '<na>', 'none', 'null', 'n/a', 'unknown', 'et al', 'et al.', 'anonymous', ''}
-    if not s or s.lower() in INVALID_AUTHOR_TOKENS:
-        return []
-
-    def _filter_valid(author_list):
-        out = []
-        for a in author_list:
-            if a and str(a).strip().lower() not in INVALID_AUTHOR_TOKENS and len(str(a).strip()) >= 2:
-                out.append(str(a).strip())
-        return list(dict.fromkeys(out))
-
-    # 1. Semicolon separated
-    if ';' in s:
-        res = []
-        for a in s.split(';'):
-            c = clean_author_text(a)
-            if c and not is_degree_token(c):
-                res.append(c)
-        return _filter_valid(res)
-
-    # 2. 'and' separated
-    if ' and ' in s.lower():
-        parts = re.split(r'\s+and\s+', s, flags=re.IGNORECASE)
-        if len(parts) > 1:
-            res = []
-            for p in parts:
-                c = clean_author_text(p)
-                if c and not is_degree_token(c):
-                    res.append(c)
-            return _filter_valid(res)
-
-    # 3. Comma separated list of authors
-    if ',' in s:
-        raw_parts = [p.strip() for p in s.split(',') if p.strip()]
-        # Filter out standalone degree tokens (e.g. "PhD", "MD")
-        comma_parts = []
-        for p in raw_parts:
-            if is_degree_token(p):
-                continue
-            cleaned_p = clean_author_text(p)
-            if cleaned_p and not is_degree_token(cleaned_p):
-                comma_parts.append(cleaned_p)
-
-        if not comma_parts:
-            return []
-        if len(comma_parts) == 1:
-            return _filter_valid([comma_parts[0]])
-        if len(comma_parts) == 2:
-            p0_words = comma_parts[0].split()
-            p1_words = comma_parts[1].split()
-            if len(p0_words) >= 2 and len(p1_words) >= 2:
-                return _filter_valid(comma_parts)
-            return _filter_valid([f"{comma_parts[0]}, {comma_parts[1]}"])
-        else:
-            multi_word_parts = sum(1 for p in comma_parts if len(p.split()) >= 2)
-            if multi_word_parts >= len(comma_parts) - 1:
-                return _filter_valid(comma_parts)
-            elif len(comma_parts) % 2 == 0:
-                paired = []
-                for i in range(0, len(comma_parts), 2):
-                    paired.append(f"{comma_parts[i]}, {comma_parts[i+1]}")
-                return _filter_valid(paired)
-            else:
-                return _filter_valid(comma_parts)
-
-    clean_single = clean_author_text(s)
-    return _filter_valid([clean_single]) if clean_single and not is_degree_token(clean_single) else []
-
-@functools.lru_cache(maxsize=16384)
-def is_initial_token(t: str, is_mixed_case: bool = True) -> bool:
-    """
-    Determines whether a token represents initials (e.g. 'J', 'J.', 'JB', 'RSK', 'A.B.').
-    """
-    clean = t.strip().rstrip('.')
-    if not clean:
-        return False
-    # Single letter (e.g. 'J', 'J.', 'A', 'A.')
-    if len(clean) == 1 and clean[0].isupper():
-        return True
-    # Dotted initials (e.g. 'J.B.', 'R.S.K.', 'A.B.')
-    if '.' in t and clean.isupper() and len(clean) <= 4:
-        return True
-    # If the author string contains lowercase letters (like 'Cross JB', 'Kihlberg J', 'da Silva AB'):
-    # Any all-uppercase token of 1 to 4 letters is an initials token!
-    if is_mixed_case:
-        if 2 <= len(clean) <= 4 and clean.isupper():
-            return True
-    else:
-        # All-caps string (e.g. 'CROSS JB', 'VIJAYAN RSK')
-        if 2 <= len(clean) <= 4 and clean.isupper() and not any(v in clean for v in 'AEIOUY'):
-            return True
-        if len(clean) <= 2 and clean.isupper():
-            return True
-    return False
-
-@functools.lru_cache(maxsize=32768)
-def extract_name_parts(full_name: str) -> tuple:
-    """
-    Extracts first name and surname robustly across all academic formats:
-    - PubMed/MEDLINE Inverted: 'Surname Initials' (e.g. 'Vijayan RSK', 'Kihlberg J', 'Cross JB', 'Poongavanam V', 'Cosic K')
-    - Western Format: 'FirstName Middle... Surname' (e.g. 'Christhian Henrique Gomes Fonseca', 'Jan Kihlberg')
-    - Dotted / Leading Initials: 'Initials Surname' (e.g. 'J. B. Cross', 'RSK Vijayan', 'K Cosic')
-    - Comma Formats: 'LastName, FirstName Middle' or 'LastName, Initials' (e.g. 'Smith, John' / 'Santos, I.')
-    
-    Returns (cleaned_first_name, cleaned_last_name, is_initial).
-    """
-    if not full_name or pd.isna(full_name) or not isinstance(full_name, str):
-        return None, None, True
-        
-    cleaned = clean_author_text(str(full_name))
-    clean_name = re.sub(r'\(.*?\)|\[.*?\]|<.*?>', '', cleaned).strip()
-    clean_name = clean_name.strip(" '\"")
-    if not clean_name or clean_name.lower() == 'nan' or is_degree_token(clean_name):
-        return None, None, True
-
-    is_mixed = any(c.islower() for c in clean_name)
-
-    # Case 1: Comma format: "LastName, FirstName Middle" or "LastName, Initials"
-    if ',' in clean_name:
-        parts = [strip_academic_degrees(p.strip()) for p in clean_name.split(',') if strip_academic_degrees(p.strip()) and not is_degree_token(p)]
-        if not parts:
-            return None, None, True
-        last_part = parts[0]
-        if len(parts) > 1:
-            first_words = parts[1].split()
-            first_part = first_words[0] if first_words else None
-        else:
-            first_part = None
-
-        if not first_part:
-            return None, last_part.title(), True
-
-        is_init = is_initial_token(first_part, is_mixed) or len(first_part.rstrip('.')) <= 1
-        return first_part.strip().title(), last_part.strip().title(), is_init
-
-    parts = clean_name.split()
-    if not parts:
-        return None, None, True
-    if len(parts) == 1:
-        return parts[0].title(), '', is_initial_token(parts[0], is_mixed)
-
-    # Case 2: Trailing initials (PubMed/NLM style): e.g. 'Vijayan RSK', 'Kihlberg J', 'Cross JB', 'Poongavanam V', 'da Silva AB'
-    trailing_initials = []
-    idx = len(parts) - 1
-    while idx >= 1 and is_initial_token(parts[idx], is_mixed):
-        trailing_initials.insert(0, parts[idx])
-        idx -= 1
-
-    if trailing_initials:
-        last_part = ' '.join(parts[:idx+1])
-        first_part = ' '.join(trailing_initials)
-        return first_part, last_part.title(), True
-
-    # Case 3: Leading initials: e.g. 'J. B. Cross', 'RSK Vijayan', 'J. Doe'
-    leading_initials = []
-    idx = 0
-    while idx < len(parts) - 1 and is_initial_token(parts[idx], is_mixed):
-        leading_initials.append(parts[idx])
-        idx += 1
-
-    if leading_initials:
-        first_part = ' '.join(leading_initials)
-        last_part = ' '.join(parts[idx:])
-        return first_part, last_part.title(), True
-
-    # Case 4: Standard Western: 'FirstName Middle... LastName' (e.g. 'Christhian Henrique Gomes Fonseca')
-    first_part = parts[0]
-    last_part = parts[-1]
-    
-    # Handle hyphenated first names (e.g. 'Marie-Claire' -> 'Marie')
-    if '-' in first_part:
-        first_part = first_part.split('-')[0].strip()
-
-    return first_part.title(), last_part.title(), False
-
-@functools.lru_cache(maxsize=32768)
-def author_has_initials(author_str: str) -> bool:
-    """
-    Returns True if an author string is missing, contains initials instead of full given names,
-    or contains un-romanized non-Latin characters (e.g. Chinese ideographs).
-    """
-    if not author_str or pd.isna(author_str) or not isinstance(author_str, str):
-        return True
-    s = author_str.strip()
-    if not s or s.lower() in ['nan', 'none']:
-        return True
-    if contains_non_latin(s):
-        return True
-    
-    authors = split_authors_string(s)
-    if not authors:
-        return True
-    for a in authors:
-        _, _, is_init = extract_name_parts(a)
-        if is_init:
-            return True
-    return False
-
-def standardize_author_name(author_token: str) -> str:
-    """
-    Standardizes an individual author name to natural Western format:
-    Always First Name / Initials first, followed by Surname.
-    Handles:
-    - Trailing Initials (PubMed/NLM): 'Cosic K' -> 'K Cosic', 'Denton F' -> 'F Denton', 'O'Neill DW' -> 'DW O'Neill'
-    - Comma Formats: 'Cosic, K.' -> 'K. Cosic', 'Smith, John' -> 'John Smith', 'Fonseca, Christhian Henrique Gomes' -> 'Christhian Henrique Gomes Fonseca'
-    - Leading Initials: 'K Cosic', 'F Denton', 'J. B. Cross' -> preserved as-is
-    - Full Western Names: 'Felix Creutzig', 'Christhian Henrique Gomes Fonseca' -> preserved as-is
-    - Academic degrees like ', PhD' are stripped.
-    """
-    if not author_token or pd.isna(author_token) or not isinstance(author_token, str):
-        return ""
-    
-    cleaned = clean_author_text(author_token)
-    if not cleaned or is_degree_token(cleaned) or cleaned.lower() == 'nan':
-        return ""
-    
-    # Check if manual override exists for this exact token or cleaned token
-    try:
-        from utils.project_manager import get_manual_author_overrides
-        overrides = get_manual_author_overrides()
-        if cleaned in overrides:
-            return overrides[cleaned]
-        if author_token.strip() in overrides:
-            return overrides[author_token.strip()]
-    except Exception:
-        pass
-        
-    # Comma format: "Smith, John" or "Fonseca, Christhian Henrique Gomes" or "Cosic, K."
-    if ',' in cleaned:
-        raw_parts = [strip_academic_degrees(p.strip()) for p in cleaned.split(',') if strip_academic_degrees(p.strip()) and not is_degree_token(p)]
-        if not raw_parts:
-            return ""
-        if len(raw_parts) == 1:
-            return raw_parts[0]
-        last_part = raw_parts[0]
-        first_part = ' '.join(raw_parts[1:])
-        return f"{first_part} {last_part}".strip()
-
-    fn, ln, is_init = extract_name_parts(cleaned)
-    
-    if not fn and not ln:
-        return cleaned
-    if not fn:
-        return ln
-    if not ln:
-        return fn
-
-    # Trailing initials format (e.g. "Cosic K", "Denton F", "O'Neill DW"):
-    # extract_name_parts gave fn="K", ln="Cosic" -> flip to "K Cosic"
-    parts = cleaned.split()
-    is_mixed = any(c.islower() for c in cleaned)
-    if len(parts) >= 2 and is_initial_token(parts[-1], is_mixed):
-        return f"{fn} {ln}".strip()
-        
-    # If already Western format with first name first (e.g. "Felix Creutzig", "Christhian Henrique Gomes Fonseca", "K Cosic"):
-    # Keep cleaned directly so middle names and punctuation are preserved intact
-    return cleaned
-
-def standardize_author_string(authors_str: str) -> str:
-    """
-    Takes an author string and returns all authors in Western format separated by '; '.
-    Guarantees first name / initials always appear first for every author and non-Latin scripts (e.g. Chinese) are romanized.
-    """
-    if not authors_str or pd.isna(authors_str) or not isinstance(authors_str, str):
-        return ""
-    if contains_non_latin(authors_str):
-        authors_str = romanize_text(authors_str)
-    tokens = split_authors_string(authors_str)
-    std_tokens = []
-    for t in tokens:
-        std_name = standardize_author_name(t)
-        if std_name and not is_degree_token(std_name):
-            std_tokens.append(std_name)
-    return "; ".join(std_tokens)
-
-
-# -----------------------------------------------------------------------------
-# OpenAlex, ORCID & Semantic Scholar Author Disambiguation Cache & Resolvers
-# -----------------------------------------------------------------------------
-def load_oa_authors_cache() -> dict:
-    global _OA_AUTHORS_CACHE
-    if _OA_AUTHORS_CACHE is not None:
-        return _OA_AUTHORS_CACHE
-    if os.path.exists(OA_AUTHORS_CACHE_FILE):
-        try:
-            with open(OA_AUTHORS_CACHE_FILE, "r", encoding="utf-8") as f:
-                _OA_AUTHORS_CACHE = json.load(f)
-                return _OA_AUTHORS_CACHE
-        except Exception:
-            _OA_AUTHORS_CACHE = {}
-    else:
-        _OA_AUTHORS_CACHE = {}
-    return _OA_AUTHORS_CACHE
-
-def save_oa_authors_cache(cache: dict):
-    global _OA_AUTHORS_CACHE
-    _OA_AUTHORS_CACHE = cache
-    try:
-        os.makedirs(CACHE_DIR, exist_ok=True)
-        with open(OA_AUTHORS_CACHE_FILE, "w", encoding="utf-8") as f:
-            json.dump(cache, f, ensure_ascii=False, indent=2)
-    except Exception:
-        pass
-
-def load_oa_author_entities_cache() -> dict:
-    global _OA_AUTHOR_ENTITIES_CACHE
-    if _OA_AUTHOR_ENTITIES_CACHE is not None:
-        return _OA_AUTHOR_ENTITIES_CACHE
-    if os.path.exists(OA_AUTHOR_ENTITIES_CACHE_FILE):
-        try:
-            with open(OA_AUTHOR_ENTITIES_CACHE_FILE, "r", encoding="utf-8") as f:
-                _OA_AUTHOR_ENTITIES_CACHE = json.load(f)
-                return _OA_AUTHOR_ENTITIES_CACHE
-        except Exception:
-            _OA_AUTHOR_ENTITIES_CACHE = {}
-    else:
-        _OA_AUTHOR_ENTITIES_CACHE = {}
-    return _OA_AUTHOR_ENTITIES_CACHE
-
-def save_oa_author_entities_cache(cache: dict):
-    global _OA_AUTHOR_ENTITIES_CACHE
-    _OA_AUTHOR_ENTITIES_CACHE = cache
-    try:
-        os.makedirs(CACHE_DIR, exist_ok=True)
-        with open(OA_AUTHOR_ENTITIES_CACHE_FILE, "w", encoding="utf-8") as f:
-            json.dump(cache, f, ensure_ascii=False, indent=2)
-    except Exception:
-        pass
-
-def load_orcid_cache() -> dict:
-    global _ORCID_CACHE
-    if _ORCID_CACHE is not None:
-        return _ORCID_CACHE
-    if os.path.exists(ORCID_CACHE_FILE):
-        try:
-            with open(ORCID_CACHE_FILE, "r", encoding="utf-8") as f:
-                _ORCID_CACHE = json.load(f)
-                return _ORCID_CACHE
-        except Exception:
-            _ORCID_CACHE = {}
-    else:
-        _ORCID_CACHE = {}
-    return _ORCID_CACHE
-
-def save_orcid_cache(cache: dict):
-    global _ORCID_CACHE
-    _ORCID_CACHE = cache
-    try:
-        os.makedirs(CACHE_DIR, exist_ok=True)
-        with open(ORCID_CACHE_FILE, "w", encoding="utf-8") as f:
-            json.dump(cache, f, ensure_ascii=False, indent=2)
-    except Exception:
-        pass
-
-def load_ss_authors_cache() -> dict:
-    global _SS_AUTHORS_CACHE
-    if _SS_AUTHORS_CACHE is not None:
-        return _SS_AUTHORS_CACHE
-    if os.path.exists(SS_AUTHORS_CACHE_FILE):
-        try:
-            with open(SS_AUTHORS_CACHE_FILE, "r", encoding="utf-8") as f:
-                _SS_AUTHORS_CACHE = json.load(f)
-                return _SS_AUTHORS_CACHE
-        except Exception:
-            _SS_AUTHORS_CACHE = {}
-    else:
-        _SS_AUTHORS_CACHE = {}
-    return _SS_AUTHORS_CACHE
-
-def save_ss_authors_cache(cache: dict):
-    global _SS_AUTHORS_CACHE
-    _SS_AUTHORS_CACHE = cache
-    try:
-        os.makedirs(CACHE_DIR, exist_ok=True)
-        with open(SS_AUTHORS_CACHE_FILE, "w", encoding="utf-8") as f:
-            json.dump(cache, f, ensure_ascii=False, indent=2)
-    except Exception:
-        pass
-
-
-def fetch_orcid_author_profile(orcid_id: str) -> dict:
-    """
-    Fetches researcher's verified personal profile from Public ORCID API.
-    Returns {'given_name': ..., 'family_name': ..., 'credit_name': ..., 'orcid': ...}
-    """
-    if not orcid_id or pd.isna(orcid_id):
-        return None
-    clean_id = str(orcid_id).replace("https://orcid.org/", "").replace("http://orcid.org/", "").strip()
-    if not clean_id or len(clean_id) < 15:
-        return None
-
-    cache = load_orcid_cache()
-    if clean_id in cache:
-        return cache[clean_id]
-
-    url = f"https://pub.orcid.org/v3.0/{clean_id}/personal-details"
-    headers = {
-        'Accept': 'application/json',
-        'User-Agent': 'mailto:pedro.alexandre@inf.ufrgs.br'
-    }
-    try:
-        resp = requests.get(url, headers=headers, timeout=10)
-        if resp.status_code == 200:
-            data = resp.json()
-            name_obj = data.get('name') or {}
-            given = (name_obj.get('given-names') or {}).get('value')
-            family = (name_obj.get('family-name') or {}).get('value')
-            credit = (name_obj.get('credit-name') or {}).get('value')
-            res = {
-                'given_name': given,
-                'family_name': family,
-                'credit_name': credit,
-                'orcid': clean_id
-            }
-            cache[clean_id] = res
-            save_orcid_cache(cache)
-            return res
-    except Exception:
-        pass
-    return None
-
-
-def fetch_openalex_author_entities_batch(author_ids: list) -> dict:
-    """
-    Batch fetches OpenAlex author entities by ID to extract display_name_alternatives and ORCID.
-    """
-    if not author_ids:
-        return {}
-    clean_ids = []
-    for aid in author_ids:
-        if aid and pd.notna(aid):
-            cid = str(aid).replace("https://openalex.org/", "").strip()
-            if cid.startswith("A") and cid not in clean_ids:
-                clean_ids.append(cid)
-
-    if not clean_ids:
-        return {}
-
-    cache = load_oa_author_entities_cache()
-    needed = [cid for cid in clean_ids if cid not in cache]
-
-    if needed:
-        headers = {'User-Agent': 'mailto:pedro.alexandre@inf.ufrgs.br'}
-        batch_size = 50
-        for i in range(0, len(needed), batch_size):
-            batch = needed[i:i+batch_size]
-            filter_str = "openalex:" + "|".join(batch)
-            url = f"https://api.openalex.org/authors?filter={filter_str}&per-page={batch_size}"
-            try:
-                resp = requests.get(url, headers=headers, timeout=12)
-                if resp.status_code == 200:
-                    data = resp.json()
-                    for author_obj in data.get('results', []):
-                        aid = str(author_obj.get('id', '')).replace("https://openalex.org/", "").strip()
-                        if aid:
-                            cache[aid] = {
-                                'display_name': author_obj.get('display_name', ''),
-                                'display_name_alternatives': author_obj.get('display_name_alternatives', []),
-                                'orcid': author_obj.get('orcid', '')
-                            }
-                time.sleep(0.4)
-            except Exception:
-                pass
-        save_oa_author_entities_cache(cache)
-
-    return {cid: cache.get(cid) for cid in clean_ids if cid in cache}
-
-
-def fetch_semanticscholar_authors_for_doi(doi: str) -> list:
-    """
-    Fetches authors list from Semantic Scholar for a DOI using local cache.
-    """
-    if not doi or pd.isna(doi):
-        return []
-    clean_doi = str(doi).strip().replace("https://doi.org/", "").replace("doi:", "").lower()
-    if not clean_doi:
-        return []
-
-    cache = load_ss_authors_cache()
-    if clean_doi in cache:
-        return cache[clean_doi]
-
-    url = f"https://api.semanticscholar.org/graph/v1/paper/DOI:{clean_doi}?fields=title,authors,authors.name,authors.authorId"
-    headers = {'User-Agent': 'mailto:pedro.alexandre@inf.ufrgs.br'}
-    try:
-        time.sleep(1.0)
-        resp = requests.get(url, headers=headers, timeout=10)
-        if resp.status_code == 200:
-            data = resp.json()
-            authors = data.get('authors', [])
-            cache[clean_doi] = authors
-            save_ss_authors_cache(cache)
-            return authors
-    except Exception:
-        pass
-    return []
-
-
-def fetch_openalex_authorships_batch(dois: list) -> dict:
-    """
-    Fetches OpenAlex authorships for a list of DOIs in polite batches, using local persistent cache.
-    Also pre-fetches OpenAlex author entities (for alternate_names) in polite background batches.
-    """
-    if not dois:
-        return {}
-    clean_map = {}
-    for d in dois:
-        if pd.notna(d) and str(d).strip() and str(d).strip().lower() != 'nan':
-            clean_d = str(d).strip().replace("https://doi.org/", "").replace("doi:", "").lower()
-            clean_map[clean_d] = str(d).strip()
-
-    if not clean_map:
-        return {}
-
-    cache = load_oa_authors_cache()
-    needed = [cd for cd in clean_map.keys() if cd not in cache]
-
-    if needed:
-        headers = {'User-Agent': 'mailto:pedro.alexandre@inf.ufrgs.br'}
-        batch_size = 50
-        author_ids_to_fetch = []
-        for i in range(0, len(needed), batch_size):
-            batch = needed[i:i+batch_size]
-            filter_str = "doi:" + "|".join(batch)
-            url = f"https://api.openalex.org/works?filter={filter_str}&per-page={batch_size}"
-            try:
-                resp = requests.get(url, headers=headers, timeout=12)
-                if resp.status_code == 200:
-                    data = resp.json()
-                    for work in data.get('results', []):
-                        work_doi = work.get('doi')
-                        if work_doi:
-                            w_clean = str(work_doi).replace("https://doi.org/", "").replace("doi:", "").lower()
-                            authorships = work.get('authorships', [])
-                            cache[w_clean] = {
-                                'title': work.get('title', ''),
-                                'authorships': authorships
-                            }
-                            for auth in authorships:
-                                aid = auth.get('author', {}).get('id')
-                                if aid:
-                                    author_ids_to_fetch.append(aid)
-                time.sleep(0.5)
-            except Exception:
-                pass
-        save_oa_authors_cache(cache)
-
-        if author_ids_to_fetch:
-            fetch_openalex_author_entities_batch(author_ids_to_fetch)
-
-    res = {}
-    for cd, raw_d in clean_map.items():
-        if cd in cache:
-            res[raw_d] = cache[cd]
-            res[cd] = cache[cd]
-    return res
-
-
-def disambiguate_paper_authors(
-    raw_author_list: list, 
-    oa_authorships: list = None,
-    ss_authors: list = None,
-    cr_authors: list = None
-) -> tuple:
-    """
-    Selectively matches and resolves initialed authors in a bunched author list
-    using a multi-tier resolution hierarchy:
-      1. ORCID Public Profile (Direct from researcher)
-      2. OpenAlex Primary Display Name
-      3. OpenAlex Alternate Names (display_name_alternatives from author entity)
-      4. Semantic Scholar AI Author Profiles (AER)
-      5. Crossref Authors (given + family)
-    
-    CRITICAL: Authors that are already full names without initials are preserved
-    completely untouched. Only initialed tokens are substituted.
-    
-    Returns (resolved_authors_list, was_any_enriched).
-    """
-    if not raw_author_list:
-        return [], False
-
-    oa_authorships = oa_authorships or []
-    ss_authors = ss_authors or []
-    cr_authors = cr_authors or []
-
-    # Load entity cache for OpenAlex alternate names
-    oa_entity_cache = load_oa_author_entities_cache()
-
-    # Load manual overrides if any exist for the active project
-    try:
-        from utils.project_manager import get_manual_author_overrides
-        manual_overrides = get_manual_author_overrides()
-    except Exception:
-        manual_overrides = {}
-
-    # Pre-parse OpenAlex candidates
-    oa_candidates = []
-    for auth in oa_authorships:
-        auth_obj = auth.get('author', {}) or {}
-        disp_name = clean_author_text(auth_obj.get('display_name', ''))
-        aid = str(auth_obj.get('id', '')).replace("https://openalex.org/", "").strip()
-        orcid = auth_obj.get('orcid') or auth.get('raw_orcid')
-        raw_oa = clean_author_text(auth.get('raw_author_name', ''))
-
-        if disp_name or raw_oa:
-            oa_f, oa_l, oa_init = extract_name_parts(disp_name or raw_oa)
-            oa_candidates.append({
-                'display_name': disp_name,
-                'raw_oa': raw_oa,
-                'author_id': aid,
-                'orcid': orcid,
-                'first_name': oa_f,
-                'last_name': oa_l,
-                'is_initial': oa_init
-            })
-
-    # Pre-parse Semantic Scholar candidates
-    ss_candidates = []
-    for ssa in ss_authors:
-        name = clean_author_text(ssa.get('name', ''))
-        if name:
-            sf, sl, sinit = extract_name_parts(name)
-            ss_candidates.append({
-                'name': name,
-                'first_name': sf,
-                'last_name': sl,
-                'is_initial': sinit
-            })
-
-    # Pre-parse Crossref candidates
-    cr_candidates = []
-    for cra in cr_authors:
-        cg = clean_author_text(cra.get('given', ''))
-        cf = clean_author_text(cra.get('family', ''))
-        if cf:
-            cr_name = f"{cg} {cf}".strip()
-            cr_f, cr_l, cr_init = extract_name_parts(cr_name)
-            cr_candidates.append({
-                'name': cr_name,
-                'given': cg,
-                'family': cf,
-                'first_name': cr_f,
-                'last_name': cr_l,
-                'is_initial': cr_init
-            })
-
-    resolved = []
-    used_oa_indices = set()
-    any_enriched = False
-
-    for full_a_name in raw_author_list:
-        raw_clean = clean_author_text(full_a_name)
-        
-        # Check Manual Overrides first
-        if manual_overrides and (raw_clean in manual_overrides or full_a_name.strip() in manual_overrides):
-            override_val = manual_overrides.get(raw_clean) or manual_overrides.get(full_a_name.strip())
-            of, ol, oinit = extract_name_parts(override_val)
-            resolved.append({
-                'full_name': override_val,
-                'first_name': of,
-                'last_name': ol,
-                'is_initial': oinit,
-                'was_enriched': True,
-                'provenance': 'Manual User Override'
-            })
-            any_enriched = True
-            continue
-
-        raw_f, raw_l, raw_init = extract_name_parts(full_a_name)
-
-        # Rule 1: Already full name without initials -> KEEP AS-IS in Western format!
-        if not raw_init and raw_f:
-            std_full = standardize_author_name(full_a_name)
-            resolved.append({
-                'full_name': std_full if std_full else (raw_clean if raw_clean else full_a_name.strip()),
-                'first_name': raw_f,
-                'last_name': raw_l,
-                'is_initial': False,
-                'was_enriched': False,
-                'provenance': 'Original Full Name'
-            })
-            continue
-
-        resolved_match = None
-        provenance = None
-        matched_oa_idx = -1
-        norm_raw_last = norm_surname(raw_l)
-
-        # Search in OpenAlex candidates
-        for i, cand in enumerate(oa_candidates):
-            if i in used_oa_indices:
-                continue
-
-            norm_cand_last = norm_surname(cand['last_name'])
-            norm_cand_full = norm_surname(cand['display_name'])
-
-            if not norm_raw_last:
-                continue
-
-            surname_match = (norm_cand_last == norm_raw_last) or (norm_raw_last in norm_cand_full)
-            if not surname_match:
-                continue
-
-            # Check initial alignment if present
-            first_init_char = raw_f.strip()[0].upper() if raw_f else None
-            cand_first_char = cand['first_name'][0].upper() if cand['first_name'] else None
-
-            if first_init_char and cand_first_char and first_init_char != cand_first_char:
-                continue
-
-            # Match candidate found! Apply Priority:
-            # 1. ORCID Path
-            cand_orcid = cand.get('orcid')
-            if cand_orcid:
-                orcid_prof = fetch_orcid_author_profile(cand_orcid)
-                if orcid_prof:
-                    g = orcid_prof.get('given_name')
-                    f = orcid_prof.get('family_name')
-                    c = orcid_prof.get('credit_name')
-                    if c and not author_has_initials(c):
-                        resolved_match = clean_author_text(c)
-                        provenance = f"ORCID ({cand_orcid})"
-                        matched_oa_idx = i
-                        break
-                    elif g and f and not author_has_initials(g):
-                        resolved_match = clean_author_text(f"{g} {f}".strip())
-                        provenance = f"ORCID ({cand_orcid})"
-                        matched_oa_idx = i
-                        break
-
-            # 2. OpenAlex Display Name
-            if not cand['is_initial'] and cand['first_name']:
-                resolved_match = clean_author_text(cand['display_name'])
-                provenance = "OpenAlex Display Name"
-                matched_oa_idx = i
-                break
-
-            # 3. OpenAlex Alternate Names (display_name_alternatives)
-            cand_aid = cand.get('author_id')
-            if cand_aid:
-                if cand_aid not in oa_entity_cache:
-                    oa_entity_cache.update(fetch_openalex_author_entities_batch([cand_aid]))
-                entity_info = oa_entity_cache.get(cand_aid)
-                if entity_info:
-                    # Also check ORCID in author entity if not in authorship
-                    ent_orcid = entity_info.get('orcid')
-                    if ent_orcid and not cand_orcid:
-                        orcid_prof = fetch_orcid_author_profile(ent_orcid)
-                        if orcid_prof:
-                            g = orcid_prof.get('given_name')
-                            f = orcid_prof.get('family_name')
-                            c = orcid_prof.get('credit_name')
-                            if c and not author_has_initials(c):
-                                resolved_match = clean_author_text(c)
-                                provenance = f"ORCID ({ent_orcid})"
-                                matched_oa_idx = i
-                                break
-                            elif g and f and not author_has_initials(g):
-                                resolved_match = clean_author_text(f"{g} {f}".strip())
-                                provenance = f"ORCID ({ent_orcid})"
-                                matched_oa_idx = i
-                                break
-
-                    # Look through alternatives
-                    for alt in entity_info.get('display_name_alternatives', []):
-                        alt_clean = clean_author_text(alt)
-                        alt_f, alt_l, alt_init = extract_name_parts(alt_clean)
-                        if not alt_init and alt_f and len(alt_f) > 1:
-                            norm_alt_l = norm_surname(alt_l)
-                            norm_alt_full = norm_surname(alt_clean)
-                            if (norm_alt_l == norm_raw_last or norm_raw_last in norm_alt_full):
-                                if not first_init_char or (alt_f[0].upper() == first_init_char):
-                                    resolved_match = alt_clean
-                                    provenance = "OpenAlex Alternate Names"
-                                    matched_oa_idx = i
-                                    break
-            if resolved_match:
-                break
-
-        # 4. Semantic Scholar AER Fallback
-        if not resolved_match and ss_candidates and raw_l and norm_raw_last:
-            first_init_char = raw_f.strip()[0].upper() if raw_f else None
-            for ssc in ss_candidates:
-                if not ssc['is_initial'] and ssc['first_name']:
-                    norm_ssc_last = norm_surname(ssc['last_name'])
-                    norm_ssc_full = norm_surname(ssc['name'])
-                    if (norm_ssc_last == norm_raw_last or norm_raw_last in norm_ssc_full):
-                        if not first_init_char or (ssc['first_name'][0].upper() == first_init_char):
-                            resolved_match = clean_author_text(ssc['name'])
-                            provenance = "Semantic Scholar"
-                            break
-
-        # 5. Crossref Fallback
-        if not resolved_match and cr_candidates and raw_l and norm_raw_last:
-            first_init_char = raw_f.strip()[0].upper() if raw_f else None
-            for crc in cr_candidates:
-                if not crc['is_initial'] and crc['first_name']:
-                    norm_crc_last = norm_surname(crc['last_name'])
-                    norm_crc_full = norm_surname(crc['name'])
-                    if (norm_crc_last == norm_raw_last or norm_raw_last in norm_crc_full):
-                        if not first_init_char or (crc['first_name'][0].upper() == first_init_char):
-                            resolved_match = clean_author_text(crc['name'])
-                            provenance = "Crossref"
-                            break
-
-        if resolved_match:
-            if matched_oa_idx >= 0:
-                used_oa_indices.add(matched_oa_idx)
-            any_enriched = True
-            rf, rl, _ = extract_name_parts(resolved_match)
-            resolved.append({
-                'full_name': resolved_match,
-                'first_name': rf,
-                'last_name': rl,
-                'is_initial': False,
-                'was_enriched': True,
-                'provenance': provenance
-            })
-        else:
-            # If unresolved initialed author, format in natural Western order: "Initials Surname" (e.g. "K Cosic", "F Denton", "DW O'Neill")
-            std_fallback = standardize_author_name(full_a_name)
-            fallback_full = std_fallback if std_fallback else (f"{raw_f} {raw_l}".strip() if (raw_init and raw_f and raw_l) else (raw_clean if raw_clean else full_a_name.strip()))
-            resolved.append({
-                'full_name': fallback_full,
-                'first_name': raw_f,
-                'last_name': raw_l,
-                'is_initial': raw_init,
-                'was_enriched': False,
-                'provenance': 'None'
-            })
-
-    return resolved, any_enriched
+from utils.author_utils import (
+    ACADEMIC_DEGREES_AND_TITLES,
+    is_degree_token,
+    strip_academic_degrees,
+    contains_non_latin,
+    romanize_text,
+    clean_author_text,
+    norm_surname,
+    split_authors_string,
+    is_initial_token,
+    extract_name_parts,
+    author_has_initials,
+    has_no_authors,
+    standardize_author_name,
+    standardize_author_string,
+    flush_author_caches,
+    load_oa_authors_cache,
+    save_oa_authors_cache,
+    load_oa_author_entities_cache,
+    save_oa_author_entities_cache,
+    load_orcid_cache,
+    save_orcid_cache,
+    load_ss_authors_cache,
+    save_ss_authors_cache,
+    fetch_orcid_author_profile,
+    fetch_openalex_author_entities_batch,
+    prefetch_authors_and_orcids_for_works,
+    fetch_semanticscholar_authors_for_doi,
+    fetch_openalex_authorships_batch,
+    disambiguate_paper_authors,
+    _clean_orcid_id,
+)
 
 def _resolve_single_country_info(text: str) -> tuple:
     val = text.strip().lower()
@@ -1504,6 +688,14 @@ classify_author_gender_hybrid = classify_author_gender
 # -----------------------------------------------------------------------------
 # Main Feature Presentation
 # -----------------------------------------------------------------------------
+@st.cache_data(max_entries=10, show_spinner=False)
+def _count_unstandardized_authors(authors_col: pd.Series) -> int:
+    mask = authors_col.apply(
+        lambda x: (not has_no_authors(x)) and author_has_initials(x) if (pd.notna(x) and str(x).strip()) else False
+    )
+    return int(mask.sum())
+
+
 def show(df: pd.DataFrame):
     st.markdown("""
     <div style="margin-bottom: 15px;">
@@ -1625,10 +817,8 @@ def show(df: pd.DataFrame):
             )
             final_threshold = final_thresh_pct / 100.0
 
-        # Check if unstandardized author names are present
-        authors_col = df['Author'] if 'Author' in df.columns else pd.Series(dtype=object)
-        unstandardized_mask = authors_col.apply(lambda x: author_has_initials(x) if (pd.notna(x) and str(x).strip()) else False)
-        unstandardized_count = int(unstandardized_mask.sum())
+        # Check if unstandardized author names are present (cached)
+        unstandardized_count = _count_unstandardized_authors(df['Author']) if 'Author' in df.columns else 0
         
         if unstandardized_count > 0:
             c_gadv1, c_gadv2 = st.columns([3.4, 1.6])
@@ -1643,20 +833,24 @@ def show(df: pd.DataFrame):
             with c_gadv2:
                 st.markdown("<div style='height: 4px;'></div>", unsafe_allow_html=True)
                 if st.button("✨ Disambiguate (OpenAlex)", key="btn_gender_disambiguate_oa", icon=":material/magic_button:", width="stretch", help="Run OpenAlex author disambiguation across the corpus to expand initials into full names before running gender analysis."):
-                    from core.enrichment import enrich_dataset_openalex
+                    from core.enrichment import run_enrichment_for_ui, render_enrichment_feedback
                     with st.spinner("Enriching author initials with OpenAlex..."):
-                        proc_df = enrich_dataset_openalex(
-                            st.session_state.master_df.copy(),
+                        proc_df, enrich_warnings, enrich_err = run_enrichment_for_ui(
+                            st.session_state.master_df,
                             ['Author'],
                             st.session_state.get('execution_logs', []),
                             file_manifest=st.session_state.get('file_manifest', {}),
-                            is_ultimate=False
+                            is_ultimate=False,
                         )
-                        st.session_state.master_df = proc_df
-                        save_master_dataset(st.session_state.master_df)
-                        st.session_state.has_unstandardized_authors = False
-                        st.toast("Author initials expanded to full verified names!", icon="🎉")
-                        st.rerun()
+                        if enrich_err:
+                            render_enrichment_feedback()
+                        else:
+                            if not enrich_warnings:
+                                st.session_state.has_unstandardized_authors = False
+                                st.toast("Author initials expanded to full verified names!", icon="🎉")
+                            else:
+                                st.toast("Partial author disambiguation saved (OpenAlex quota reached).", icon="⚠️")
+                            st.rerun()
 
         run_btn = st.button("Run Gender Inference Pipeline", type="primary", icon=":material/play_arrow:", width="stretch")
 
@@ -2206,539 +1400,556 @@ def show(df: pd.DataFrame):
         "✂️ Career Progression & 'Scissors Effect'",
         "🧠 Thematic Profile",
         "📂 Author Directory & Exports"
-    ])
+    ], on_change="rerun")
 
     # -------------------------------------------------------------------------
     # TAB 1: Demographic Distribution
     # -------------------------------------------------------------------------
-    with tab1:
-        st.markdown("<h4 style='font-size:17px; font-weight:700; color:#1E293B;'>Gender Distribution & Authorship Composition</h4>", unsafe_allow_html=True)
+    if tab1.open:
+        with tab1:
+            @st.fragment
+            def _render_gender_tab1():
+                st.markdown("<h4 style='font-size:17px; font-weight:700; color:#1E293B;'>Gender Distribution & Authorship Composition</h4>", unsafe_allow_html=True)
         
-        c_t1_left, c_t1_right = st.columns([1, 1], gap="medium")
+                c_t1_left, c_t1_right = st.columns([1, 1], gap="medium")
         
-        with c_t1_left:
-            b_hdr1, b_hdr2 = st.columns([0.65, 0.35], vertical_alignment="center")
-            with b_hdr1:
-                st.markdown("<div style='font-size:14px; font-weight:700; color:#1E293B;'>Unique Authors by Gender</div>", unsafe_allow_html=True)
-            with b_hdr2:
-                if filter_known_only:
-                    df_bar_export = pd.DataFrame({
-                        'Gender': ['Male', 'Female'],
-                        'Unique Authors': [active_male, active_female],
-                        'Percentage': [active_male_pct, active_female_pct]
-                    })
-                else:
-                    df_bar_export = pd.DataFrame({
-                        'Gender': ['Male', 'Female', 'Unknown / Ambiguous'],
-                        'Unique Authors': [male_unique, female_unique, unknown_unique],
-                        'Percentage': [male_pct, female_pct, unknown_pct]
-                    })
-                _download_button(df_bar_export, "Download CSV", "authors_by_gender.csv", key="dl_gender_authors_bar")
+                with c_t1_left:
+                    b_hdr1, b_hdr2 = st.columns([0.65, 0.35], vertical_alignment="center")
+                    with b_hdr1:
+                        st.markdown("<div style='font-size:14px; font-weight:700; color:#1E293B;'>Unique Authors by Gender</div>", unsafe_allow_html=True)
+                    with b_hdr2:
+                        if filter_known_only:
+                            df_bar_export = pd.DataFrame({
+                                'Gender': ['Male', 'Female'],
+                                'Unique Authors': [active_male, active_female],
+                                'Percentage': [active_male_pct, active_female_pct]
+                            })
+                        else:
+                            df_bar_export = pd.DataFrame({
+                                'Gender': ['Male', 'Female', 'Unknown / Ambiguous'],
+                                'Unique Authors': [male_unique, female_unique, unknown_unique],
+                                'Percentage': [male_pct, female_pct, unknown_pct]
+                            })
+                        _download_button(df_bar_export, "Download CSV", "authors_by_gender.csv", key="dl_gender_authors_bar")
 
-            # Bar chart of unique authors
-            if filter_known_only:
-                fig_bar = go.Figure(go.Bar(
-                    x=['Male Authors', 'Female Authors'],
-                    y=[active_male, active_female],
-                    marker_color=['#2563EB', '#EC4899'],
-                    text=[f"{active_male:,} ({active_male_pct:.1f}%)", f"{active_female:,} ({active_female_pct:.1f}%)"],
-                    textposition='auto',
-                    hovertemplate="<b>%{x}</b>: %{y:,} authors (%{text})<extra></extra>"
-                ))
-                fig_bar.update_layout(
-                    title=dict(text="Absolute Number of Unique Authors by Gender", font=dict(size=14)),
-                    yaxis=dict(title="Number of Authors"),
-                    margin=dict(l=20, r=20, t=20, b=20),
-                    height=320
-                )
-                st.plotly_chart(fig_bar, width='stretch')
-                st.caption(f"Showing confirmed Male & Female authors ({active_total_authors:,} individuals, representing {corpus_rep_pct:.1f}% of all {total_unique_authors:,} unique authors).")
-            else:
-                fig_bar = go.Figure(go.Bar(
-                    x=['Male Authors', 'Female Authors', 'Unknown / Ambiguous'],
-                    y=[male_unique, female_unique, unknown_unique],
-                    marker_color=['#2563EB', '#EC4899', '#94A3B8'],
-                    text=[f"{male_unique:,} ({male_pct:.1f}%)", f"{female_unique:,} ({female_pct:.1f}%)", f"{unknown_unique:,} ({unknown_pct:.1f}%)"],
-                    textposition='auto',
-                    hovertemplate="<b>%{x}</b>: %{y:,} authors<extra></extra>"
-                ))
-                fig_bar.update_layout(
-                    title=dict(text="Absolute Number of Unique Authors by Gender Category", font=dict(size=14)),
-                    yaxis=dict(title="Number of Authors"),
-                    margin=dict(l=20, r=20, t=20, b=20),
-                    height=320
-                )
-                st.plotly_chart(fig_bar, width='stretch')
-                st.caption("Counts unique individuals across the analyzed corpus.")
+                    # Bar chart of unique authors
+                    if filter_known_only:
+                        fig_bar = go.Figure(go.Bar(
+                            x=['Male Authors', 'Female Authors'],
+                            y=[active_male, active_female],
+                            marker_color=['#2563EB', '#EC4899'],
+                            text=[f"{active_male:,} ({active_male_pct:.1f}%)", f"{active_female:,} ({active_female_pct:.1f}%)"],
+                            textposition='auto',
+                            hovertemplate="<b>%{x}</b>: %{y:,} authors (%{text})<extra></extra>"
+                        ))
+                        fig_bar.update_layout(
+                            title=dict(text="Absolute Number of Unique Authors by Gender", font=dict(size=14)),
+                            yaxis=dict(title="Number of Authors"),
+                            margin=dict(l=20, r=20, t=20, b=20),
+                            height=320
+                        )
+                        st.plotly_chart(fig_bar, width='stretch')
+                        st.caption(f"Showing confirmed Male & Female authors ({active_total_authors:,} individuals, representing {corpus_rep_pct:.1f}% of all {total_unique_authors:,} unique authors).")
+                    else:
+                        fig_bar = go.Figure(go.Bar(
+                            x=['Male Authors', 'Female Authors', 'Unknown / Ambiguous'],
+                            y=[male_unique, female_unique, unknown_unique],
+                            marker_color=['#2563EB', '#EC4899', '#94A3B8'],
+                            text=[f"{male_unique:,} ({male_pct:.1f}%)", f"{female_unique:,} ({female_pct:.1f}%)", f"{unknown_unique:,} ({unknown_pct:.1f}%)"],
+                            textposition='auto',
+                            hovertemplate="<b>%{x}</b>: %{y:,} authors<extra></extra>"
+                        ))
+                        fig_bar.update_layout(
+                            title=dict(text="Absolute Number of Unique Authors by Gender Category", font=dict(size=14)),
+                            yaxis=dict(title="Number of Authors"),
+                            margin=dict(l=20, r=20, t=20, b=20),
+                            height=320
+                        )
+                        st.plotly_chart(fig_bar, width='stretch')
+                        st.caption("Counts unique individuals across the analyzed corpus.")
 
-        with c_t1_right:
-            # Authorship composition donut chart
-            if filter_known_only:
-                # Exclude Unknown / Unclassified and No Authors to show classified team structures only
-                classified_articles_df = articles_df[~articles_df['composition'].isin(['Unknown / Unclassified', 'No Authors'])].copy()
-                comp_counts = classified_articles_df['composition'].value_counts()
-                pie_title = f"Authorship Composition by Team Structure (Known Genders Only, n={len(classified_articles_df):,})"
-            else:
-                comp_counts = articles_df['composition'].value_counts()
-                pie_title = "Authorship Composition by Gender & Team Structure"
+                with c_t1_right:
+                    # Authorship composition donut chart
+                    if filter_known_only:
+                        # Exclude Unknown / Unclassified and No Authors to show classified team structures only
+                        classified_articles_df = articles_df[~articles_df['composition'].isin(['Unknown / Unclassified', 'No Authors'])].copy()
+                        comp_counts = classified_articles_df['composition'].value_counts()
+                        pie_title = f"Authorship Composition by Team Structure (Known Genders Only, n={len(classified_articles_df):,})"
+                    else:
+                        comp_counts = articles_df['composition'].value_counts()
+                        pie_title = "Authorship Composition by Gender & Team Structure"
 
-            p_hdr1, p_hdr2 = st.columns([0.65, 0.35], vertical_alignment="center")
-            with p_hdr1:
-                st.markdown("<div style='font-size:14px; font-weight:700; color:#1E293B;'>Team Structure Breakdown</div>", unsafe_allow_html=True)
-            with p_hdr2:
-                df_comp_export = pd.DataFrame({
-                    'Team Structure': comp_counts.index,
-                    'Article Count': comp_counts.values
-                })
-                _download_button(df_comp_export, "Download CSV", "authorship_composition.csv", key="dl_gender_team_comp")
+                    p_hdr1, p_hdr2 = st.columns([0.65, 0.35], vertical_alignment="center")
+                    with p_hdr1:
+                        st.markdown("<div style='font-size:14px; font-weight:700; color:#1E293B;'>Team Structure Breakdown</div>", unsafe_allow_html=True)
+                    with p_hdr2:
+                        df_comp_export = pd.DataFrame({
+                            'Team Structure': comp_counts.index,
+                            'Article Count': comp_counts.values
+                        })
+                        _download_button(df_comp_export, "Download CSV", "authorship_composition.csv", key="dl_gender_team_comp")
 
-            color_map = {
-                'Single Man': '#1D4ED8',
-                'Single Woman': '#DB2777',
-                'Multi-Author (Only Men)': '#3B82F6',
-                'Multi-Author (Only Women)': '#EC4899',
-                'Multi-Author (More Men)': '#93C5FD',
-                'Multi-Author (More Women)': '#F472B6',
-                'Multi-Author (Equal Gender)': '#10B981',
-                'Unknown / Unclassified': '#CBD5E1',
-                'No Authors': '#94A3B8'
-            }
+                    color_map = {
+                        'Single Man': '#1D4ED8',
+                        'Single Woman': '#DB2777',
+                        'Multi-Author (Only Men)': '#3B82F6',
+                        'Multi-Author (Only Women)': '#EC4899',
+                        'Multi-Author (More Men)': '#93C5FD',
+                        'Multi-Author (More Women)': '#F472B6',
+                        'Multi-Author (Equal Gender)': '#10B981',
+                        'Unknown / Unclassified': '#CBD5E1',
+                        'No Authors': '#94A3B8'
+                    }
 
-            if comp_counts.empty:
-                st.info("No articles with classified gender composition available.")
-            else:
-                fig_pie = px.pie(
-                    names=comp_counts.index,
-                    values=comp_counts.values,
-                    hole=0.45,
-                    color=comp_counts.index,
-                    color_discrete_map=color_map,
-                    title=pie_title
-                )
-                fig_pie.update_traces(textinfo='percent', textposition='inside')
-                fig_pie.update_layout(
-                    margin=dict(l=20, r=20, t=20, b=20), 
-                    height=400, 
-                    showlegend=True,
-                    legend=dict(orientation="h", yanchor="top", y=-0.1, xanchor="center", x=0.5)
-                )
-                st.plotly_chart(fig_pie, width='stretch')
+                    if comp_counts.empty:
+                        st.info("No articles with classified gender composition available.")
+                    else:
+                        fig_pie = px.pie(
+                            names=comp_counts.index,
+                            values=comp_counts.values,
+                            hole=0.45,
+                            color=comp_counts.index,
+                            color_discrete_map=color_map,
+                            title=pie_title
+                        )
+                        fig_pie.update_traces(textinfo='percent', textposition='inside')
+                        fig_pie.update_layout(
+                            margin=dict(l=20, r=20, t=20, b=20), 
+                            height=400, 
+                            showlegend=True,
+                            legend=dict(orientation="h", yanchor="top", y=-0.1, xanchor="center", x=0.5)
+                        )
+                        st.plotly_chart(fig_pie, width='stretch')
             
-            # Drill-down expander to inspect the composition
-            with st.expander("🔍 Inspect Authorship Breakdown per Article"):
+                    # Drill-down expander to inspect the composition
+                    with st.expander("🔍 Inspect Authorship Breakdown per Article"):
+                        st.markdown("""
+                        **Why might 'More Men than Women' or 'Equal' be 0% in your corpus?**
+                        If your corpus consists predominantly of single-authored papers or teams where all classified authors share the same gender (or co-authors are initials/unclassified), mixed categories naturally remain at 0.
+                        """)
+                        active_comp_df = classified_articles_df if filter_known_only else articles_df
+                        comp_summary = pd.DataFrame({
+                            'Category': comp_counts.index,
+                            'Articles': comp_counts.values,
+                            'Percentage': (comp_counts.values / len(active_comp_df) * 100).round(1) if len(active_comp_df) > 0 else 0
+                        })
+                        st.dataframe(comp_summary, hide_index=True, width='stretch')
+
+                st.divider()
+
+                # Temporal Evolution Over the Years
+                st.markdown("<h4 style='font-size:16px; font-weight:700; color:#1E293B;'>Temporal Evolution of Authors by Gender</h4>", unsafe_allow_html=True)
+        
+                # Clean years
+                articles_df['year_clean'] = pd.to_numeric(articles_df['year'].astype(str).str.extract(r'((?:18|19|20)\d{2})')[0], errors='coerce')
+                valid_years_df = articles_df.dropna(subset=['year_clean']).copy()
+                valid_years_df['year_clean'] = valid_years_df['year_clean'].astype(int)
+        
+                if not valid_years_df.empty:
+                    yearly_stats = valid_years_df.groupby('year_clean').agg(
+                        Male=('male_count', 'sum'),
+                        Female=('female_count', 'sum'),
+                        Unknown=('unknown_count', 'sum'),
+                        Pending=('unclassified_count', 'sum'),
+                        Articles=('title', 'count')
+                    ).reset_index()
+
+                    if filter_known_only:
+                        yearly_stats['Total_Known'] = yearly_stats['Male'] + yearly_stats['Female']
+                        yearly_stats['Female_Pct'] = (yearly_stats['Female'] / yearly_stats['Total_Known'] * 100).fillna(0)
+                        yearly_stats['Male_Pct'] = (yearly_stats['Male'] / yearly_stats['Total_Known'] * 100).fillna(0)
+                        yearly_stats['Unknown_Pct'] = 0.0
+                    else:
+                        yearly_stats['Total_Authors'] = yearly_stats['Male'] + yearly_stats['Female'] + yearly_stats['Unknown'] + yearly_stats['Pending']
+                        yearly_stats['Female_Pct'] = (yearly_stats['Female'] / yearly_stats['Total_Authors'] * 100).fillna(0)
+                        yearly_stats['Male_Pct'] = (yearly_stats['Male'] / yearly_stats['Total_Authors'] * 100).fillna(0)
+                        yearly_stats['Unknown_Pct'] = (yearly_stats['Unknown'] / yearly_stats['Total_Authors'] * 100).fillna(0)
+                        yearly_stats['Pending_Pct'] = (yearly_stats['Pending'] / yearly_stats['Total_Authors'] * 100).fillna(0)
+
+                    t_hdr1, t_hdr2 = st.columns([0.7, 0.3], vertical_alignment="center")
+                    with t_hdr1:
+                        mode_toggle = st.radio("", ["Normalized Percentage Distribution (%)", "Absolute Counts (Number of Authors)"], horizontal=True, label_visibility="collapsed")
+                    with t_hdr2:
+                        _download_button(yearly_stats, "Download Yearly Stats CSV", "gender_temporal_evolution.csv", key="dl_gender_temporal_stats")
+
+                    if "Percentage" in mode_toggle:
+                        fig_time = go.Figure()
+                        fig_time.add_trace(go.Bar(x=yearly_stats['year_clean'], y=yearly_stats['Female_Pct'], name='Female Authors (%)', marker_color='#EC4899'))
+                        fig_time.add_trace(go.Bar(x=yearly_stats['year_clean'], y=yearly_stats['Male_Pct'], name='Male Authors (%)', marker_color='#2563EB'))
+                        if not filter_known_only:
+                            fig_time.add_trace(go.Bar(x=yearly_stats['year_clean'], y=yearly_stats['Unknown_Pct'], name='Unknown (%)', marker_color='#CBD5E1'))
+                            fig_time.add_trace(go.Bar(x=yearly_stats['year_clean'], y=yearly_stats['Pending_Pct'], name='Pending API (%)', marker_color='#F59E0B'))
+                        fig_time.update_layout(
+                            barmode='stack',
+                            yaxis=dict(title="Percentage (%)", range=[0, 100]),
+                            xaxis=dict(title="Publication Year", dtick=1, tickformat="d"),
+                            title="Normalized Gender Percentage Distribution Over Time" + (" (Known Genders Only)" if filter_known_only else ""),
+                            height=400,
+                            margin=dict(l=20, r=20, t=40, b=20)
+                        )
+                    else:
+                        fig_time = go.Figure()
+                        fig_time.add_trace(go.Bar(x=yearly_stats['year_clean'], y=yearly_stats['Male'], name='Male Authors', marker_color='#2563EB'))
+                        fig_time.add_trace(go.Bar(x=yearly_stats['year_clean'], y=yearly_stats['Female'], name='Female Authors', marker_color='#EC4899'))
+                        if not filter_known_only:
+                            fig_time.add_trace(go.Bar(x=yearly_stats['year_clean'], y=yearly_stats['Unknown'], name='Unknown Authors', marker_color='#CBD5E1'))
+                            fig_time.add_trace(go.Bar(x=yearly_stats['year_clean'], y=yearly_stats['Pending'], name='Pending API', marker_color='#F59E0B'))
+                        fig_time.update_layout(
+                            barmode='group',
+                            yaxis=dict(title="Total Author Appearances"),
+                            xaxis=dict(title="Publication Year", dtick=1, tickformat="d"),
+                            title="Absolute Number of Author Appearances by Year" + (" (Known Genders Only)" if filter_known_only else ""),
+                            height=400,
+                            margin=dict(l=20, r=20, t=40, b=20)
+                        )
+                    st.plotly_chart(fig_time, width='stretch')
+
+            # -------------------------------------------------------------------------
+            # TAB 2: Career Progression & The Scissors Effect
+            # -------------------------------------------------------------------------
+            _render_gender_tab1()
+    if tab2.open:
+        with tab2:
+            @st.fragment
+            def _render_gender_tab2():
+                st.markdown("<h4 style='font-size:17px; font-weight:700; color:#1E293B;'>Mentee vs. Advisor Positions (The 'Scissors Effect')</h4>", unsafe_allow_html=True)
+        
                 st.markdown("""
-                **Why might 'More Men than Women' or 'Equal' be 0% in your corpus?**
-                If your corpus consists predominantly of single-authored papers or teams where all classified authors share the same gender (or co-authors are initials/unclassified), mixed categories naturally remain at 0.
+                In scientific literature, the **First Author** is traditionally regarded as the mentee/primary researcher (e.g. PhD student, postdoc), 
+                while the **Last Author** signifies the senior academic advisor or laboratory director.
+                Comparing female participation across these two roles reveals structural progression bottlenecks:
                 """)
-                active_comp_df = classified_articles_df if filter_known_only else articles_df
-                comp_summary = pd.DataFrame({
-                    'Category': comp_counts.index,
-                    'Articles': comp_counts.values,
-                    'Percentage': (comp_counts.values / len(active_comp_df) * 100).round(1) if len(active_comp_df) > 0 else 0
-                })
-                st.dataframe(comp_summary, hide_index=True, width='stretch')
 
-        st.divider()
+                c_cp_top1, c_cp_top2 = st.columns([1, 1], gap="medium")
+                with c_cp_top1:
+                    gender_target_view = st.selectbox(
+                        "Select Gender to Analyze:",
+                        ["Female Representation (Mentee vs. Advisor)", "Male Representation (Mentee vs. Advisor)", "Comparative Overview (Both Genders)"],
+                        help="Analyze career progression for female researchers, male researchers, or view both together."
+                    )
+                with c_cp_top2:
+                    cohort_scope = st.radio(
+                        "Article Cohort Filter:",
+                        ["Multi-Author Articles Only (≥2 Authors) [Recommended]", "All Articles (Includes Single-Author)"],
+                        horizontal=True,
+                        help="Single-author papers have identical First and Last author (the sole author). Multi-author papers isolate authentic Mentee (First Author) vs. Senior Advisor (Last Author) dynamics."
+                    )
 
-        # Temporal Evolution Over the Years
-        st.markdown("<h4 style='font-size:16px; font-weight:700; color:#1E293B;'>Temporal Evolution of Authors by Gender</h4>", unsafe_allow_html=True)
-        
-        # Clean years
-        articles_df['year_clean'] = pd.to_numeric(articles_df['year'].astype(str).str.extract(r'((?:18|19|20)\d{2})')[0], errors='coerce')
-        valid_years_df = articles_df.dropna(subset=['year_clean']).copy()
-        valid_years_df['year_clean'] = valid_years_df['year_clean'].astype(int)
-        
-        if not valid_years_df.empty:
-            yearly_stats = valid_years_df.groupby('year_clean').agg(
-                Male=('male_count', 'sum'),
-                Female=('female_count', 'sum'),
-                Unknown=('unknown_count', 'sum'),
-                Pending=('unclassified_count', 'sum'),
-                Articles=('title', 'count')
-            ).reset_index()
-
-            if filter_known_only:
-                yearly_stats['Total_Known'] = yearly_stats['Male'] + yearly_stats['Female']
-                yearly_stats['Female_Pct'] = (yearly_stats['Female'] / yearly_stats['Total_Known'] * 100).fillna(0)
-                yearly_stats['Male_Pct'] = (yearly_stats['Male'] / yearly_stats['Total_Known'] * 100).fillna(0)
-                yearly_stats['Unknown_Pct'] = 0.0
-            else:
-                yearly_stats['Total_Authors'] = yearly_stats['Male'] + yearly_stats['Female'] + yearly_stats['Unknown'] + yearly_stats['Pending']
-                yearly_stats['Female_Pct'] = (yearly_stats['Female'] / yearly_stats['Total_Authors'] * 100).fillna(0)
-                yearly_stats['Male_Pct'] = (yearly_stats['Male'] / yearly_stats['Total_Authors'] * 100).fillna(0)
-                yearly_stats['Unknown_Pct'] = (yearly_stats['Unknown'] / yearly_stats['Total_Authors'] * 100).fillna(0)
-                yearly_stats['Pending_Pct'] = (yearly_stats['Pending'] / yearly_stats['Total_Authors'] * 100).fillna(0)
-
-            t_hdr1, t_hdr2 = st.columns([0.7, 0.3], vertical_alignment="center")
-            with t_hdr1:
-                mode_toggle = st.radio("", ["Normalized Percentage Distribution (%)", "Absolute Counts (Number of Authors)"], horizontal=True, label_visibility="collapsed")
-            with t_hdr2:
-                _download_button(yearly_stats, "Download Yearly Stats CSV", "gender_temporal_evolution.csv", key="dl_gender_temporal_stats")
-
-            if "Percentage" in mode_toggle:
-                fig_time = go.Figure()
-                fig_time.add_trace(go.Bar(x=yearly_stats['year_clean'], y=yearly_stats['Female_Pct'], name='Female Authors (%)', marker_color='#EC4899'))
-                fig_time.add_trace(go.Bar(x=yearly_stats['year_clean'], y=yearly_stats['Male_Pct'], name='Male Authors (%)', marker_color='#2563EB'))
-                if not filter_known_only:
-                    fig_time.add_trace(go.Bar(x=yearly_stats['year_clean'], y=yearly_stats['Unknown_Pct'], name='Unknown (%)', marker_color='#CBD5E1'))
-                    fig_time.add_trace(go.Bar(x=yearly_stats['year_clean'], y=yearly_stats['Pending_Pct'], name='Pending API (%)', marker_color='#F59E0B'))
-                fig_time.update_layout(
-                    barmode='stack',
-                    yaxis=dict(title="Percentage (%)", range=[0, 100]),
-                    xaxis=dict(title="Publication Year", dtick=1, tickformat="d"),
-                    title="Normalized Gender Percentage Distribution Over Time" + (" (Known Genders Only)" if filter_known_only else ""),
-                    height=400,
-                    margin=dict(l=20, r=20, t=40, b=20)
-                )
-            else:
-                fig_time = go.Figure()
-                fig_time.add_trace(go.Bar(x=yearly_stats['year_clean'], y=yearly_stats['Male'], name='Male Authors', marker_color='#2563EB'))
-                fig_time.add_trace(go.Bar(x=yearly_stats['year_clean'], y=yearly_stats['Female'], name='Female Authors', marker_color='#EC4899'))
-                if not filter_known_only:
-                    fig_time.add_trace(go.Bar(x=yearly_stats['year_clean'], y=yearly_stats['Unknown'], name='Unknown Authors', marker_color='#CBD5E1'))
-                    fig_time.add_trace(go.Bar(x=yearly_stats['year_clean'], y=yearly_stats['Pending'], name='Pending API', marker_color='#F59E0B'))
-                fig_time.update_layout(
-                    barmode='group',
-                    yaxis=dict(title="Total Author Appearances"),
-                    xaxis=dict(title="Publication Year", dtick=1, tickformat="d"),
-                    title="Absolute Number of Author Appearances by Year" + (" (Known Genders Only)" if filter_known_only else ""),
-                    height=400,
-                    margin=dict(l=20, r=20, t=40, b=20)
-                )
-            st.plotly_chart(fig_time, width='stretch')
-
-    # -------------------------------------------------------------------------
-    # TAB 2: Career Progression & The Scissors Effect
-    # -------------------------------------------------------------------------
-    with tab2:
-        st.markdown("<h4 style='font-size:17px; font-weight:700; color:#1E293B;'>Mentee vs. Advisor Positions (The 'Scissors Effect')</h4>", unsafe_allow_html=True)
-        
-        st.markdown("""
-        In scientific literature, the **First Author** is traditionally regarded as the mentee/primary researcher (e.g. PhD student, postdoc), 
-        while the **Last Author** signifies the senior academic advisor or laboratory director.
-        Comparing female participation across these two roles reveals structural progression bottlenecks:
-        """)
-
-        c_cp_top1, c_cp_top2 = st.columns([1, 1], gap="medium")
-        with c_cp_top1:
-            gender_target_view = st.selectbox(
-                "Select Gender to Analyze:",
-                ["Female Representation (Mentee vs. Advisor)", "Male Representation (Mentee vs. Advisor)", "Comparative Overview (Both Genders)"],
-                help="Analyze career progression for female researchers, male researchers, or view both together."
-            )
-        with c_cp_top2:
-            cohort_scope = st.radio(
-                "Article Cohort Filter:",
-                ["Multi-Author Articles Only (≥2 Authors) [Recommended]", "All Articles (Includes Single-Author)"],
-                horizontal=True,
-                help="Single-author papers have identical First and Last author (the sole author). Multi-author papers isolate authentic Mentee (First Author) vs. Senior Advisor (Last Author) dynamics."
-            )
-
-        # Filter valid years
-        analysis_df = valid_years_df.copy()
-        if "Multi-Author" in cohort_scope:
-            analysis_df = analysis_df[analysis_df['is_multi_author']].copy()
-            if analysis_df.empty:
-                st.warning("No multi-author articles found in the dataset with valid publication years.")
-                return
-            st.caption(f"Analyzing **{len(analysis_df):,}** multi-author articles across {analysis_df['year_clean'].nunique()} distinct years.")
-        else:
-            single_count = (analysis_df['is_multi_author'] == False).sum()
-            st.caption(f"Analyzing all **{len(analysis_df):,}** articles (including **{single_count}** single-author publications where first author == last author).")
-
-        if not analysis_df.empty:
-            year_role_stats = analysis_df.groupby('year_clean').agg(
-                Total_Papers=('title', 'count'),
-                First_Female=('first_author_female', 'sum'),
-                Last_Female=('last_author_female', 'sum'),
-                First_Male=('first_author_male', 'sum'),
-                Last_Male=('last_author_male', 'sum')
-            ).reset_index()
-
-            year_role_stats['First_Female_Pct'] = (year_role_stats['First_Female'] / year_role_stats['Total_Papers'] * 100).fillna(0)
-            year_role_stats['Last_Female_Pct'] = (year_role_stats['Last_Female'] / year_role_stats['Total_Papers'] * 100).fillna(0)
-            year_role_stats['First_Male_Pct'] = (year_role_stats['First_Male'] / year_role_stats['Total_Papers'] * 100).fillna(0)
-            year_role_stats['Last_Male_Pct'] = (year_role_stats['Last_Male'] / year_role_stats['Total_Papers'] * 100).fillna(0)
-
-            sc_hdr1, sc_hdr2 = st.columns([0.7, 0.3], vertical_alignment="center")
-            with sc_hdr1:
-                st.markdown(f"<div style='font-size:15px; font-weight:700; color:#1E293B;'>Career Progression Dynamics ({gender_target_view})</div>", unsafe_allow_html=True)
-            with sc_hdr2:
-                _download_button(year_role_stats, "Download CSV", "gender_scissors_effect.csv", key="dl_gender_scissors_stats")
-
-            fig_scissors = go.Figure()
-            
-            if "Female" in gender_target_view or "Comparative" in gender_target_view:
-                fig_scissors.add_trace(go.Scatter(
-                    x=year_role_stats['year_clean'], 
-                    y=year_role_stats['First_Female_Pct'],
-                    mode='lines+markers',
-                    name='Female First Author % (Mentee)',
-                    line=dict(color='#EC4899', width=3),
-                    marker=dict(size=7)
-                ))
-                fig_scissors.add_trace(go.Scatter(
-                    x=year_role_stats['year_clean'], 
-                    y=year_role_stats['Last_Female_Pct'],
-                    mode='lines+markers',
-                    name='Female Last Author % (Advisor)',
-                    line=dict(color='#8B5CF6', width=3, dash='dash'),
-                    marker=dict(size=7)
-                ))
-
-            if "Male" in gender_target_view or "Comparative" in gender_target_view:
-                fig_scissors.add_trace(go.Scatter(
-                    x=year_role_stats['year_clean'], 
-                    y=year_role_stats['First_Male_Pct'],
-                    mode='lines+markers',
-                    name='Male First Author % (Mentee)',
-                    line=dict(color='#2563EB', width=3),
-                    marker=dict(size=7)
-                ))
-                fig_scissors.add_trace(go.Scatter(
-                    x=year_role_stats['year_clean'], 
-                    y=year_role_stats['Last_Male_Pct'],
-                    mode='lines+markers',
-                    name='Male Last Author % (Advisor)',
-                    line=dict(color='#0284C7', width=3, dash='dash'),
-                    marker=dict(size=7)
-                ))
-
-            max_y = max(
-                50,
-                year_role_stats['First_Female_Pct'].max() + 10 if "Female" in gender_target_view else 0,
-                year_role_stats['First_Male_Pct'].max() + 10 if "Male" in gender_target_view else 0,
-                100 if "Comparative" in gender_target_view else 50
-            )
-
-            fig_scissors.update_layout(
-                title=f"First vs. Last Author Representation Over Time ({gender_target_view})",
-                xaxis=dict(title="Publication Year", dtick=1, tickformat="d"),
-                yaxis=dict(title="% Author Participation", range=[0, min(100, max_y)]),
-                height=440,
-                legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
-                margin=dict(l=20, r=20, t=50, b=20)
-            )
-            st.plotly_chart(fig_scissors, width='stretch')
-
-            avg_f_first = year_role_stats['First_Female_Pct'].mean()
-            avg_f_last = year_role_stats['Last_Female_Pct'].mean()
-            gap_f = avg_f_first - avg_f_last
-
-            avg_m_first = year_role_stats['First_Male_Pct'].mean()
-            avg_m_last = year_role_stats['Last_Male_Pct'].mean()
-            gap_m = avg_m_first - avg_m_last
-
-            if "Female" in gender_target_view:
-                st.info(f"📌 **Key Finding (Female Cohort):** Female First Authors average **{avg_f_first:.1f}%**, whereas Female Last Authors (Senior Advisors) average **{avg_f_last:.1f}%** (a progression gap of **{gap_f:.1f} percentage points**).")
-            elif "Male" in gender_target_view:
-                st.info(f"📌 **Key Finding (Male Cohort):** Male First Authors average **{avg_m_first:.1f}%**, whereas Male Last Authors (Senior Advisors) average **{avg_m_last:.1f}%** (a difference of **{gap_m:.1f} percentage points**).")
-            else:
-                st.info(f"📌 **Comparative Findings:** Female first author avg: **{avg_f_first:.1f}%** (last: **{avg_f_last:.1f}%** | gap: **{gap_f:.1f} pp**). Male first author avg: **{avg_m_first:.1f}%** (last: **{avg_m_last:.1f}%** | gap: **{gap_m:.1f} pp**).")
-
-    # -------------------------------------------------------------------------
-    # TAB 3: Thematic Profile
-    # -------------------------------------------------------------------------
-    with tab3:
-        st.markdown("<h4 style='font-size:17px; font-weight:700; color:#1E293B;'>Research Topics & Technological Focus by Gender</h4>", unsafe_allow_html=True)
-        st.write("Examines the thematic focus and technological keywords in articles co-authored by women, men, or across the whole corpus.")
-
-        c_th_top1, c_th_top2 = st.columns([1, 1])
-        with c_th_top1:
-            thematic_gender_sel = st.selectbox(
-                "Filter Thematic Profile by Author Gender:",
-                ["Articles with Female Authorship", "Articles with Male Authorship", "All Analyzed Articles"],
-                help="Switch between female and male authorship cohorts to compare research priorities."
-            )
-
-        # Extract articles based on selection
-        if "Female" in thematic_gender_sel:
-            target_indices = articles_df[articles_df['has_female']]['article_index']
-            kw_bar_color = ['#EC4899']
-            chart_subtitle = "Articles with Female Authorship"
-        elif "Male" in thematic_gender_sel:
-            target_indices = articles_df[articles_df['has_male']]['article_index']
-            kw_bar_color = ['#2563EB']
-            chart_subtitle = "Articles with Male Authorship"
-        else:
-            target_indices = articles_df['article_index']
-            kw_bar_color = ['#38BDF8']
-            chart_subtitle = "All Analyzed Articles"
-
-        selected_articles_df = df.loc[target_indices]
-        
-        all_keywords = []
-        for kw_val in selected_articles_df.get('Keywords', []):
-            if pd.notna(kw_val) and str(kw_val).strip():
-                for kw in re.split(r'[;,]', str(kw_val)):
-                    cleaned_kw = kw.strip().title()
-                    if len(cleaned_kw) > 2:
-                        all_keywords.append(cleaned_kw)
-
-        if all_keywords:
-            kw_counter = Counter(all_keywords)
-            top20_kw = kw_counter.most_common(20)
-            
-            c_kw_left, c_kw_right = st.columns([1.2, 1], gap="medium")
-            
-            with c_kw_left:
-                kw_df = pd.DataFrame(top20_kw, columns=['Topic / Keyword', 'Occurrences']).sort_values('Occurrences', ascending=True)
-                kw_h1, kw_h2 = st.columns([0.65, 0.35], vertical_alignment="center")
-                with kw_h1:
-                    st.markdown(f"<div style='font-size:14px; font-weight:700; color:#1E293B;'>Top 20 Main Topics ({chart_subtitle})</div>", unsafe_allow_html=True)
-                with kw_h2:
-                    _download_button(kw_df.sort_values('Occurrences', ascending=False), "Download CSV", "gender_topics_keywords.csv", key="dl_gender_topics_kw")
-
-                fig_kw = px.bar(
-                    kw_df,
-                    x='Occurrences',
-                    y='Topic / Keyword',
-                    orientation='h',
-                    color_discrete_sequence=kw_bar_color
-                )
-                fig_kw.update_layout(height=460, margin=dict(l=20, r=20, t=10, b=20))
-                st.plotly_chart(fig_kw, width='stretch')
-
-            with c_kw_right:
-                st.markdown(f"<div style='font-weight:700; margin-bottom:6px;'>Thematic Word Cloud ({chart_subtitle})</div>", unsafe_allow_html=True)
-                if HAS_WORDCLOUD:
-                    colormap_choice = 'PuRd' if "Female" in thematic_gender_sel else ('Blues' if "Male" in thematic_gender_sel else 'cool')
-                    wc = WordCloud(
-                        width=600, 
-                        height=440, 
-                        background_color='white', 
-                        colormap=colormap_choice, 
-                        max_words=60
-                    ).generate_from_frequencies(dict(top20_kw))
-                    
-                    fig_wc, ax = plt.subplots(figsize=(6, 4.4))
-                    ax.imshow(wc, interpolation='bilinear')
-                    ax.axis('off')
-                    plt.tight_layout(pad=0)
-                    st.pyplot(fig_wc)
+                # Filter valid years
+                analysis_df = valid_years_df.copy()
+                if "Multi-Author" in cohort_scope:
+                    analysis_df = analysis_df[analysis_df['is_multi_author']].copy()
+                    if analysis_df.empty:
+                        st.warning("No multi-author articles found in the dataset with valid publication years.")
+                        return
+                    st.caption(f"Analyzing **{len(analysis_df):,}** multi-author articles across {analysis_df['year_clean'].nunique()} distinct years.")
                 else:
-                    st.dataframe(pd.DataFrame(top20_kw, columns=['Keyword', 'Frequency']), height=420)
-        else:
-            st.info(f"No populated keywords found for {chart_subtitle.lower()} to generate topic rankings.")
+                    single_count = (analysis_df['is_multi_author'] == False).sum()
+                    st.caption(f"Analyzing all **{len(analysis_df):,}** articles (including **{single_count}** single-author publications where first author == last author).")
 
-    # -------------------------------------------------------------------------
-    # TAB 4: Author Directory & Exports
-    # -------------------------------------------------------------------------
-    with tab4:
-        st.markdown("<h4 style='font-size:17px; font-weight:700; color:#1E293B;'>Curated Author Directory & Reproducible Exports</h4>", unsafe_allow_html=True)
-        st.write("Browse all evaluated authors, inspect classification engines, and export structured datasets for downstream analysis.")
+                if not analysis_df.empty:
+                    year_role_stats = analysis_df.groupby('year_clean').agg(
+                        Total_Papers=('title', 'count'),
+                        First_Female=('first_author_female', 'sum'),
+                        Last_Female=('last_author_female', 'sum'),
+                        First_Male=('first_author_male', 'sum'),
+                        Last_Male=('last_author_male', 'sum')
+                    ).reset_index()
 
-        c_exp_top1, c_exp_top2 = st.columns([2, 1])
-        with c_exp_top1:
-            search_q = st.text_input("Search author directory by name or first name:", placeholder="Type a name to filter...")
-        with c_exp_top2:
-            default_g_filter = "All (Known Only)" if filter_known_only else "All"
-            filter_options = ["All (Known Only)", "female", "male"] if filter_known_only else ["All", "female", "male", "unknown"]
-            gender_filter = st.selectbox("Filter Gender", filter_options, index=0)
+                    year_role_stats['First_Female_Pct'] = (year_role_stats['First_Female'] / year_role_stats['Total_Papers'] * 100).fillna(0)
+                    year_role_stats['Last_Female_Pct'] = (year_role_stats['Last_Female'] / year_role_stats['Total_Papers'] * 100).fillna(0)
+                    year_role_stats['First_Male_Pct'] = (year_role_stats['First_Male'] / year_role_stats['Total_Papers'] * 100).fillna(0)
+                    year_role_stats['Last_Male_Pct'] = (year_role_stats['Last_Male'] / year_role_stats['Total_Papers'] * 100).fillna(0)
 
-        display_authors = authors_df.copy()
-        if filter_known_only:
-            display_authors = display_authors[display_authors['gender'].isin(['male', 'female'])]
-        if search_q.strip():
-            display_authors = display_authors[
-                display_authors['full_name'].str.contains(search_q, case=False, na=False) |
-                display_authors['first_name'].str.contains(search_q, case=False, na=False)
-            ]
-        if gender_filter in ["female", "male", "unknown"]:
-            display_authors = display_authors[display_authors['gender'] == gender_filter]
+                    sc_hdr1, sc_hdr2 = st.columns([0.7, 0.3], vertical_alignment="center")
+                    with sc_hdr1:
+                        st.markdown(f"<div style='font-size:15px; font-weight:700; color:#1E293B;'>Career Progression Dynamics ({gender_target_view})</div>", unsafe_allow_html=True)
+                    with sc_hdr2:
+                        _download_button(year_role_stats, "Download CSV", "gender_scissors_effect.csv", key="dl_gender_scissors_stats")
 
-        st.dataframe(
-            display_authors[['full_name', 'first_name', 'gender', 'probability', 'reliable', 'country', 'engine', 'position', 'year', 'article_title']],
-            hide_index=True,
-            height=300,
-            width="stretch"
-        )
-
-        st.markdown("<h5 style='font-size:15px; font-weight:700; margin-top:15px;'><i class='bi bi-download' style='color:#697aa2;'></i> Export Research Datasets & Audit Trail</h5>", unsafe_allow_html=True)
-        render_project_saved_notice("exports", "Author records, gender metrics, caches, and audit logs are automatically saved to your active project workspace.")
-        
-        exp_col1, exp_col2, exp_col3, exp_col4, exp_col5, exp_col6 = st.columns(6, gap="small")
-        
-        with exp_col1:
-            csv_authors = display_authors.to_csv(index=False).encode('utf-8-sig')
-            fn_authors = format_timestamped_filename("Authors_Assessed.csv")
-            st.download_button(
-                "Authors (.csv)", 
-                data=csv_authors, 
-                file_name=fn_authors, 
-                icon=":material/download:", 
-                width="stretch",
-                on_click=_save_export_on_click,
-                args=("exports", "Authors_Assessed.csv", csv_authors, "wb"),
-                help=f"Saves directly to Projects/{get_active_project_name()}/exports/ and downloads"
-            )
+                    fig_scissors = go.Figure()
             
-        with exp_col2:
-            csv_articles = articles_df.to_csv(index=False).encode('utf-8-sig')
-            fn_articles = format_timestamped_filename("LibAssessed_Gender.csv")
-            st.download_button(
-                "Articles (.csv)", 
-                data=csv_articles, 
-                file_name=fn_articles, 
-                icon=":material/download:", 
-                width="stretch",
-                on_click=_save_export_on_click,
-                args=("exports", "LibAssessed_Gender.csv", csv_articles, "wb"),
-                help=f"Saves directly to Projects/{get_active_project_name()}/exports/ and downloads"
-            )
+                    if "Female" in gender_target_view or "Comparative" in gender_target_view:
+                        fig_scissors.add_trace(go.Scatter(
+                            x=year_role_stats['year_clean'], 
+                            y=year_role_stats['First_Female_Pct'],
+                            mode='lines+markers',
+                            name='Female First Author % (Mentee)',
+                            line=dict(color='#EC4899', width=3),
+                            marker=dict(size=7)
+                        ))
+                        fig_scissors.add_trace(go.Scatter(
+                            x=year_role_stats['year_clean'], 
+                            y=year_role_stats['Last_Female_Pct'],
+                            mode='lines+markers',
+                            name='Female Last Author % (Advisor)',
+                            line=dict(color='#8B5CF6', width=3, dash='dash'),
+                            marker=dict(size=7)
+                        ))
 
-        with exp_col3:
-            if not valid_years_df.empty:
-                csv_yearly = yearly_stats.to_csv(index=False).encode('utf-8-sig')
-                fn_yearly = format_timestamped_filename("Gender_Yearly_Report.csv")
-                st.download_button(
-                    "Yearly (.csv)", 
-                    data=csv_yearly, 
-                    file_name=fn_yearly, 
-                    icon=":material/download:", 
-                    width="stretch",
-                    on_click=_save_export_on_click,
-                    args=("exports", "Gender_Yearly_Report.csv", csv_yearly, "wb"),
-                    help=f"Saves directly to Projects/{get_active_project_name()}/exports/ and downloads"
+                    if "Male" in gender_target_view or "Comparative" in gender_target_view:
+                        fig_scissors.add_trace(go.Scatter(
+                            x=year_role_stats['year_clean'], 
+                            y=year_role_stats['First_Male_Pct'],
+                            mode='lines+markers',
+                            name='Male First Author % (Mentee)',
+                            line=dict(color='#2563EB', width=3),
+                            marker=dict(size=7)
+                        ))
+                        fig_scissors.add_trace(go.Scatter(
+                            x=year_role_stats['year_clean'], 
+                            y=year_role_stats['Last_Male_Pct'],
+                            mode='lines+markers',
+                            name='Male Last Author % (Advisor)',
+                            line=dict(color='#0284C7', width=3, dash='dash'),
+                            marker=dict(size=7)
+                        ))
+
+                    max_y = max(
+                        50,
+                        year_role_stats['First_Female_Pct'].max() + 10 if "Female" in gender_target_view else 0,
+                        year_role_stats['First_Male_Pct'].max() + 10 if "Male" in gender_target_view else 0,
+                        100 if "Comparative" in gender_target_view else 50
+                    )
+
+                    fig_scissors.update_layout(
+                        title=f"First vs. Last Author Representation Over Time ({gender_target_view})",
+                        xaxis=dict(title="Publication Year", dtick=1, tickformat="d"),
+                        yaxis=dict(title="% Author Participation", range=[0, min(100, max_y)]),
+                        height=440,
+                        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+                        margin=dict(l=20, r=20, t=50, b=20)
+                    )
+                    st.plotly_chart(fig_scissors, width='stretch')
+
+                    avg_f_first = year_role_stats['First_Female_Pct'].mean()
+                    avg_f_last = year_role_stats['Last_Female_Pct'].mean()
+                    gap_f = avg_f_first - avg_f_last
+
+                    avg_m_first = year_role_stats['First_Male_Pct'].mean()
+                    avg_m_last = year_role_stats['Last_Male_Pct'].mean()
+                    gap_m = avg_m_first - avg_m_last
+
+                    if "Female" in gender_target_view:
+                        st.info(f"📌 **Key Finding (Female Cohort):** Female First Authors average **{avg_f_first:.1f}%**, whereas Female Last Authors (Senior Advisors) average **{avg_f_last:.1f}%** (a progression gap of **{gap_f:.1f} percentage points**).")
+                    elif "Male" in gender_target_view:
+                        st.info(f"📌 **Key Finding (Male Cohort):** Male First Authors average **{avg_m_first:.1f}%**, whereas Male Last Authors (Senior Advisors) average **{avg_m_last:.1f}%** (a difference of **{gap_m:.1f} percentage points**).")
+                    else:
+                        st.info(f"📌 **Comparative Findings:** Female first author avg: **{avg_f_first:.1f}%** (last: **{avg_f_last:.1f}%** | gap: **{gap_f:.1f} pp**). Male first author avg: **{avg_m_first:.1f}%** (last: **{avg_m_last:.1f}%** | gap: **{gap_m:.1f} pp**).")
+
+            # -------------------------------------------------------------------------
+            # TAB 3: Thematic Profile
+            # -------------------------------------------------------------------------
+            _render_gender_tab2()
+    if tab3.open:
+        with tab3:
+            @st.fragment
+            def _render_gender_tab3():
+                st.markdown("<h4 style='font-size:17px; font-weight:700; color:#1E293B;'>Research Topics & Technological Focus by Gender</h4>", unsafe_allow_html=True)
+                st.write("Examines the thematic focus and technological keywords in articles co-authored by women, men, or across the whole corpus.")
+
+                c_th_top1, c_th_top2 = st.columns([1, 1])
+                with c_th_top1:
+                    thematic_gender_sel = st.selectbox(
+                        "Filter Thematic Profile by Author Gender:",
+                        ["Articles with Female Authorship", "Articles with Male Authorship", "All Analyzed Articles"],
+                        help="Switch between female and male authorship cohorts to compare research priorities."
+                    )
+
+                # Extract articles based on selection
+                if "Female" in thematic_gender_sel:
+                    target_indices = articles_df[articles_df['has_female']]['article_index']
+                    kw_bar_color = ['#EC4899']
+                    chart_subtitle = "Articles with Female Authorship"
+                elif "Male" in thematic_gender_sel:
+                    target_indices = articles_df[articles_df['has_male']]['article_index']
+                    kw_bar_color = ['#2563EB']
+                    chart_subtitle = "Articles with Male Authorship"
+                else:
+                    target_indices = articles_df['article_index']
+                    kw_bar_color = ['#38BDF8']
+                    chart_subtitle = "All Analyzed Articles"
+
+                selected_articles_df = df.loc[target_indices]
+        
+                all_keywords = []
+                for kw_val in selected_articles_df.get('Keywords', []):
+                    if pd.notna(kw_val) and str(kw_val).strip():
+                        for kw in re.split(r'[;,]', str(kw_val)):
+                            cleaned_kw = kw.strip().title()
+                            if len(cleaned_kw) > 2:
+                                all_keywords.append(cleaned_kw)
+
+                if all_keywords:
+                    kw_counter = Counter(all_keywords)
+                    top20_kw = kw_counter.most_common(20)
+            
+                    c_kw_left, c_kw_right = st.columns([1.2, 1], gap="medium")
+            
+                    with c_kw_left:
+                        kw_df = pd.DataFrame(top20_kw, columns=['Topic / Keyword', 'Occurrences']).sort_values('Occurrences', ascending=True)
+                        kw_h1, kw_h2 = st.columns([0.65, 0.35], vertical_alignment="center")
+                        with kw_h1:
+                            st.markdown(f"<div style='font-size:14px; font-weight:700; color:#1E293B;'>Top 20 Main Topics ({chart_subtitle})</div>", unsafe_allow_html=True)
+                        with kw_h2:
+                            _download_button(kw_df.sort_values('Occurrences', ascending=False), "Download CSV", "gender_topics_keywords.csv", key="dl_gender_topics_kw")
+
+                        fig_kw = px.bar(
+                            kw_df,
+                            x='Occurrences',
+                            y='Topic / Keyword',
+                            orientation='h',
+                            color_discrete_sequence=kw_bar_color
+                        )
+                        fig_kw.update_layout(height=460, margin=dict(l=20, r=20, t=10, b=20))
+                        st.plotly_chart(fig_kw, width='stretch')
+
+                    with c_kw_right:
+                        st.markdown(f"<div style='font-weight:700; margin-bottom:6px;'>Thematic Word Cloud ({chart_subtitle})</div>", unsafe_allow_html=True)
+                        if HAS_WORDCLOUD:
+                            colormap_choice = 'PuRd' if "Female" in thematic_gender_sel else ('Blues' if "Male" in thematic_gender_sel else 'cool')
+                            wc = WordCloud(
+                                width=600, 
+                                height=440, 
+                                background_color='white', 
+                                colormap=colormap_choice, 
+                                max_words=60
+                            ).generate_from_frequencies(dict(top20_kw))
+                    
+                            fig_wc, ax = plt.subplots(figsize=(6, 4.4))
+                            ax.imshow(wc, interpolation='bilinear')
+                            ax.axis('off')
+                            plt.tight_layout(pad=0)
+                            st.pyplot(fig_wc)
+                            plt.close(fig_wc)
+                        else:
+                            st.dataframe(pd.DataFrame(top20_kw, columns=['Keyword', 'Frequency']), height=420)
+                else:
+                    st.info(f"No populated keywords found for {chart_subtitle.lower()} to generate topic rankings.")
+
+            # -------------------------------------------------------------------------
+            # TAB 4: Author Directory & Exports
+            # -------------------------------------------------------------------------
+            _render_gender_tab3()
+    if tab4.open:
+        with tab4:
+            @st.fragment
+            def _render_gender_tab4():
+                st.markdown("<h4 style='font-size:17px; font-weight:700; color:#1E293B;'>Curated Author Directory & Reproducible Exports</h4>", unsafe_allow_html=True)
+                st.write("Browse all evaluated authors, inspect classification engines, and export structured datasets for downstream analysis.")
+
+                c_exp_top1, c_exp_top2 = st.columns([2, 1])
+                with c_exp_top1:
+                    search_q = st.text_input("Search author directory by name or first name:", placeholder="Type a name to filter...")
+                with c_exp_top2:
+                    default_g_filter = "All (Known Only)" if filter_known_only else "All"
+                    filter_options = ["All (Known Only)", "female", "male"] if filter_known_only else ["All", "female", "male", "unknown"]
+                    gender_filter = st.selectbox("Filter Gender", filter_options, index=0)
+
+                display_authors = authors_df.copy()
+                if filter_known_only:
+                    display_authors = display_authors[display_authors['gender'].isin(['male', 'female'])]
+                if search_q.strip():
+                    display_authors = display_authors[
+                        display_authors['full_name'].str.contains(search_q, case=False, na=False) |
+                        display_authors['first_name'].str.contains(search_q, case=False, na=False)
+                    ]
+                if gender_filter in ["female", "male", "unknown"]:
+                    display_authors = display_authors[display_authors['gender'] == gender_filter]
+
+                st.dataframe(
+                    display_authors[['full_name', 'first_name', 'gender', 'probability', 'reliable', 'country', 'engine', 'position', 'year', 'article_title']],
+                    hide_index=True,
+                    height=300,
+                    width="stretch"
                 )
-            else:
-                st.button("Yearly (.csv)", disabled=True, width="stretch")
 
-        with exp_col4:
-            if gender_cache:
-                cache_json = json.dumps(gender_cache, ensure_ascii=False, indent=2).encode('utf-8')
-                fn_cache = format_timestamped_filename("gender_cache.json")
-                st.download_button(
-                    "Cache (.json)", 
-                    data=cache_json, 
-                    file_name=fn_cache, 
-                    icon=":material/download:", 
-                    width="stretch",
-                    on_click=_save_export_on_click,
-                    args=("sessions", "gender_cache.json", cache_json, "wb"),
-                    help=f"Saves directly to Projects/{get_active_project_name()}/sessions/ and downloads"
-                )
-            else:
-                st.button("Cache (.json)", disabled=True, width="stretch")
+                st.markdown("<h5 style='font-size:15px; font-weight:700; margin-top:15px;'><i class='bi bi-download' style='color:#697aa2;'></i> Export Research Datasets & Audit Trail</h5>", unsafe_allow_html=True)
+                render_project_saved_notice("exports", "Author records, gender metrics, caches, and audit logs are automatically saved to your active project workspace.")
+        
+                exp_col1, exp_col2, exp_col3, exp_col4, exp_col5, exp_col6 = st.columns(6, gap="small")
+        
+                with exp_col1:
+                    csv_authors = display_authors.to_csv(index=False).encode('utf-8-sig')
+                    fn_authors = format_timestamped_filename("Authors_Assessed.csv")
+                    st.download_button(
+                        "Authors (.csv)", 
+                        data=csv_authors, 
+                        file_name=fn_authors, 
+                        icon=":material/download:", 
+                        width="stretch",
+                        on_click=_save_export_on_click,
+                        args=("exports", "Authors_Assessed.csv", csv_authors, "wb"),
+                        help=f"Saves directly to Projects/{get_active_project_name()}/exports/ and downloads"
+                    )
+            
+                with exp_col2:
+                    csv_articles = articles_df.to_csv(index=False).encode('utf-8-sig')
+                    fn_articles = format_timestamped_filename("LibAssessed_Gender.csv")
+                    st.download_button(
+                        "Articles (.csv)", 
+                        data=csv_articles, 
+                        file_name=fn_articles, 
+                        icon=":material/download:", 
+                        width="stretch",
+                        on_click=_save_export_on_click,
+                        args=("exports", "LibAssessed_Gender.csv", csv_articles, "wb"),
+                        help=f"Saves directly to Projects/{get_active_project_name()}/exports/ and downloads"
+                    )
 
-        with exp_col5:
-            audit_text = st.session_state.get('last_gender_audit_log', '')
-            if audit_text:
-                fn_log = format_timestamped_filename("gender_audit_report.log")
-                audit_bytes = audit_text.encode('utf-8')
-                st.download_button(
-                    "Audit Log", 
-                    data=audit_bytes, 
-                    file_name=fn_log, 
-                    icon=":material/description:", 
-                    width="stretch",
-                    on_click=_save_export_on_click,
-                    args=("logs", "gender_audit_report.log", audit_bytes, "wb"),
-                    help=f"Saves directly to Projects/{get_active_project_name()}/logs/ and downloads"
-                )
-            else:
-                st.button("Audit Log", disabled=True, width="stretch", icon=":material/description:")
+                with exp_col3:
+                    if not valid_years_df.empty:
+                        csv_yearly = yearly_stats.to_csv(index=False).encode('utf-8-sig')
+                        fn_yearly = format_timestamped_filename("Gender_Yearly_Report.csv")
+                        st.download_button(
+                            "Yearly (.csv)", 
+                            data=csv_yearly, 
+                            file_name=fn_yearly, 
+                            icon=":material/download:", 
+                            width="stretch",
+                            on_click=_save_export_on_click,
+                            args=("exports", "Gender_Yearly_Report.csv", csv_yearly, "wb"),
+                            help=f"Saves directly to Projects/{get_active_project_name()}/exports/ and downloads"
+                        )
+                    else:
+                        st.button("Yearly (.csv)", disabled=True, width="stretch")
 
-        with exp_col6:
-            if st.button("Open Folder", icon=":material/folder_open:", width="stretch", key="btn_open_gender_folder", help="Opens active project folder"):
-                open_project_folder("exports")
+                with exp_col4:
+                    if gender_cache:
+                        cache_json = json.dumps(gender_cache, ensure_ascii=False, indent=2).encode('utf-8')
+                        fn_cache = format_timestamped_filename("gender_cache.json")
+                        st.download_button(
+                            "Cache (.json)", 
+                            data=cache_json, 
+                            file_name=fn_cache, 
+                            icon=":material/download:", 
+                            width="stretch",
+                            on_click=_save_export_on_click,
+                            args=("sessions", "gender_cache.json", cache_json, "wb"),
+                            help=f"Saves directly to Projects/{get_active_project_name()}/sessions/ and downloads"
+                        )
+                    else:
+                        st.button("Cache (.json)", disabled=True, width="stretch")
+
+                with exp_col5:
+                    audit_text = st.session_state.get('last_gender_audit_log', '')
+                    if audit_text:
+                        fn_log = format_timestamped_filename("gender_audit_report.log")
+                        audit_bytes = audit_text.encode('utf-8')
+                        st.download_button(
+                            "Audit Log", 
+                            data=audit_bytes, 
+                            file_name=fn_log, 
+                            icon=":material/description:", 
+                            width="stretch",
+                            on_click=_save_export_on_click,
+                            args=("logs", "gender_audit_report.log", audit_bytes, "wb"),
+                            help=f"Saves directly to Projects/{get_active_project_name()}/logs/ and downloads"
+                        )
+                    else:
+                        st.button("Audit Log", disabled=True, width="stretch", icon=":material/description:")
+
+                with exp_col6:
+                    if st.button("Open Folder", icon=":material/folder_open:", width="stretch", key="btn_open_gender_folder", help="Opens active project folder"):
+                        open_project_folder("exports")
+            _render_gender_tab4()

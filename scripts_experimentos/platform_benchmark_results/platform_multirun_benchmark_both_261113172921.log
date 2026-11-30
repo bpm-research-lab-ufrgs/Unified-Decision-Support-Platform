@@ -1,0 +1,67 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — MULTI-RUN PLATFORM BENCHMARK (EXPERIMENT E3)
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : BENCHMARK-PLATFORM-MULTIRUN
+  Benchmark Watermark   : PLATFORM-OPT-V5 (Intra-Run Caches Active + Inter-Run Flush + Lossless Key Failover)
+  Active Project        : Unified_Decision_Support_Platform (Cascaded Enrichment Engine)
+  Timestamp (ISO-8601)  : 2026-11-13 17:39:11
+  Wall-Clock Latency    : 588.04 s (9.80 min / 0.16 h)
+  Corpus Transformation : 16 completed run(s) across 8 evaluation tiers
+  Execution Concurrency : Multi-Threaded (4 concurrent worker threads in Phase 0)
+  Git Commit Hash       : Unversioned/Clean
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  Corpus Query Keyword          : 'Business Process Management' (PubMed N = 10,000)
+  Evaluation Modes              : ASANO_PARITY (9 fields), FULL_FIELDS (25 fields)
+  Replication Count (Runs)      : 2 test runs per batch tier
+  OpenAlex Polite Rate Limit    : ~6.6 req/s (Batch size = 50 DOIs per HTTP filter)
+  PubMed eFetch Batch Size      : 100 PMIDs per XML request (NCBI polite pool)
+  Semantic Scholar Batch Size   : 500 DOIs per POST request
+  Fuzzy Record-Linkage Match    : composite title+author+year >= 0.82 (Christen, 2012)
+  Cold Cache Flush              : Always True Per-Run (Intra-Run Caches Enabled, Purged Before & After Each Run)
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  3.1. Multi-Run Scalability & Throughput Across Disjoint Batches (Mean ± Std):
+  Mode           | Batch    |  Records |  Runs |  Run 1 (s) |  Run 2 (s) |  Run 3 (s) | Mean Dur (s) |  Std (s) |  CV (%) | Throughput (rec/h)
+  ---------------------------------------------------------------------------------------------------------------------------------------
+  ASANO_PARITY   | Batch 01 |      100 |     2 |      19.52 |      18.45 |        N/A |        18.99 |     0.76 |    4.0% |            18977.0
+  ASANO_PARITY   | Batch 02 |      250 |     2 |      21.70 |      22.71 |        N/A |        22.20 |     0.71 |    3.2% |            40556.4
+  ASANO_PARITY   | Batch 03 |      500 |     2 |      28.86 |      28.63 |        N/A |        28.75 |     0.16 |    0.6% |            62619.6
+  ASANO_PARITY   | Batch 04 |    1,000 |     2 |      77.89 |      79.80 |        N/A |        78.84 |     1.35 |    1.7% |            45668.0
+  FULL_FIELDS    | Batch 01 |      100 |     2 |      19.98 |      13.96 |        N/A |        16.97 |     4.26 |   25.1% |            21902.8
+  FULL_FIELDS    | Batch 02 |      250 |     2 |      20.18 |      18.91 |        N/A |        19.55 |     0.90 |    4.6% |            46091.3
+  FULL_FIELDS    | Batch 03 |      500 |     2 |      25.25 |      23.73 |        N/A |        24.49 |     1.07 |    4.4% |            73571.1
+  FULL_FIELDS    | Batch 04 |    1,000 |     2 |      76.09 |      91.98 |        N/A |        84.03 |    11.24 |   13.4% |            43226.0
+
+  3.2. Asano-Parity (9 Fields) vs. Full Attributes (25 Fields) Overhead Analysis:
+  Batch    |  Records |   Parity Dur (s) |   Full Dur (s) |    Delta (s) |   Overhead (%) | Statistical Conclusion          
+  -------------------------------------------------------------------------------------------------------------------
+  Batch 01 |      100 |            18.99 |          16.97 |        -2.02 |         -10.6% | Moderate delta (+-10.6%)        
+  Batch 02 |      250 |            22.20 |          19.55 |        -2.65 |         -11.9% | Moderate delta (+-11.9%)        
+  Batch 03 |      500 |            28.75 |          24.49 |        -4.26 |         -14.8% | Moderate delta (+-14.8%)        
+  Batch 04 |    1,000 |            78.84 |          84.03 |        +5.19 |          +6.6% | Moderate delta (+6.6%)          
+
+  3.3. Granular Architectural Tier Latency Profiling (Cascaded Waterfall Means):
+  Mode           | Batch    |  Records |  Phase 0 (s) |   Tier 1 (s) |   Tier 2 (s) |   Tier 3 (s) |   Tier 4 (s) |   Tier 5 (s) |   Post (s) |  Total Dur (s)
+  -------------------------------------------------------------------------------------------------------------------------------------------------
+  ASANO_PARITY   | Batch 01 |      100 | 12.36 (65.1%) | 3.78 (19.9%) |  1.54 (8.1%) |  0.76 (4.0%) |  0.00 (0.0%) |  0.00 (0.0%) | 0.10 (0.5%) |          18.99
+  ASANO_PARITY   | Batch 02 |      250 | 14.02 (63.1%) | 4.98 (22.4%) |  1.93 (8.7%) |  0.75 (3.4%) |  0.00 (0.0%) |  0.00 (0.0%) | 0.17 (0.8%) |          22.20
+  ASANO_PARITY   | Batch 03 |      500 | 16.93 (58.9%) | 7.49 (26.1%) |  2.43 (8.5%) |  0.90 (3.1%) |  0.00 (0.0%) |  0.00 (0.0%) | 0.34 (1.2%) |          28.75
+  ASANO_PARITY   | Batch 04 |    1,000 | 27.26 (34.6%) | 11.69 (14.8%) |  4.76 (6.0%) |  1.88 (2.4%) | 30.36 (38.5%) |  0.00 (0.0%) | 1.18 (1.5%) |          78.84
+  FULL_FIELDS    | Batch 01 |      100 | 12.22 (72.0%) | 1.96 (11.5%) | 2.08 (12.2%) |  0.30 (1.8%) |  0.00 (0.0%) |  0.00 (0.0%) | 0.10 (0.6%) |          16.97
+  FULL_FIELDS    | Batch 02 |      250 | 11.69 (59.8%) | 2.78 (14.2%) | 4.22 (21.6%) |  0.02 (0.1%) |  0.00 (0.0%) |  0.00 (0.0%) | 0.17 (0.9%) |          19.55
+  FULL_FIELDS    | Batch 03 |      500 | 12.17 (49.7%) | 4.94 (20.2%) | 5.80 (23.7%) |  0.04 (0.2%) |  0.01 (0.0%) |  0.00 (0.0%) | 0.31 (1.3%) |          24.49
+  FULL_FIELDS    | Batch 04 |    1,000 | 25.11 (29.9%) |  7.88 (9.4%) |  7.81 (9.3%) |  0.39 (0.5%) | 39.31 (46.8%) |  0.00 (0.0%) | 0.79 (0.9%) |          84.03
+----------------------------------------------------------------------------------------
+[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]
+  Total Batches Evaluated  : 4
+  Total Replicate Runs     : 16
+  Total Records Processed  : 7,400 record evaluations
+  Overall Mean Hit Rate    : 97.7%
+  Overall Mean DOI Coverage: 84.0%
+========================================================================================
+END OF AUDIT LOG [BENCHMARK-PLATFORM-MULTIRUN] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

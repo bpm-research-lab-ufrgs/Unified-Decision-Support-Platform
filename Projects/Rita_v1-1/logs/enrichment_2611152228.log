@@ -1,0 +1,305 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — 5-TIER CASCADED BIBLIOMETRIC METADATA ENRICHMENT
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : MOD-02-CASCADED-ENRICHMENT
+  Active Project        : Default_Project (Projects/Default_Project/)
+  Timestamp (ISO-8601)  : 2026-11-15 22:28:52
+  Wall-Clock Latency    : 1 minute 55 seconds (114.647 s)
+  Corpus Transformation : 483 in -> 483 out (Delta: +0 records)
+  Global Focus Mode     : Inactive (Full Dataset)
+  No-Author Filter      : Active (Default)
+  Git Commit Hash       : f16fb36
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB total (1.2 GB avail)
+  Core Dependencies     : pandas==2.2.2, numpy==2.0.1, streamlit==1.64.0, scikit-learn==1.7.1, bertopic==0.17.4, sentence-transformers==5.7.0
+  Deterministic Model   : all-MiniLM-L6-v2 (384-dim dense semantic embeddings)
+  Execution Window      : 2026-11-15 22:26:55 -> 2026-11-15 22:28:50
+  Records Evaluated     : 483 / 483
+  Effective Throughput  : 4.21 records/s (237.4 ms/record)
+  Overall Hit Rate      : 478 / 483 (99.0%)
+  Post-Enrich Dedup     : 0 duplicate records consolidated
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  Fuzzy Record-Linkage Acceptance : composite title+author+year confidence >= 0.82 (or >= 0.78 with author overlap and title_sim >= 0.76); Ratcliff-Obershelp title similarity (Christen, 2012; Visser et al., 2021)
+  Phase 0 Discovery Workers       : 8 concurrent threads (PMID Batch [OpenAlex+PubMed] -> Crossref -> OpenAlex -> PubMed -> S2)
+  Tier 1 OpenAlex Batch Size      : 50 DOIs per single HTTP filter request (4 concurrent batches)
+  Tier 3 PubMed eFetch Batch      : 100 PMIDs per XML request
+  Tier 4 Semantic Scholar Batch   : 500 DOIs per batch request
+  Ultimate Author Resolution      : True
+  Requested Target Fields         : 22 fields (Title, Author, Publication Year, Times Cited, Publisher, Journal, Article References, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Document Type, Language, Open Access, Funding, DOI, PMID, OpenAlex ID, ISSN)
+  Source Files in Cluster         : 1 files ({'articles-RITA-simplified.csv': 483})
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  3.1. DOI Identification & Multi-Engine Discovery Summary:
+    - DOIs Present at Ingestion            :     483 / 483 (100.0%)
+    - Missing DOI Records Investigated     :       0
+    - DOIs Discovered in Phase 0           :       0 (0.0% hit rate)
+        * via Crossref Works Search        :       0
+        * via OpenAlex BM25 Search         :       0
+        * via PubMed eSearch/eFetch        :       0
+        * via Semantic Scholar Match       :       0
+        * via PubMed PMID Batch            :       0
+    - DOIs Discovered in Tiers 1.5 / 5     :       0
+    - FINAL DOIS INDEXED POST-ENRICHMENT   :     483 / 483 (100.0% coverage)
+
+  3.2. Tier-by-Tier Waterfall Resolution & Field Population:
+    - Fully Enriched (100% target fields)  :       0 (0.0%)
+    - Partially Enriched (+ >=1 field)     :     478 (99.0%)
+    - Unresolved (0 new fields found)      :       5 (1.0%)
+    - TIER 1 (OpenAlex Batch API)          :     477 / 483 resolved | 8,960 field values -> {'OpenAlex ID': 477, 'Title': 477, 'Author': 477, 'Affiliations': 460, 'Country': 460, 'Address': 471, 'Location': 477, 'Abstract': 477, 'Keywords': 477, 'Concepts': 477, 'Article References': 416, 'Publication Year': 477, 'Times Cited': 477, 'Publisher': 477, 'Journal': 477, 'ISSN': 475, 'Document Type': 477, 'Language': 477, 'Open Access': 477}
+    - TIER 2 (Crossref REST API)           :       5 / 483 resolved | 12 field values -> {'Author': 5, 'Journal': 1, 'Publisher': 1, 'Publication Year': 1, 'ISSN': 1, 'Document Type': 1, 'Open Access': 1, 'Times Cited': 1}
+    - TIER 3 (PubMed Entrez API)           :       0 / 0 resolved | 0 field values -> {}
+    - TIER 4 (Semantic Scholar API)        :       0 / 8 resolved | 0 field values -> {}
+    - TIER 5 (OpenAlex Fuzzy Title Search) :       0 / 0 resolved | 0 field values -> {}
+    - Post-Enrichment Heuristic Deductions : Affiliations=11, Country=1, Language=0
+
+  3.2.1. Cascaded Architectural Timing & Tier Latency Profiling:
+    - Phase 0 (Concurrent Multi-Engine DOI Discovery) :    0.00 s (  0.0%)
+    - Tier 1  (OpenAlex Batch API - 50 DOIs/chunk)    :    8.86 s (  7.7%)
+    - Tier 2  (Crossref REST Fallback API)            :  101.43 s ( 88.5%)
+    - Tier 3  (PubMed Entrez XML Batch Engine)        :    0.00 s (  0.0%)
+    - Tier 4  (Semantic Scholar Graph API)            :    2.66 s (  2.3%)
+    - Tier 5  (Residual OpenAlex Fuzzy Title Search)  :    0.00 s (  0.0%)
+    - Post-Enrichment (Heuristics & Deduplication)    :    0.47 s (  0.4%)
+    - Pipeline Overhead & Data Marshalling            :    1.23 s (  1.1%)
+    - Total Cascaded Pipeline Execution Time          :  114.65 s (100.0%)
+
+  3.3. Canonical 25-Column Completeness Matrix (Before vs. After Enrichment):
+    # | Canonical Column           |      Before (N, %) |       After (N, %) | Net Gain (Records) |  Delta (%)
+  -------------------------------------------------------------------------------------------------------
+    1 | Author                     |         0 (  0.0%) |       478 ( 99.0%) |               +478 |     +99.0%
+    2 | Title                      |       483 (100.0%) |       483 (100.0%) |                 +0 |      +0.0%
+    3 | OpenAlex ID                |         0 (  0.0%) |       477 ( 98.8%) |               +477 |     +98.8%
+    4 | Abstract                   |         0 (  0.0%) |       477 ( 98.8%) |               +477 |     +98.8%
+    5 | Article References         |         0 (  0.0%) |       416 ( 86.1%) |               +416 |     +86.1%
+    6 | Times Cited                |         0 (  0.0%) |       478 ( 99.0%) |               +478 |     +99.0%
+    7 | Publication Year           |         0 (  0.0%) |       478 ( 99.0%) |               +478 |     +99.0%
+    8 | DOI                        |       483 (100.0%) |       483 (100.0%) |                 +0 |      +0.0%
+    9 | PMID                       |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+   10 | Publisher                  |         0 (  0.0%) |       478 ( 99.0%) |               +478 |     +99.0%
+   11 | Keywords                   |         0 (  0.0%) |       477 ( 98.8%) |               +477 |     +98.8%
+   12 | Affiliations               |         0 (  0.0%) |       471 ( 97.5%) |               +471 |     +97.5%
+   13 | Country                    |         0 (  0.0%) |       461 ( 95.4%) |               +461 |     +95.4%
+   14 | Document Type              |         0 (  0.0%) |       478 ( 99.0%) |               +478 |     +99.0%
+   15 | Language                   |         0 (  0.0%) |       477 ( 98.8%) |               +477 |     +98.8%
+   16 | Open Access                |         0 (  0.0%) |       478 ( 99.0%) |               +478 |     +99.0%
+   17 | Funding                    |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+   18 | Concepts                   |         0 (  0.0%) |       477 ( 98.8%) |               +477 |     +98.8%
+   19 | Journal                    |         0 (  0.0%) |       478 ( 99.0%) |               +478 |     +99.0%
+   20 | Location                   |         0 (  0.0%) |       477 ( 98.8%) |               +477 |     +98.8%
+   21 | Address                    |         0 (  0.0%) |       471 ( 97.5%) |               +471 |     +97.5%
+   22 | Volume                     |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+   23 | Issue                      |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+   24 | Pages                      |         0 (  0.0%) |         0 (  0.0%) |                 +0 |      +0.0%
+   25 | ISSN                       |         0 (  0.0%) |       476 ( 98.6%) |               +476 |     +98.6%
+----------------------------------------------------------------------------------------
+[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]
+  4.1. Unresolved / Partially Missing Target Fields (483 / 483 records):
+  (Showing stratified sample of 50 out of 483 records with remaining missing fields)
+    - [Row 0] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.103182 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Low-Latency f0 Estimation for the Finger Plucked Electr"
+    - [Row 1] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.99849 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Automatic identification of knowledge related to dengue"
+    - [Row 2] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.10082 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Geração de Testes de Desempenho e Estresse a partir de "
+    - [Row 3] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.100968 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "A Mechanized Proof of a Textbook Type Unification Algor"
+    - [Row 4] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.94235 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "WebGIS development for base flow separation and recharg"
+    - [Row 5] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.94082 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Prize Collecting Traveling Salesman Problem with Ridesh"
+    - [Row 6] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.94016 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Performability Evaluation of Voice Services in Converge"
+    - [Row 7] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.93733 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Traveling Salesman Problem with Optional Bonus Collecti"
+    - [Row 8] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.92486 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "HICOLM: High-Performance Platform of Physical Simulatio"
+    - [Row 9] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.92406 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "A Computational Strategy for Classification of Enem Iss"
+    - [Row 10] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.92117 | Enriched: +17 fields | Missing (4): ['Affiliations', 'Country', 'Funding', 'PMID'] | Title: "SafeFollowing: A collaborative model for public securit"
+    - [Row 11] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.91814 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Models to evaluate service Provisioning over Cloud Comp"
+    - [Row 12] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.91522 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Road Surface Classification with Images Captured From L"
+    - [Row 13] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.94319 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Water Resources Analysis: An Approach based on Agent-Ba"
+    - [Row 14] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.94845 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Effects of reward distribution strategies and persevera"
+    - [Row 15] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.95095 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Mosaik and PADE: Multiagents and Co-simulation for smar"
+    - [Row 16] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.96081 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Unsupervised Feature Selection Methodology for Clusteri"
+    - [Row 17] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.96181 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Studying the Performance of Cognitive Models in Time Se"
+    - [Row 18] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.9644 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Aplicação de redes neurais ART e análise de textura par"
+    - [Row 19] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.97411 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Arisa Nest – A Cloud-Based Platform for Development of "
+    - [Row 20] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.97479 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Reactive multi-agent system applied to self-healing in "
+    - [Row 21] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.97835 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Comparison of Classical Computer Vision vs. Convolution"
+    - [Row 22] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.98203 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Scrumie: Scrum Teaching Agent Oriented Game"
+    - [Row 23] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.98362 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Int-FLBCC: Model for Load Balancing in Cloud Computing "
+    - [Row 24] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.98367 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Similar Yet Different: the Structure of Social Networks"
+    - [Row 25] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.98369 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "DenseNet-DC: Optimizing DenseNet Parameters Through Fea"
+    - [Row 26] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.98483 | Enriched: +17 fields | Missing (4): ['Affiliations', 'Country', 'Funding', 'PMID'] | Title: "Reasoning about Partial Correctness Assertions in Isabe"
+    - [Row 27] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.98904 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Experiments on Model-Based Software Energy Consumption "
+    - [Row 28] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.102061 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "A New Artificial Immune System Based on Continuous Lear"
+    - [Row 29] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.11477 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Tutorial: Introdução à Visão Computacional usando OpenC"
+    - [Row 30] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.116017 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Evaluating the Causal Effect of Multimedia and Affectiv"
+    - [Row 31] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.11607 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Análise do Controle Motor com Interações usando Disposi"
+    - [Row 32] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.11631 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Variation Detection applied in User Signature Verificat"
+    - [Row 33] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.116606 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Contributions on Computer Music from the SBCM 2019"
+    - [Row 34] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.11662 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Aprendizado e Controle de Robôs Móveis Autônomos Utiliz"
+    - [Row 35] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.11695 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Estratégias de Atualização de Políticas para a Coordena"
+    - [Row 36] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.117481 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Exploring Supervised Techniques for Automated Recogniti"
+    - [Row 37] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.118372 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Building Contrastive Summaries of Subjective Text Via O"
+    - [Row 38] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.119164 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "SSM: A Semantic Metasearch Platform for Scientific Data"
+    - [Row 39] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.107478 | Enriched: +17 fields | Missing (4): ['Affiliations', 'Country', 'Funding', 'PMID'] | Title: "Optimization Inspired on Herd Immunity Applied to Non-H"
+    - [Row 40] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.107748 | Enriched: +17 fields | Missing (4): ['Affiliations', 'Country', 'Funding', 'PMID'] | Title: "Co-creating Service-Dominant Business Artifacts with Ac"
+    - [Row 41] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.107964 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "The Explainable Business Process (XBP) - An Exploratory"
+    - [Row 42] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.108126 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Classification Based on Rules for the Study of Cotton P"
+    - [Row 43] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.110015 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Using the Myers-Briggs Type Indicator (MBTI) for Modeli"
+    - [Row 44] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.110111 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "A Novel Approach to the Measurement of Bourdieusian Soc"
+    - [Row 45] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.121425 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "SEGBEE: Mobile Application for Honey Segmentation in Ap"
+    - [Row 46] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.122929 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Multi-Objective, Multi-Armed Bandits: Algorithms for Re"
+    - [Row 47] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.12327 | Enriched: +19 fields | Missing (2): ['Funding', 'PMID'] | Title: "Snake-3D na Modelagem Tridimensional e Medição do Compr"
+    - [Row 48] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.12361 | Enriched: +18 fields | Missing (3): ['Article References', 'Funding', 'PMID'] | Title: "Editorial: 20 anos da Revista de Informática Teórica e "
+    - [Row 49] (articles-RITA-simplified.csv) DOI: 10.22456/2175-2745.12362 | Enriched: +18 fields | Missing (3): ['Article References', 'Funding', 'PMID'] | Title: "Prefácio à Seção Especial dos Tutoriais do SIBGRAPI'08"
+
+  4.2. Stratified Record-Level Identifier & Tier Provenance Sample (Showing 50 of 483 evaluated records):
+       (Note: Direct verification URLs: https://openalex.org/works/<ID> and https://api.crossref.org/works/<DOI>)
+    * [Row 0] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.103182 | OA=W3115031847] "Low-Latency f0 Estimation for the Finger Plucked Electric Bass Guitar Using"
+        -> Tier 1 (OpenAlex): Matched Work W3115031847 (Web Link: https://openalex.org/works/W3115031847). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.103182 | Dates: [published-online=2020-12-23, issued=2020-12-23, created=2020-12-23] | Date Resolution: published-online (2020-12-23) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 1] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.99849 | OA=W3036344299] "Automatic identification of knowledge related to dengue cases in the state "
+        -> Tier 1 (OpenAlex): Matched Work W3036344299 (Web Link: https://openalex.org/works/W3036344299). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.99849 | Dates: [published-online=2020-6-18, issued=2020-6-18, created=2020-6-22] | Date Resolution: published-online (2020-6-18) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 2] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.10082 | OA=W2259729193] "Geração de Testes de Desempenho e Estresse a partir de Testes Funcionais"
+        -> Tier 1 (OpenAlex): Matched Work W2259729193 (Web Link: https://openalex.org/works/W2259729193). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.10082 | Dates: [published-online=2011-3-18, issued=2011-3-18, created=2019-4-22] | Date Resolution: published-online (2011-3-18) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 3] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.100968 | OA=W3036964893] "A Mechanized Proof of a Textbook Type Unification Algorithm"
+        -> Tier 1 (OpenAlex): Matched Work W3036964893 (Web Link: https://openalex.org/works/W3036964893). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.100968 | Dates: [published-online=2020-6-18, issued=2020-6-18, created=2020-6-22] | Date Resolution: published-online (2020-6-18) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 4] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.94235 | OA=W3036176338] "WebGIS development for base flow separation and recharge estimation"
+        -> Tier 1 (OpenAlex): Matched Work W3036176338 (Web Link: https://openalex.org/works/W3036176338). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.94235 | Dates: [published-online=2020-6-18, issued=2020-6-18, created=2020-6-22] | Date Resolution: published-online (2020-6-18) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 5] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.94082 | OA=W3021630734] "Prize Collecting Traveling Salesman Problem with Ridesharing"
+        -> Tier 1 (OpenAlex): Matched Work W3021630734 (Web Link: https://openalex.org/works/W3021630734). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.94082 | Dates: [published-online=2020-4-27, issued=2020-4-27, created=2020-5-4] | Date Resolution: published-online (2020-4-27) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 6] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.94016 | OA=W3115280665] "Performability Evaluation of Voice Services in Converged Networks"
+        -> Tier 1 (OpenAlex): Matched Work W3115280665 (Web Link: https://openalex.org/works/W3115280665). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.94016 | Dates: [published-online=2020-12-23, issued=2020-12-23, created=2020-12-23] | Date Resolution: published-online (2020-12-23) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 7] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.93733 | OA=W3000980562] "Traveling Salesman Problem with Optional Bonus Collection, Pickup Time and "
+        -> Tier 1 (OpenAlex): Matched Work W3000980562 (Web Link: https://openalex.org/works/W3000980562). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.93733 | Dates: [published-online=2020-1-15, issued=2020-1-15, created=2020-1-23] | Date Resolution: published-online (2020-1-15) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 8] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.92486 | OA=W2991025065] "HICOLM: High-Performance Platform of Physical Simulations by Using Low Comp"
+        -> Tier 1 (OpenAlex): Matched Work W2991025065 (Web Link: https://openalex.org/works/W2991025065). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.92486 | Dates: [published-online=2019-11-30, issued=2019-11-30, created=2020-1-23] | Date Resolution: published-online (2019-11-30) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 9] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.92406 | OA=W3001980637] "A Computational Strategy for Classification of Enem Issues Based on Item Re"
+        -> Tier 1 (OpenAlex): Matched Work W3001980637 (Web Link: https://openalex.org/works/W3001980637). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.92406 | Dates: [published-online=2020-1-15, issued=2020-1-15, created=2020-1-23] | Date Resolution: published-online (2020-1-15) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 10] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.92117 | OA=W2990636846] "SafeFollowing: A collaborative model for public security agents to assist p"
+        -> Tier 1 (OpenAlex): Matched Work W2990636846 (Web Link: https://openalex.org/works/W2990636846). Populated 17 field(s): OpenAlex ID, Title, Author, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.92117 | Dates: [published-online=2019-11-30, issued=2019-11-30, created=2020-1-23] | Date Resolution: published-online (2019-11-30) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 11] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.91814 | OA=W2990178034] "Models to evaluate service Provisioning over Cloud Computing Environments -"
+        -> Tier 1 (OpenAlex): Matched Work W2990178034 (Web Link: https://openalex.org/works/W2990178034). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.91814 | Dates: [published-online=2019-11-30, issued=2019-11-30, created=2020-1-23] | Date Resolution: published-online (2019-11-30) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 12] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.91522 | OA=W2991580653] "Road Surface Classification with Images Captured From Low-cost Camera - Roa"
+        -> Tier 1 (OpenAlex): Matched Work W2991580653 (Web Link: https://openalex.org/works/W2991580653). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.91522 | Dates: [published-online=2019-11-30, issued=2019-11-30, created=2020-1-23] | Date Resolution: published-online (2019-11-30) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 13] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.94319 | OA=W3022804788] "Water Resources Analysis: An Approach based on Agent-Based Modeling"
+        -> Tier 1 (OpenAlex): Matched Work W3022804788 (Web Link: https://openalex.org/works/W3022804788). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.94319 | Dates: [published-online=2020-4-27, issued=2020-4-27, created=2020-5-4] | Date Resolution: published-online (2020-4-27) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 14] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.94845 | OA=W3022451680] "Effects of reward distribution strategies and perseverance profiles on agen"
+        -> Tier 1 (OpenAlex): Matched Work W3022451680 (Web Link: https://openalex.org/works/W3022451680). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.94845 | Dates: [published-online=2020-4-27, issued=2020-4-27, created=2020-5-4] | Date Resolution: published-online (2020-4-27) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 15] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.95095 | OA=W3023367885] "Mosaik and PADE: Multiagents and Co-simulation for smart grids modeling"
+        -> Tier 1 (OpenAlex): Matched Work W3023367885 (Web Link: https://openalex.org/works/W3023367885). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.95095 | Dates: [published-online=2020-4-27, issued=2020-4-27, created=2020-5-4] | Date Resolution: published-online (2020-4-27) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 16] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.96081 | OA=W3020963207] "Unsupervised Feature Selection Methodology for Clustering in High Dimension"
+        -> Tier 1 (OpenAlex): Matched Work W3020963207 (Web Link: https://openalex.org/works/W3020963207). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.96081 | Dates: [published-online=2020-4-27, issued=2020-4-27, created=2020-5-4] | Date Resolution: published-online (2020-4-27) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 17] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.96181 | OA=W3000666692] "Studying the Performance of Cognitive Models in Time Series Forecasting"
+        -> Tier 1 (OpenAlex): Matched Work W3000666692 (Web Link: https://openalex.org/works/W3000666692). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.96181 | Dates: [published-online=2020-1-15, issued=2020-1-15, created=2020-1-23] | Date Resolution: published-online (2020-1-15) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 18] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.9644 | OA=W2235941193] "Aplicação de redes neurais ART e análise de textura para a classificação do"
+        -> Tier 1 (OpenAlex): Matched Work W2235941193 (Web Link: https://openalex.org/works/W2235941193). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.9644 | Dates: [published-online=2011-3-16, issued=2011-3-16, created=2019-4-22] | Date Resolution: published-online (2011-3-16) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 19] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.97411 | OA=W3022100792] "Arisa Nest – A Cloud-Based Platform for Development of Virtual Assistant"
+        -> Tier 1 (OpenAlex): Matched Work W3022100792 (Web Link: https://openalex.org/works/W3022100792). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.97411 | Dates: [published-online=2020-4-27, issued=2020-4-27, created=2020-5-4] | Date Resolution: published-online (2020-4-27) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 20] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.97479 | OA=W3021945300] "Reactive multi-agent system applied to self-healing in Smart Grids"
+        -> Tier 1 (OpenAlex): Matched Work W3021945300 (Web Link: https://openalex.org/works/W3021945300). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.97479 | Dates: [published-online=2020-4-27, issued=2020-4-27, created=2020-5-4] | Date Resolution: published-online (2020-4-27) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 21] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.97835 | OA=W3114338853] "Comparison of Classical Computer Vision vs. Convolutional Neural Networks f"
+        -> Tier 1 (OpenAlex): Matched Work W3114338853 (Web Link: https://openalex.org/works/W3114338853). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.97835 | Dates: [published-online=2020-12-23, issued=2020-12-23, created=2020-12-23] | Date Resolution: published-online (2020-12-23) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 22] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.98203 | OA=W3022064615] "Scrumie: Scrum Teaching Agent Oriented Game"
+        -> Tier 1 (OpenAlex): Matched Work W3022064615 (Web Link: https://openalex.org/works/W3022064615). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.98203 | Dates: [published-online=2020-4-27, issued=2020-4-27, created=2020-5-4] | Date Resolution: published-online (2020-4-27) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 23] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.98362 | OA=W3036644978] "Int-FLBCC: Model for Load Balancing in Cloud Computing using Fuzzy Logic Ty"
+        -> Tier 1 (OpenAlex): Matched Work W3036644978 (Web Link: https://openalex.org/works/W3036644978). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.98362 | Dates: [published-online=2020-6-18, issued=2020-6-18, created=2020-6-22] | Date Resolution: published-online (2020-6-18) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 24] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.98367 | OA=W3018314978] "Similar Yet Different: the Structure of Social Networks of Characters in Se"
+        -> Tier 1 (OpenAlex): Matched Work W3018314978 (Web Link: https://openalex.org/works/W3018314978). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.98367 | Dates: [published-online=2020-4-27, issued=2020-4-27, created=2020-5-4] | Date Resolution: published-online (2020-4-27) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 25] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.98369 | OA=W3035775238] "DenseNet-DC: Optimizing DenseNet Parameters Through Feature Map Generation "
+        -> Tier 1 (OpenAlex): Matched Work W3035775238 (Web Link: https://openalex.org/works/W3035775238). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.98369 | Dates: [published-online=2020-6-18, issued=2020-6-18, created=2020-6-22] | Date Resolution: published-online (2020-6-18) | Populated 1 field(s): Author
+    * [Row 26] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.98483 | OA=W3036611088] "Reasoning about Partial Correctness Assertions in Isabelle/HOL"
+        -> Tier 1 (OpenAlex): Matched Work W3036611088 (Web Link: https://openalex.org/works/W3036611088). Populated 17 field(s): OpenAlex ID, Title, Author, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.98483 | Dates: [published-online=2020-6-18, issued=2020-6-18, created=2020-6-22] | Date Resolution: published-online (2020-6-18) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 27] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.98904 | OA=W3036207301] "Experiments on Model-Based Software Energy Consumption Analysis Involving S"
+        -> Tier 1 (OpenAlex): Matched Work W3036207301 (Web Link: https://openalex.org/works/W3036207301). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.98904 | Dates: [published-online=2020-6-18, issued=2020-6-18, created=2020-6-22] | Date Resolution: published-online (2020-6-18) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 28] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.102061 | OA=W3117651932] "A New Artificial Immune System Based on Continuous Learning for Pattern Rec"
+        -> Tier 1 (OpenAlex): Matched Work W3117651932 (Web Link: https://openalex.org/works/W3117651932). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.102061 | Dates: [published-online=2020-12-23, issued=2020-12-23, created=2020-12-23] | Date Resolution: published-online (2020-12-23) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 29] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.11477 | OA=W1945577929] "Tutorial: Introdução à Visão Computacional usando OpenCV"
+        -> Tier 1 (OpenAlex): Matched Work W1945577929 (Web Link: https://openalex.org/works/W1945577929). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.11477 | Dates: [published-online=2010-3-8, issued=2010-3-8, created=2019-8-29] | Date Resolution: published-online (2010-3-8) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 30] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.116017 | OA=W4280533539] "Evaluating the Causal Effect of Multimedia and Affective Temperament in Fel"
+        -> Tier 1 (OpenAlex): Matched Work W4280533539 (Web Link: https://openalex.org/works/W4280533539). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.116017 | Dates: [published-online=2022-5-14, issued=2022-5-14, created=2022-5-17] | Date Resolution: published-online (2022-5-14) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 31] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.11607 | OA=W2284930459] "Análise do Controle Motor com Interações usando Dispositivos Convencionais "
+        -> Tier 1 (OpenAlex): Matched Work W2284930459 (Web Link: https://openalex.org/works/W2284930459). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.11607 | Dates: [published-online=2011-3-18, issued=2011-3-18, created=2019-4-22] | Date Resolution: published-online (2011-3-18) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 32] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.11631 | OA=W2259607186] "Variation Detection applied in User Signature Verification"
+        -> Tier 1 (OpenAlex): Matched Work W2259607186 (Web Link: https://openalex.org/works/W2259607186). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.11631 | Dates: [published-online=2011-3-16, issued=2011-3-16, created=2019-4-22] | Date Resolution: published-online (2011-3-16) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 33] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.116606 | OA=W3180161806] "Contributions on Computer Music from the SBCM 2019"
+        -> Tier 1 (OpenAlex): Matched Work W3180161806 (Web Link: https://openalex.org/works/W3180161806). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.116606 | Dates: [published-online=2021-7-7, issued=2021-7-7, created=2021-7-8] | Date Resolution: published-online (2021-7-7) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 34] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.11662 | OA=W2272589412] "Aprendizado e Controle de Robôs Móveis Autônomos Utilizando Atenção Visual"
+        -> Tier 1 (OpenAlex): Matched Work W2272589412 (Web Link: https://openalex.org/works/W2272589412). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.11662 | Dates: [published-online=2011-3-28, issued=2011-3-28, created=2019-4-22] | Date Resolution: published-online (2011-3-28) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 35] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.11695 | OA=W2287287657] "Estratégias de Atualização de Políticas para a Coordenação de Agentes Basea"
+        -> Tier 1 (OpenAlex): Matched Work W2287287657 (Web Link: https://openalex.org/works/W2287287657). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.11695 | Dates: [published-online=2011-3-28, issued=2011-3-28, created=2019-4-22] | Date Resolution: published-online (2011-3-28) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 36] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.117481 | OA=W4280641766] "Exploring Supervised Techniques for Automated Recognition of Intention Clas"
+        -> Tier 1 (OpenAlex): Matched Work W4280641766 (Web Link: https://openalex.org/works/W4280641766). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.117481 | Dates: [published-online=2022-5-16, issued=2022-5-16, created=2022-5-17] | Date Resolution: published-online (2022-5-16) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 37] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.118372 | OA=W4280611038] "Building Contrastive Summaries of Subjective Text Via Opinion Ranking"
+        -> Tier 1 (OpenAlex): Matched Work W4280611038 (Web Link: https://openalex.org/works/W4280611038). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.118372 | Dates: [published-online=2022-5-14, issued=2022-5-14, created=2022-5-17] | Date Resolution: published-online (2022-5-14) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 38] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.119164 | OA=W4206540501] "SSM: A Semantic Metasearch Platform for Scientific Data retrieval"
+        -> Tier 1 (OpenAlex): Matched Work W4206540501 (Web Link: https://openalex.org/works/W4206540501). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.119164 | Dates: [published-online=2022-1-11, issued=2022-1-11, created=2022-1-13] | Date Resolution: published-online (2022-1-11) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 39] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.107478 | OA=W3197231443] "Optimization Inspired on Herd Immunity Applied to Non-Hierarchical Grouping"
+        -> Tier 1 (OpenAlex): Matched Work W3197231443 (Web Link: https://openalex.org/works/W3197231443). Populated 17 field(s): OpenAlex ID, Title, Author, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.107478 | Dates: [published-online=2021-8-29, issued=2021-8-29, created=2021-8-31] | Date Resolution: published-online (2021-8-29) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 40] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.107748 | OA=W3124914745] "Co-creating Service-Dominant Business Artifacts with Action Design Research"
+        -> Tier 1 (OpenAlex): Matched Work W3124914745 (Web Link: https://openalex.org/works/W3124914745). Populated 17 field(s): OpenAlex ID, Title, Author, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.107748 | Dates: [published-online=2021-1-19, issued=2021-1-19, created=2021-1-19] | Date Resolution: published-online (2021-1-19) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 41] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.107964 | OA=W3121785965] "The Explainable Business Process (XBP) - An Exploratory Research"
+        -> Tier 1 (OpenAlex): Matched Work W3121785965 (Web Link: https://openalex.org/works/W3121785965). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.107964 | Dates: [published-online=2021-1-19, issued=2021-1-19, created=2021-1-19] | Date Resolution: published-online (2021-1-19) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 42] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.108126 | OA=W3196914633] "Classification Based on Rules for the Study of Cotton Productivity in the S"
+        -> Tier 1 (OpenAlex): Matched Work W3196914633 (Web Link: https://openalex.org/works/W3196914633). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.108126 | Dates: [published-online=2021-8-29, issued=2021-8-29, created=2021-8-31] | Date Resolution: published-online (2021-8-29) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 43] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.110015 | OA=W4205358444] "Using the Myers-Briggs Type Indicator (MBTI) for Modeling Multiagent System"
+        -> Tier 1 (OpenAlex): Matched Work W4205358444 (Web Link: https://openalex.org/works/W4205358444). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.110015 | Dates: [published-online=2022-1-11, issued=2022-1-11, created=2022-1-13] | Date Resolution: published-online (2022-1-11) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 44] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.110111 | OA=W4205943324] "A Novel Approach to the Measurement of Bourdieusian Social Capital within I"
+        -> Tier 1 (OpenAlex): Matched Work W4205943324 (Web Link: https://openalex.org/works/W4205943324). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.110111 | Dates: [published-online=2022-1-11, issued=2022-1-11, created=2022-1-13] | Date Resolution: published-online (2022-1-11) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 45] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.121425 | OA=W4313307033] "SEGBEE: Mobile Application for Honey Segmentation in Apiary Boards"
+        -> Tier 1 (OpenAlex): Matched Work W4313307033 (Web Link: https://openalex.org/works/W4313307033). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.121425 | Dates: [published-online=2022-12-28, issued=2022-12-28, created=2022-12-30] | Date Resolution: published-online (2022-12-28) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 46] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.122929 | OA=W4318769376] "Multi-Objective, Multi-Armed Bandits: Algorithms for Repeated Games and App"
+        -> Tier 1 (OpenAlex): Matched Work W4318769376 (Web Link: https://openalex.org/works/W4318769376). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.122929 | Dates: [published-online=2023-1-30, issued=2023-1-30, created=2023-2-1] | Date Resolution: published-online (2023-1-30) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 47] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.12327 | OA=W1775482922] "Snake-3D na Modelagem Tridimensional e Medição do Comprimento de Arcos Elét"
+        -> Tier 1 (OpenAlex): Matched Work W1775482922 (Web Link: https://openalex.org/works/W1775482922). Populated 19 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Article References, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.12327 | Dates: [published-online=2011-4-30, issued=2011-4-30, created=2019-4-22] | Date Resolution: published-online (2011-4-30) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 48] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.12361 | OA=W1678956582] "Editorial: 20 anos da Revista de Informática Teórica e Aplicada"
+        -> Tier 1 (OpenAlex): Matched Work W1678956582 (Web Link: https://openalex.org/works/W1678956582). Populated 18 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.12361 | Dates: [published-online=2010-3-8, issued=2010-3-8, created=2019-8-29] | Date Resolution: published-online (2010-3-8) | Populated 0 field(s): None (preserved earlier tier values)
+    * [Row 49] (articles-RITA-simplified.csv) [DOI=10.22456/2175-2745.12362 | OA=W1010237616] "Prefácio à Seção Especial dos Tutoriais do SIBGRAPI'08"
+        -> Tier 1 (OpenAlex): Matched Work W1010237616 (Web Link: https://openalex.org/works/W1010237616). Populated 18 field(s): OpenAlex ID, Title, Author, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Publication Year, Times Cited, Publisher, Journal, ISSN, Document Type, Language, Open Access
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22456/2175-2745.12362 | Dates: [published-online=2010-3-8, issued=2010-3-8, created=2019-8-29] | Date Resolution: published-online (2010-3-8) | Populated 0 field(s): None (preserved earlier tier values)
+========================================================================================
+END OF AUDIT LOG [MOD-02-CASCADED-ENRICHMENT] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

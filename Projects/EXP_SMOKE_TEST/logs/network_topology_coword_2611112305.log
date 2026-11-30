@@ -1,0 +1,35 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — LEXICAL CO-OCCURRENCE NETWORK (FOCUS TERM: 'MACHINE LEARNING')
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : MOD-06C-COWORD-NETWORK
+  Active Project        : EXP_SMOKE_TEST (Projects/EXP_SMOKE_TEST/)
+  Timestamp (ISO-8601)  : 2026-11-11 23:05:29
+  Corpus Transformation : 5 in -> 5 out (Delta: +0 records)
+  Global Focus Mode     : Inactive (Full Dataset)
+  Git Commit Hash       : f16fb36
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB total (1.4 GB avail)
+  Core Dependencies     : pandas==2.2.2, numpy==2.0.1, streamlit==1.64.0, scikit-learn==1.7.1, bertopic==0.17.4, sentence-transformers==5.7.0
+  Deterministic Model   : all-MiniLM-L6-v2 (384-dim dense semantic embeddings)
+  Graph Nodes |V|       : 3
+  Graph Edges |E|       : 2
+  Matched Documents     : 5 / 5 (100.0%)
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  Focus Keyword                   : Machine Learning
+  Text Fields Concatenated        : ['Title', 'Keywords']
+  Top-N Co-occurring Terms        : 5
+  PyVis Offline Bundle            : cdn_resources='in_line'
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  Rank | Co-occurring Term              | Co-occurrence Weight |  Doc Share (%)
+  ----------------------------------------------------------------------------
+     1 | Transformers                   |                    4 |          80.0%
+     2 | Process Mining                 |                    3 |          60.0%
+----------------------------------------------------------------------------------------
+[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]
+  Total unique vocabulary tokens co-occurring with 'Machine Learning': 2 distinct terms.
+========================================================================================
+END OF AUDIT LOG [MOD-06C-COWORD-NETWORK] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

@@ -103,13 +103,13 @@ Please retry in 14.394513782s. [links {
 ]
 2026-08-13 09:58:45,326 - [ERROR] - Stack Trace:
 Traceback (most recent call last):
-  File "C:\Users\pedro\Videos\save_TCC\bibliographic-analysis-tool\lib\topic_modeling\genai.py", line 50, in generate_topic_name
+  File "<WORKSPACE>\lib\topic_modeling\genai.py", line 50, in generate_topic_name
     response = model.generate_content(prompt)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\pedro\AppData\Roaming\Python\Python312\site-packages\google\generativeai\generative_models.py", line 331, in generate_content
+  File "<PYTHON_USER_BASE>\Python\Python312\site-packages\google\generativeai\generative_models.py", line 331, in generate_content
     response = self._client.generate_content(
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\pedro\AppData\Roaming\Python\Python312\site-packages\google\ai\generativelanguage_v1beta\services\generative_service\client.py", line 835, in generate_content
+  File "<PYTHON_USER_BASE>\Python\Python312\site-packages\google\ai\generativelanguage_v1beta\services\generative_service\client.py", line 835, in generate_content
     response = rpc(
                ^^^^
   File "C:\Python312\Lib\site-packages\google\api_core\gapic_v1\method.py", line 131, in __call__
@@ -184,13 +184,13 @@ Please retry in 13.84867583s. [links {
 ]
 2026-08-13 09:58:45,647 - [ERROR] - Stack Trace:
 Traceback (most recent call last):
-  File "C:\Users\pedro\Videos\save_TCC\bibliographic-analysis-tool\lib\topic_modeling\genai.py", line 50, in generate_topic_name
+  File "<WORKSPACE>\lib\topic_modeling\genai.py", line 50, in generate_topic_name
     response = model.generate_content(prompt)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\pedro\AppData\Roaming\Python\Python312\site-packages\google\generativeai\generative_models.py", line 331, in generate_content
+  File "<PYTHON_USER_BASE>\Python\Python312\site-packages\google\generativeai\generative_models.py", line 331, in generate_content
     response = self._client.generate_content(
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\pedro\AppData\Roaming\Python\Python312\site-packages\google\ai\generativelanguage_v1beta\services\generative_service\client.py", line 835, in generate_content
+  File "<PYTHON_USER_BASE>\Python\Python312\site-packages\google\ai\generativelanguage_v1beta\services\generative_service\client.py", line 835, in generate_content
     response = rpc(
                ^^^^
   File "C:\Python312\Lib\site-packages\google\api_core\gapic_v1\method.py", line 131, in __call__
@@ -269,13 +269,13 @@ Please retry in 8.628896335s. [links {
 ]
 2026-08-13 09:58:50,866 - [ERROR] - Stack Trace:
 Traceback (most recent call last):
-  File "C:\Users\pedro\Videos\save_TCC\bibliographic-analysis-tool\lib\topic_modeling\genai.py", line 50, in generate_topic_name
+  File "<WORKSPACE>\lib\topic_modeling\genai.py", line 50, in generate_topic_name
     response = model.generate_content(prompt)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\pedro\AppData\Roaming\Python\Python312\site-packages\google\generativeai\generative_models.py", line 331, in generate_content
+  File "<PYTHON_USER_BASE>\Python\Python312\site-packages\google\generativeai\generative_models.py", line 331, in generate_content
     response = self._client.generate_content(
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\pedro\AppData\Roaming\Python\Python312\site-packages\google\ai\generativelanguage_v1beta\services\generative_service\client.py", line 835, in generate_content
+  File "<PYTHON_USER_BASE>\Python\Python312\site-packages\google\ai\generativelanguage_v1beta\services\generative_service\client.py", line 835, in generate_content
     response = rpc(
                ^^^^
   File "C:\Python312\Lib\site-packages\google\api_core\gapic_v1\method.py", line 131, in __call__
@@ -378,13 +378,13 @@ Please retry in 8.943744619s. [links {
 ]
 2026-08-13 10:47:50,648 - [ERROR] - Stack Trace:
 Traceback (most recent call last):
-  File "C:\Users\pedro\Videos\save_TCC\bibliographic-analysis-tool\lib\topic_modeling\genai.py", line 50, in generate_topic_name
+  File "<WORKSPACE>\lib\topic_modeling\genai.py", line 50, in generate_topic_name
     response = model.generate_content(prompt)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\pedro\AppData\Roaming\Python\Python312\site-packages\google\generativeai\generative_models.py", line 331, in generate_content
+  File "<PYTHON_USER_BASE>\Python\Python312\site-packages\google\generativeai\generative_models.py", line 331, in generate_content
     response = self._client.generate_content(
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\pedro\AppData\Roaming\Python\Python312\site-packages\google\ai\generativelanguage_v1beta\services\generative_service\client.py", line 835, in generate_content
+  File "<PYTHON_USER_BASE>\Python\Python312\site-packages\google\ai\generativelanguage_v1beta\services\generative_service\client.py", line 835, in generate_content
     response = rpc(
                ^^^^
   File "C:\Python312\Lib\site-packages\google\api_core\gapic_v1\method.py", line 131, in __call__
@@ -459,13 +459,13 @@ Please retry in 8.546840611s. [links {
 ]
 2026-08-13 10:47:51,010 - [ERROR] - Stack Trace:
 Traceback (most recent call last):
-  File "C:\Users\pedro\Videos\save_TCC\bibliographic-analysis-tool\lib\topic_modeling\genai.py", line 50, in generate_topic_name
+  File "<WORKSPACE>\lib\topic_modeling\genai.py", line 50, in generate_topic_name
     response = model.generate_content(prompt)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\pedro\AppData\Roaming\Python\Python312\site-packages\google\generativeai\generative_models.py", line 331, in generate_content
+  File "<PYTHON_USER_BASE>\Python\Python312\site-packages\google\generativeai\generative_models.py", line 331, in generate_content
     response = self._client.generate_content(
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\pedro\AppData\Roaming\Python\Python312\site-packages\google\ai\generativelanguage_v1beta\services\generative_service\client.py", line 835, in generate_content
+  File "<PYTHON_USER_BASE>\Python\Python312\site-packages\google\ai\generativelanguage_v1beta\services\generative_service\client.py", line 835, in generate_content
     response = rpc(
                ^^^^
   File "C:\Python312\Lib\site-packages\google\api_core\gapic_v1\method.py", line 131, in __call__
@@ -540,13 +540,13 @@ Please retry in 8.191296501s. [links {
 ]
 2026-08-13 10:47:51,364 - [ERROR] - Stack Trace:
 Traceback (most recent call last):
-  File "C:\Users\pedro\Videos\save_TCC\bibliographic-analysis-tool\lib\topic_modeling\genai.py", line 50, in generate_topic_name
+  File "<WORKSPACE>\lib\topic_modeling\genai.py", line 50, in generate_topic_name
     response = model.generate_content(prompt)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\pedro\AppData\Roaming\Python\Python312\site-packages\google\generativeai\generative_models.py", line 331, in generate_content
+  File "<PYTHON_USER_BASE>\Python\Python312\site-packages\google\generativeai\generative_models.py", line 331, in generate_content
     response = self._client.generate_content(
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\pedro\AppData\Roaming\Python\Python312\site-packages\google\ai\generativelanguage_v1beta\services\generative_service\client.py", line 835, in generate_content
+  File "<PYTHON_USER_BASE>\Python\Python312\site-packages\google\ai\generativelanguage_v1beta\services\generative_service\client.py", line 835, in generate_content
     response = rpc(
                ^^^^
   File "C:\Python312\Lib\site-packages\google\api_core\gapic_v1\method.py", line 131, in __call__
@@ -621,13 +621,13 @@ Please retry in 7.850889309s. [links {
 ]
 2026-08-13 10:47:51,710 - [ERROR] - Stack Trace:
 Traceback (most recent call last):
-  File "C:\Users\pedro\Videos\save_TCC\bibliographic-analysis-tool\lib\topic_modeling\genai.py", line 50, in generate_topic_name
+  File "<WORKSPACE>\lib\topic_modeling\genai.py", line 50, in generate_topic_name
     response = model.generate_content(prompt)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\pedro\AppData\Roaming\Python\Python312\site-packages\google\generativeai\generative_models.py", line 331, in generate_content
+  File "<PYTHON_USER_BASE>\Python\Python312\site-packages\google\generativeai\generative_models.py", line 331, in generate_content
     response = self._client.generate_content(
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\pedro\AppData\Roaming\Python\Python312\site-packages\google\ai\generativelanguage_v1beta\services\generative_service\client.py", line 835, in generate_content
+  File "<PYTHON_USER_BASE>\Python\Python312\site-packages\google\ai\generativelanguage_v1beta\services\generative_service\client.py", line 835, in generate_content
     response = rpc(
                ^^^^
   File "C:\Python312\Lib\site-packages\google\api_core\gapic_v1\method.py", line 131, in __call__
@@ -702,13 +702,13 @@ Please retry in 7.421335506s. [links {
 ]
 2026-08-13 10:47:52,206 - [ERROR] - Stack Trace:
 Traceback (most recent call last):
-  File "C:\Users\pedro\Videos\save_TCC\bibliographic-analysis-tool\lib\topic_modeling\genai.py", line 50, in generate_topic_name
+  File "<WORKSPACE>\lib\topic_modeling\genai.py", line 50, in generate_topic_name
     response = model.generate_content(prompt)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\pedro\AppData\Roaming\Python\Python312\site-packages\google\generativeai\generative_models.py", line 331, in generate_content
+  File "<PYTHON_USER_BASE>\Python\Python312\site-packages\google\generativeai\generative_models.py", line 331, in generate_content
     response = self._client.generate_content(
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\pedro\AppData\Roaming\Python\Python312\site-packages\google\ai\generativelanguage_v1beta\services\generative_service\client.py", line 835, in generate_content
+  File "<PYTHON_USER_BASE>\Python\Python312\site-packages\google\ai\generativelanguage_v1beta\services\generative_service\client.py", line 835, in generate_content
     response = rpc(
                ^^^^
   File "C:\Python312\Lib\site-packages\google\api_core\gapic_v1\method.py", line 131, in __call__
@@ -783,13 +783,13 @@ Please retry in 6.990757146s. [links {
 ]
 2026-08-13 10:47:52,577 - [ERROR] - Stack Trace:
 Traceback (most recent call last):
-  File "C:\Users\pedro\Videos\save_TCC\bibliographic-analysis-tool\lib\topic_modeling\genai.py", line 50, in generate_topic_name
+  File "<WORKSPACE>\lib\topic_modeling\genai.py", line 50, in generate_topic_name
     response = model.generate_content(prompt)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\pedro\AppData\Roaming\Python\Python312\site-packages\google\generativeai\generative_models.py", line 331, in generate_content
+  File "<PYTHON_USER_BASE>\Python\Python312\site-packages\google\generativeai\generative_models.py", line 331, in generate_content
     response = self._client.generate_content(
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\pedro\AppData\Roaming\Python\Python312\site-packages\google\ai\generativelanguage_v1beta\services\generative_service\client.py", line 835, in generate_content
+  File "<PYTHON_USER_BASE>\Python\Python312\site-packages\google\ai\generativelanguage_v1beta\services\generative_service\client.py", line 835, in generate_content
     response = rpc(
                ^^^^
   File "C:\Python312\Lib\site-packages\google\api_core\gapic_v1\method.py", line 131, in __call__
@@ -864,13 +864,13 @@ Please retry in 6.612265967s. [links {
 ]
 2026-08-13 10:47:52,943 - [ERROR] - Stack Trace:
 Traceback (most recent call last):
-  File "C:\Users\pedro\Videos\save_TCC\bibliographic-analysis-tool\lib\topic_modeling\genai.py", line 50, in generate_topic_name
+  File "<WORKSPACE>\lib\topic_modeling\genai.py", line 50, in generate_topic_name
     response = model.generate_content(prompt)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\pedro\AppData\Roaming\Python\Python312\site-packages\google\generativeai\generative_models.py", line 331, in generate_content
+  File "<PYTHON_USER_BASE>\Python\Python312\site-packages\google\generativeai\generative_models.py", line 331, in generate_content
     response = self._client.generate_content(
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\pedro\AppData\Roaming\Python\Python312\site-packages\google\ai\generativelanguage_v1beta\services\generative_service\client.py", line 835, in generate_content
+  File "<PYTHON_USER_BASE>\Python\Python312\site-packages\google\ai\generativelanguage_v1beta\services\generative_service\client.py", line 835, in generate_content
     response = rpc(
                ^^^^
   File "C:\Python312\Lib\site-packages\google\api_core\gapic_v1\method.py", line 131, in __call__
@@ -945,13 +945,13 @@ Please retry in 6.282463667s. [links {
 ]
 2026-08-13 10:47:53,329 - [ERROR] - Stack Trace:
 Traceback (most recent call last):
-  File "C:\Users\pedro\Videos\save_TCC\bibliographic-analysis-tool\lib\topic_modeling\genai.py", line 50, in generate_topic_name
+  File "<WORKSPACE>\lib\topic_modeling\genai.py", line 50, in generate_topic_name
     response = model.generate_content(prompt)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\pedro\AppData\Roaming\Python\Python312\site-packages\google\generativeai\generative_models.py", line 331, in generate_content
+  File "<PYTHON_USER_BASE>\Python\Python312\site-packages\google\generativeai\generative_models.py", line 331, in generate_content
     response = self._client.generate_content(
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\pedro\AppData\Roaming\Python\Python312\site-packages\google\ai\generativelanguage_v1beta\services\generative_service\client.py", line 835, in generate_content
+  File "<PYTHON_USER_BASE>\Python\Python312\site-packages\google\ai\generativelanguage_v1beta\services\generative_service\client.py", line 835, in generate_content
     response = rpc(
                ^^^^
   File "C:\Python312\Lib\site-packages\google\api_core\gapic_v1\method.py", line 131, in __call__
@@ -1026,13 +1026,13 @@ Please retry in 5.845207022s. [links {
 ]
 2026-08-13 10:47:53,714 - [ERROR] - Stack Trace:
 Traceback (most recent call last):
-  File "C:\Users\pedro\Videos\save_TCC\bibliographic-analysis-tool\lib\topic_modeling\genai.py", line 50, in generate_topic_name
+  File "<WORKSPACE>\lib\topic_modeling\genai.py", line 50, in generate_topic_name
     response = model.generate_content(prompt)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\pedro\AppData\Roaming\Python\Python312\site-packages\google\generativeai\generative_models.py", line 331, in generate_content
+  File "<PYTHON_USER_BASE>\Python\Python312\site-packages\google\generativeai\generative_models.py", line 331, in generate_content
     response = self._client.generate_content(
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\pedro\AppData\Roaming\Python\Python312\site-packages\google\ai\generativelanguage_v1beta\services\generative_service\client.py", line 835, in generate_content
+  File "<PYTHON_USER_BASE>\Python\Python312\site-packages\google\ai\generativelanguage_v1beta\services\generative_service\client.py", line 835, in generate_content
     response = rpc(
                ^^^^
   File "C:\Python312\Lib\site-packages\google\api_core\gapic_v1\method.py", line 131, in __call__
@@ -1107,13 +1107,13 @@ Please retry in 5.489947618s. [links {
 ]
 2026-08-13 10:47:54,070 - [ERROR] - Stack Trace:
 Traceback (most recent call last):
-  File "C:\Users\pedro\Videos\save_TCC\bibliographic-analysis-tool\lib\topic_modeling\genai.py", line 50, in generate_topic_name
+  File "<WORKSPACE>\lib\topic_modeling\genai.py", line 50, in generate_topic_name
     response = model.generate_content(prompt)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\pedro\AppData\Roaming\Python\Python312\site-packages\google\generativeai\generative_models.py", line 331, in generate_content
+  File "<PYTHON_USER_BASE>\Python\Python312\site-packages\google\generativeai\generative_models.py", line 331, in generate_content
     response = self._client.generate_content(
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\pedro\AppData\Roaming\Python\Python312\site-packages\google\ai\generativelanguage_v1beta\services\generative_service\client.py", line 835, in generate_content
+  File "<PYTHON_USER_BASE>\Python\Python312\site-packages\google\ai\generativelanguage_v1beta\services\generative_service\client.py", line 835, in generate_content
     response = rpc(
                ^^^^
   File "C:\Python312\Lib\site-packages\google\api_core\gapic_v1\method.py", line 131, in __call__

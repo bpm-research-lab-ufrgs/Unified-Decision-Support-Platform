@@ -1,0 +1,9 @@
+mode,fields_count,batch_id,batch_size,is_full_corpus,run_id,duration_sec,throughput_rec_sec,throughput_rec_hour,doi_count,doi_coverage_pct,enriched_count,hit_rate_pct
+asano_parity,9,1,100,False,1,0.011,9333.844,33601836.9,95,95.0,98,98.0
+asano_parity,9,2,250,False,1,0.026,9556.392,34403012.2,237,94.8,245,98.0
+asano_parity,9,3,500,False,1,0.051,9866.039,35517740.1,475,95.0,490,98.0
+asano_parity,9,4,1000,False,1,0.101,9881.355,35572876.5,950,95.0,980,98.0
+full_fields,25,1,100,False,1,0.011,9037.016,32533256.2,95,95.0,98,98.0
+full_fields,25,2,250,False,1,0.026,9459.342,34053630.7,237,94.8,245,98.0
+full_fields,25,3,500,False,1,0.052,9665.31,34795114.8,475,95.0,490,98.0
+full_fields,25,4,1000,False,1,0.102,9800.972,35283498.0,950,95.0,980,98.0

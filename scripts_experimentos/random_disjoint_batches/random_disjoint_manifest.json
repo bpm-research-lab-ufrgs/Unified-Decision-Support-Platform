@@ -1,0 +1,110 @@
+{
+  "seed": 42,
+  "tiers": {
+    "1": {
+      "batch_id": 1,
+      "size": 100,
+      "runs": [
+        {
+          "run": 1,
+          "csv_path": "scripts_experimentos\\random_disjoint_batches\\batch_01_100_run_01.csv",
+          "count": 100
+        },
+        {
+          "run": 2,
+          "csv_path": "scripts_experimentos\\random_disjoint_batches\\batch_01_100_run_02.csv",
+          "count": 100
+        },
+        {
+          "run": 3,
+          "csv_path": "scripts_experimentos\\random_disjoint_batches\\batch_01_100_run_03.csv",
+          "count": 100
+        }
+      ]
+    },
+    "2": {
+      "batch_id": 2,
+      "size": 250,
+      "runs": [
+        {
+          "run": 1,
+          "csv_path": "scripts_experimentos\\random_disjoint_batches\\batch_02_250_run_01.csv",
+          "count": 250
+        },
+        {
+          "run": 2,
+          "csv_path": "scripts_experimentos\\random_disjoint_batches\\batch_02_250_run_02.csv",
+          "count": 250
+        },
+        {
+          "run": 3,
+          "csv_path": "scripts_experimentos\\random_disjoint_batches\\batch_02_250_run_03.csv",
+          "count": 250
+        }
+      ]
+    },
+    "3": {
+      "batch_id": 3,
+      "size": 500,
+      "runs": [
+        {
+          "run": 1,
+          "csv_path": "scripts_experimentos\\random_disjoint_batches\\batch_03_500_run_01.csv",
+          "count": 500
+        },
+        {
+          "run": 2,
+          "csv_path": "scripts_experimentos\\random_disjoint_batches\\batch_03_500_run_02.csv",
+          "count": 500
+        },
+        {
+          "run": 3,
+          "csv_path": "scripts_experimentos\\random_disjoint_batches\\batch_03_500_run_03.csv",
+          "count": 500
+        }
+      ]
+    },
+    "4": {
+      "batch_id": 4,
+      "size": 1000,
+      "runs": [
+        {
+          "run": 1,
+          "csv_path": "scripts_experimentos\\random_disjoint_batches\\batch_04_1000_run_01.csv",
+          "count": 1000
+        },
+        {
+          "run": 2,
+          "csv_path": "scripts_experimentos\\random_disjoint_batches\\batch_04_1000_run_02.csv",
+          "count": 1000
+        },
+        {
+          "run": 3,
+          "csv_path": "scripts_experimentos\\random_disjoint_batches\\batch_04_1000_run_03.csv",
+          "count": 1000
+        }
+      ]
+    },
+    "6": {
+      "batch_id": 6,
+      "size": 10000,
+      "runs": [
+        {
+          "run": 1,
+          "csv_path": "scripts_experimentos\\random_disjoint_batches\\batch_06_10000_FULL.csv",
+          "count": 10000
+        },
+        {
+          "run": 2,
+          "csv_path": "scripts_experimentos\\random_disjoint_batches\\batch_06_10000_FULL.csv",
+          "count": 10000
+        },
+        {
+          "run": 3,
+          "csv_path": "scripts_experimentos\\random_disjoint_batches\\batch_06_10000_FULL.csv",
+          "count": 10000
+        }
+      ]
+    }
+  }
+}

@@ -1,39 +1,29 @@
-from numpy.random import multinomial
+from numpy.random import multinomial, default_rng
 from numpy import log, exp
 from numpy import argmax
+from collections import Counter
 import json
 
 class MovieGroupProcess:
-    def __init__(self, K=8, alpha=0.1, beta=0.1, n_iters=30):
+    def __init__(self, K=8, alpha=0.1, beta=0.1, n_iters=50, random_state=42):
         '''
         A MovieGroupProcess is a conceptual model introduced by Yin and Wang 2014 to
         describe their Gibbs sampling algorithm for a Dirichlet Mixture Model for the
         clustering short text documents.
         Reference: http://dbgroup.cs.tsinghua.edu.cn/wangjy/papers/KDD14-GSDMM.pdf
 
-        Imagine a professor is leading a film class. At the start of the class, the students
-        are randomly assigned to K tables. Before class begins, the students make lists of
-        their favorite films. The teacher reads the role n_iters times. When
-        a student is called, the student must select a new table satisfying either:
-            1) The new table has more students than the current table.
-        OR
-            2) The new table has students with similar lists of favorite movies.
-
-        :param K: int
-            Upper bound on the number of possible clusters. Typically many fewer
-        :param alpha: float between 0 and 1
-            Alpha controls the probability that a student will join a table that is currently empty
-            When alpha is 0, no one will join an empty table.
-        :param beta: float between 0 and 1
-            Beta controls the student's affinity for other students with similar interests. A low beta means
-            that students desire to sit with students of similar interests. A high beta means they are less
-            concerned with affinity and are more influenced by the popularity of a table
-        :param n_iters:
+        Updated with:
+          - Log-Sum-Exp numerical stabilization in score() to prevent IEEE-754 float64
+            underflow on scientific abstracts (80-250 tokens).
+          - Exact Rule-3 token multiplicity in numerator (Yin & Wang, 2014, Eq. 3).
+          - Deterministic PRNG seeding (random_state=42 by default).
         '''
         self.K = K
         self.alpha = alpha
         self.beta = beta
         self.n_iters = n_iters
+        self.random_state = random_state
+        self.rng = default_rng(random_state) if random_state is not None else default_rng()
 
         # slots for computed variables
         self.number_docs = None
@@ -43,20 +33,11 @@ class MovieGroupProcess:
         self.cluster_word_distribution = [{} for i in range(K)]
 
     @staticmethod
-    def from_data(K, alpha, beta, D, vocab_size, cluster_doc_count, cluster_word_count, cluster_word_distribution):
+    def from_data(K, alpha, beta, D, vocab_size, cluster_doc_count, cluster_word_count, cluster_word_distribution, random_state=42):
         '''
         Reconstitute a MovieGroupProcess from previously fit data
-        :param K:
-        :param alpha:
-        :param beta:
-        :param D:
-        :param vocab_size:
-        :param cluster_doc_count:
-        :param cluster_word_count:
-        :param cluster_word_distribution:
-        :return:
         '''
-        mgp = MovieGroupProcess(K, alpha, beta, n_iters=30)
+        mgp = MovieGroupProcess(K, alpha, beta, n_iters=50, random_state=random_state)
         mgp.number_docs = D
         mgp.vocab_size = vocab_size
         mgp.cluster_doc_count = cluster_doc_count
@@ -64,8 +45,7 @@ class MovieGroupProcess:
         mgp.cluster_word_distribution = cluster_word_distribution
         return mgp
 
-    @staticmethod
-    def _sample(p):
+    def _sample(self, p):
         '''
         Sample with probability vector p from a multinomial distribution
         :param p: list
@@ -73,7 +53,8 @@ class MovieGroupProcess:
         :return: int
             index of randomly selected output
         '''
-        return [i for i, entry in enumerate(multinomial(1, p)) if entry != 0][0]
+        draw = self.rng.multinomial(1, p)
+        return int(argmax(draw))
 
     def fit(self, docs, vocab_size):
         '''
@@ -158,7 +139,9 @@ class MovieGroupProcess:
         '''
         Score a document
 
-        Implements formula (3) of Yin and Wang 2014.
+        Implements formula (3) of Yin and Wang 2014 with Log-Sum-Exp numerical
+        stabilization to prevent IEEE-754 float64 underflow on medium-length
+        scientific texts (Title + Abstract + Keywords).
         http://dbgroup.cs.tsinghua.edu.cn/wangjy/papers/KDD14-GSDMM.pdf
 
         :param doc: list[str]: The doc token stream
@@ -168,31 +151,34 @@ class MovieGroupProcess:
         alpha, beta, K, V, D = self.alpha, self.beta, self.K, self.vocab_size, self.number_docs
         m_z, n_z, n_z_w = self.cluster_doc_count, self.cluster_word_count, self.cluster_word_distribution
 
-        p = [0 for _ in range(K)]
+        log_p = [0.0 for _ in range(K)]
 
-        #  We break the formula into the following pieces
-        #  p = N1*N2/(D1*D2) = exp(lN1 - lD1 + lN2 - lD2)
-        #  lN1 = log(m_z[z] + alpha)
-        #  lN2 = log(D - 1 + K*alpha)
-        #  lN2 = log(product(n_z_w[w] + beta)) = sum(log(n_z_w[w] + beta))
-        #  lD2 = log(product(n_z[d] + V*beta + i -1)) = sum(log(n_z[d] + V*beta + i -1))
-
-        lD1 = log(D - 1 + K * alpha)
+        lD1 = log(max(1e-12, D - 1 + K * alpha))
         doc_size = len(doc)
+        doc_counts = Counter(doc)
         for label in range(K):
-            lN1 = log(m_z[label] + alpha)
-            lN2 = 0
-            lD2 = 0
-            for word in doc:
-                lN2 += log(n_z_w[label].get(word, 0) + beta)
-            for j in range(1, doc_size +1):
-                lD2 += log(n_z[label] + V * beta + j - 1)
-            p[label] = exp(lN1 - lD1 + lN2 - lD2)
+            lN1 = log(max(1e-12, m_z[label] + alpha))
+            lN2 = 0.0
+            lD2 = 0.0
+            cluster_words = n_z_w[label]
+            for word, freq in doc_counts.items():
+                base_c = cluster_words.get(word, 0)
+                for j in range(freq):
+                    lN2 += log(base_c + beta + j)
+            base_denom = n_z[label] + V * beta
+            for j in range(doc_size):
+                lD2 += log(base_denom + j)
+            log_p[label] = lN1 - lD1 + lN2 - lD2
+
+        # Log-Sum-Exp stabilization: shift by max(log_p) so maximum exponent is exp(0) = 1.0
+        max_lp = max(log_p) if log_p else 0.0
+        p = [float(exp(lp - max_lp)) for lp in log_p]
 
         # normalize the probability vector
         pnorm = sum(p)
-        pnorm = pnorm if pnorm>0 else 1
-        return [pp/pnorm for pp in p]
+        if pnorm <= 0:
+            return [1.0 / K for _ in range(K)]
+        return [pp / pnorm for pp in p]
 
     def choose_best_label(self, doc):
         '''

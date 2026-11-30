@@ -1,0 +1,51 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — MULTI-RUN PLATFORM BENCHMARK (EXPERIMENT E3)
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : BENCHMARK-PLATFORM-MULTIRUN
+  Active Project        : Unified_Decision_Support_Platform (Cascaded Enrichment Engine)
+  Timestamp (ISO-8601)  : 2026-11-09 20:00:32
+  Wall-Clock Latency    : 5971.77 s (99.53 min / 1.66 h)
+  Corpus Transformation : 6 completed run(s) across 2 evaluation tiers
+  Execution Concurrency : Multi-Threaded (4 concurrent worker threads in Phase 0)
+  Git Commit Hash       : Unversioned/Clean
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  Corpus Query Keyword          : 'Business Process Management' (PubMed N = 10,000)
+  Evaluation Modes              : ASANO_PARITY (9 fields), FULL_FIELDS (25 fields)
+  Replication Count (Runs)      : 3 test runs per batch tier
+  OpenAlex Polite Rate Limit    : ~6.6 req/s (Batch size = 50 DOIs per HTTP filter)
+  PubMed eFetch Batch Size      : 100 PMIDs per XML request (NCBI polite pool)
+  Semantic Scholar Batch Size   : 500 DOIs per POST request
+  Fuzzy Record-Linkage Match    : composite title+author+year >= 0.82 (Christen, 2012)
+  Cold Cache Flush              : False
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  3.1. Multi-Run Scalability & Throughput Across Disjoint Batches (Mean ± Std):
+  Mode           | Batch    |  Records |  Runs |  Run 1 (s) |  Run 2 (s) |  Run 3 (s) | Mean Dur (s) |  Std (s) |  CV (%) | Throughput (rec/h)
+  ---------------------------------------------------------------------------------------------------------------------------------------
+  ASANO_PARITY   | Batch 03 |      500 |     3 |    1277.20 |    1016.56 |     931.34 |      1075.03 |   180.19 |   16.8% |             1704.2
+  FULL_FIELDS    | Batch 03 |      500 |     3 |     895.33 |     896.05 |     955.11 |       915.50 |    34.31 |    3.7% |             1967.9
+
+  3.2. Asano-Parity (9 Fields) vs. Full Attributes (25 Fields) Overhead Analysis:
+  Batch    |  Records |   Parity Dur (s) |   Full Dur (s) |    Delta (s) |   Overhead (%) | Statistical Conclusion          
+  -------------------------------------------------------------------------------------------------------------------
+  Batch 03 |      500 |          1075.03 |         915.50 |      -159.53 |         -14.8% | Moderate delta (+-14.8%)        
+
+  3.3. Granular Architectural Tier Latency Profiling (Cascaded Waterfall Means):
+  Mode           | Batch    |  Records |  Phase 0 (s) |   Tier 1 (s) |   Tier 2 (s) |   Tier 3 (s) |   Tier 4 (s) |   Tier 5 (s) |   Post (s) |  Total Dur (s)
+  -------------------------------------------------------------------------------------------------------------------------------------------------
+  ASANO_PARITY   | Batch 03 |      500 | 132.50 (12.3%) | 429.73 (40.0%) | 240.84 (22.4%) | 45.24 (4.2%) | 192.01 (17.9%) | 33.23 (3.1%) | 0.22 (0.0%) |        1075.03
+  FULL_FIELDS    | Batch 03 |      500 | 171.95 (18.8%) | 103.77 (11.3%) | 343.10 (37.5%) | 71.43 (7.8%) | 172.55 (18.8%) | 50.61 (5.5%) | 0.29 (0.0%) |         915.50
+----------------------------------------------------------------------------------------
+[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]
+  Total Batches Evaluated  : 1
+  Total Replicate Runs     : 6
+  Total Records Processed  : 3,000 record evaluations
+  Overall Mean Hit Rate    : 95.9%
+  Overall Mean DOI Coverage: 83.0%
+========================================================================================
+END OF AUDIT LOG [BENCHMARK-PLATFORM-MULTIRUN] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

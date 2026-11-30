@@ -1,0 +1,346 @@
+TY  - JOUR
+AU  - Abidin, D.
+TI  - The Effect of Derived Features on Art Genre Classification with Machine Learning
+PY  - 2021
+T2  - Sakarya University Journal of Science
+VL  - 25
+IS  - 6
+SP  - 1275
+EP  - 1286
+DO  - 10.16984/saufenbilder.904964
+UR  - https://www.scopus.com/pages/publications/85188701939?origin=resultslist
+AD  - Manisa Celal Bayar University, Faculty of Engineering, Computer Engineering, Türkiye
+AB  - Classification of the artwork according to their genres is being done for years. Although this process was used to be done by art experts before, now artificial intelligence techniques may help people manage this classification task. The algorithms used for classification are already improved, and now they can make classifications and predictions for any kind of genre classification. In this study, two different machine learning algorithms are used on an artwork dataset for genre classification. The primary purpose of this study is to show that the derived features about the artwork have a remarkable effect on correct genre classification. These features are derived from the metadata of the dataset. This metadata contains information about the nationalities and the period that the artist lived. Image filters are also applied to the images but the results show that applying only image filters on the dataset used in the study did not perform well. Instead, adding derived features extracted from the metadata increased the classification performances dramatically. © 2021, Sakarya University. All rights reserved.
+KW  - genre classification
+KW  - J48
+KW  - machine learning
+KW  - Random Forest
+PB  - Sakarya University
+SN  - 13014048 (ISSN)
+LA  - English
+J2  - Sakarya univ. J. Sci.
+M3  - Article
+DB  - Scopus
+N1  - EID: 2-s2.0-85188701939
+N1  - Export Date: 13 November 2026
+N1  - Cited By: 5
+N1  - Correspondence Address: D. Abidin; Manisa Celal Bayar University, Faculty of Engineering, Computer Engineering, Türkiye; email: doktem@hotmail.com
+ER  -
+
+TY  - JOUR
+AU  - Moon, J.
+AU  - Kim, S.
+AU  - Song, J.
+AU  - Kim, K.
+TI  - Study on Machine Learning Techniques for Malware Classification and Detection
+PY  - 2021
+T2  - KSII Transactions on Internet and Information Systems
+VL  - 15
+IS  - 12
+SP  - 4308
+EP  - 4325
+DO  - 10.3837/TIIS.2021.12.003
+UR  - https://www.scopus.com/pages/publications/85123617701?origin=resultslist
+AD  - Sejong University, 209, Neungdong-ro, Gwangjin-gu, Seoul, South Korea
+AD  - Convergence Technology Collaboration Directorate, Agency for Defense Development, Songpa P.O Box 132, Seoul, South Korea
+AB  - The importance and necessity of artificial intelligence, particularly machine learning, has recently been emphasized. In fact, artificial intelligence, such as intelligent surveillance cameras and other security systems, is used to solve various problems or provide convenience, providing solutions to problems that humans traditionally had to manually deal with one at a time. Among them, information security is one of the domains where the use of artificial intelligence is especially needed because the frequency of occurrence and processing capacity of dangerous codes exceeds the capabilities of humans. Therefore, this study intends to examine the definition of artificial intelligence and machine learning, its execution method, process, learning algorithm, and cases of utilization in various domains, particularly the cases and contents of artificial intelligence technology used in the field of information security. Based on this, this study proposes a method to apply machine learning technology to the method of classifying and detecting malware that has rapidly increased in recent years. The proposed methodology converts software programs containing malicious codes into images and creates training data suitable for machine learning by preparing data and augmenting the dataset. The model trained using the images created in this manner is expected to be effective in classifying and detecting malware. © 2021 KSII.
+KW  - Artificial Intelligence
+KW  - Data Augmentation
+KW  - Machine Learning
+KW  - Malware detection
+KW  - Codes (symbols)
+KW  - Learning algorithms
+KW  - Machine learning
+KW  - Malware
+KW  - Data augmentation
+KW  - Intelligent surveillance
+KW  - Machine learning techniques
+KW  - Machine-learning
+KW  - Malware classifications
+KW  - Malware detection
+KW  - On-machines
+KW  - Process learning
+KW  - Processing capacities
+KW  - Surveillance cameras
+KW  - Security systems
+PB  - Korean Society for Internet Information
+SN  - 19767277 (ISSN)
+LA  - English
+J2  - KSII Trans. Internet Inf. Syst.
+M3  - Article
+DB  - Scopus
+N1  - EID: 2-s2.0-85123617701
+N1  - Export Date: 13 November 2026
+N1  - Cited By: 14
+N1  - Funding details: Institute of Information and Communications Technology Planning and Evaluation; Ministry of Science and ICT, South Korea, MSIT, (2019-0-00426, IITP-2021-0-01816)
+N1  - Funding text 1: This work was supported by the Institute of Information and Communications Technology Planning and Evaluation (IITP) funded by the Korean Government (MSIT) under Grant 2019-0-00426 (Development of active kill-switch and biomarker-based defense system for life-threatening IoT medical devices) and IITP-2021-0-01816 (A Research on Core Technology of Autonomous Twins for Metaverse).
+N1  - Correspondence Address: J. Song; Sejong University, Seoul, 209, Neungdong-ro, Gwangjin-gu, South Korea; email: jssong@sejong.ac.kr
+ER  -
+
+TY  - JOUR
+AU  - Du, Z.
+AU  - Chen, Y.
+TI  - Review on Testing and Evaluation of UAV's Autonomous Operational Ability
+ST  - 无人机自主作战能力试验评价技术综述
+PY  - 2021
+T2  - Aero Weaponry
+VL  - 28
+IS  - 6
+SP  - 58
+EP  - 65
+DO  - 10.12132/ISSN.1673-5048.2021.0083
+UR  - https://www.scopus.com/pages/publications/85151047961?origin=resultslist
+AD  - Chinese Flight Test Establishment, Xi'an, 710089, China
+AD  - Military Science Information Research Center, Military Academy of Sciences, Beijing, 100142, China
+AB  - In order to carry out the testing and evaluation of the autonomous operational ability of the intelligent UAV, this paper studies the urgency and category of testing and evaluation for UAV autonomous ability, then discusses the main policy, plan, technology of the United States, and examines the applicability of the current typical autonomic rating evaluation model in flight test deeply. It analyzes study contents of remodeling of the test and evaluation model, building of a high-intelligent confrontation test environment, establishment of the test and evaluation technology system, forming of the autonomy level standard, construction of the general model and tools, and artificial intelligence applying in various fields of test and evaluation. Suggestions on concern the plan of test and evaluation from the top level, strengthening the application of artificial intelligence technology, increasing the construction of general model and developing the virtual reality integration test are proposed to improve the autonomous technology's application speed and expand the operational scope of intelligent UAV. © Editorial Office of Aero Weaponry. All Rights Reserved.
+KW  - artificial intelligence
+KW  - autonomic rate
+KW  - autonomous operational ability
+KW  - military intelligence
+KW  - test and evaluation
+KW  - UAV
+KW  - virtual reality integration test
+PB  - Editorial Office of Aero Weaponry
+SN  - 16735048 (ISSN)
+LA  - Chinese
+J2  - Aero. Weapon.
+M3  - Article
+DB  - Scopus
+N1  - EID: 2-s2.0-85151047961
+N1  - Export Date: 13 November 2026
+N1  - Cited By: 8
+ER  -
+
+TY  - JOUR
+AU  - Taşçı, H.B.
+AU  - Gönen, S.
+AU  - Barışkan, M.A.
+AU  - Karacayılmaz, G.
+AU  - Alhan, B.
+AU  - Yılmaz, E.N.
+TI  - Password Attack Analysis Over Honeypot Using Machine Learning Password Attack Analysis
+PY  - 2021
+T2  - Turkish Journal of Mathematics and Computer Science
+VL  - 13
+IS  - 2
+SP  - 388
+EP  - 402
+DO  - 10.47000/tjmcs.971141
+UR  - https://www.scopus.com/pages/publications/85173537035?origin=resultslist
+AD  - Department of Computer Engineering, Istanbul Gelisim University, Istanbul, Turkey
+AD  - Department of Forensics Sciencies, Hacettepe University, Ankara, Turkey
+AD  - Department of Electrical Electronics Engineering, Gazi University, Ankara, Turkey
+AD  - Department of Information Technologies, Mingachevir State University, Mingachevir, Azerbaijan
+AB  - Developing information and technology has caused the digitization of data in all areas of our lives. While this digitization provides entirely new conveniences, speed, efficiency, and effectiveness in our current life, it also created a new environment, space, and ultimately a risk area for attackers. This new space is called cyberspace. There is a constant struggle between security experts and attackers in cyberspace. However, as in any environment, the attacker is always in an advantageous position. In this fight, the newest approach for security experts to catch attackers is to use technologies based on prediction and detection, such as artificial intelligence, machine learning, artificial neural networks. Only in this way will it be possible to fight tens of thousands of pests that appear every second. This study focuses on detecting password attack types (brute force attack, dictionary attack, and social engineering) on real systems using Cowrie Honeypot. The logs obtained during the said attacks were used in the machine learning algorithm, and subsequent similar attacks were classified with the help of artificial intelligence. Various machine learning algorithms such as Naive Bayes, Decision tree, Random Forest, and Support Vector Machine (SVM) have been used to classify these attacks. As a result of this research, it was determined that the password attacks carried out by the attacker were phishing attacks, dictionary attacks, or brute force attacks with high success rates. Determining the type of password attack will play a critical role in determining the measures to be taken by the target institution to close the vulnerabilities in which the attack can be carried out. It has been evaluated that the study will make significant contributions to cybersecurity and password attacks. © MatDer.
+KW  - Artificial intelligence
+KW  - cyber security
+KW  - honeypot
+KW  - password attacks
+KW  - social engineering
+PB  - Association of Mathematicians (MATDER)
+SN  - 21481830 (ISSN)
+LA  - English
+J2  - Turk. J. Math. Computer Sci.
+M3  - Article
+DB  - Scopus
+N1  - EID: 2-s2.0-85173537035
+N1  - Export Date: 13 November 2026
+N1  - Cited By: 4
+N1  - Correspondence Address: E.N. Yılmaz; Department of Electrical Electronics Engineering, Gazi University, Ankara, Turkey; email: enyilmaz@gazi.edu.tr
+ER  -
+
+TY  - JOUR
+AU  - Akin, P.
+AU  - Koç, T.
+TI  - Prediction of Human Development Index with Health Indicators Using Tree-Based Regression Models
+ST  - Ağaç Tabanlı Regresyon Modelleri Kullanılarak Sağlık Göstergeleri ile İnsani Gelişme Endeksinin Tahmini
+PY  - 2021
+T2  - Adiyaman University Journal of Science
+VL  - 11
+IS  - 2
+SP  - 410
+EP  - 420
+DO  - 10.37094/adyujsci.895084
+UR  - https://www.scopus.com/pages/publications/85159848637?origin=resultslist
+AD  - Çankırı Karatekin University, Faculty of Science, Department of Statistics, Çankırı, 18100, Turkey
+AB  - Machine learning is a field of artificial intelligence that allows computers to predict and model future events by making inferences from past information with mathematical and statistical operations. In this study, we used tree-based regression models, one of the machine learning methods, to determine and predict the effect of health indicators of 191 countries on the human development index (HDI) between 2014 and 2018 years. When tree-based regression models were compared according to model performance criteria, it was found that the best model was the gradient boosting model with the highest R2 = 0.9962 and the smallest RMSE = 0.0094. With the gradient boosting model, the three most important variables to HDI are; current health expenditure per capita, physicians and nurses, and midwives, respectively. By selecting the ten countries with the highest HDI values and Turkey, HDI values were estimated for 2018-2019 with a gradient boosting model. The countries for which HDI values are best predicted by the gradient boosting method are Netherlands, Sweden, Norway, Iceland, Denmark, Turkey, Ireland, Germany, Australia, and China. © 2021, Adiyaman University. All rights reserved.
+KW  - Gradient boosting method
+KW  - Health indicators
+KW  - Human development index
+KW  - Machine learning algorithms
+KW  - Tree-based regression model
+PB  - Adiyaman University
+SN  - 21471630 (ISSN)
+LA  - English
+J2  - Adiyaman.  Univ. J. Sci.
+M3  - Article
+DB  - Scopus
+N1  - EID: 2-s2.0-85159848637
+N1  - Export Date: 13 November 2026
+N1  - Cited By: 3
+N1  - Correspondence Address: T. Koç; Çankırı Karatekin University, Faculty of Science, Department of Statistics, Çankırı, 18100, Turkey; email: tubakoc@karatekin.edu.tr
+ER  -
+
+TY  - JOUR
+AU  - Chávez Valdivia, A.K.
+TI  - Redesigning the ownership of artworks: Artificial and robotic intelligence
+ST  - Rediseñando la titularidad de las obras: Inteligencia artificial y robótica
+PY  - 2021
+T2  - Revista Chilena de Derecho y Tecnologia
+VL  - 9
+IS  - 2
+SP  - 153
+EP  - 185
+DO  - 10.5354/0719-2584.2020.57674
+UR  - https://www.scopus.com/pages/publications/85099908970?origin=resultslist
+AD  - Universidad La Salle de Arequipa, Peru
+AB  - We dare to affirm there is no area of knowledge where robotic-artificial intelligence duo has not entered yet; and that currently one of the main questions revolves around the possibility of granting a specific legal personality to certain kind of robots and consequently the conferring of ownership over certain rights; in this sense, an unresolved question is who owns the artworks created by artificial intelligence. Beyond an “implied” ownership, the current state of creations makes it necessary to execute a serious analysis related to the varying possibilities still covered by a character of absolute negation or reasonable doubt. © 2020 Universidad de Chile. All rights reserved.
+KW  - Art
+KW  - Artificial intelligence
+KW  - Copyright
+KW  - Legal personality
+KW  - Robots
+PB  - Universidad de Chile
+SN  - 07192576 (ISSN)
+LA  - Spanish
+J2  - Rev. Chil. Derecho Tecnol.
+M3  - Review
+DB  - Scopus
+N1  - EID: 2-s2.0-85099908970
+N1  - Export Date: 13 November 2026
+N1  - Cited By: 7
+N1  - Correspondence Address: A.K. Chávez Valdivia; Universidad La Salle de Arequipa, Peru; email: achavez@ulasalle.edu.pe
+ER  -
+
+TY  - JOUR
+AU  - Paz, C.A.
+TI  - Legal challenges for artificial intelligence in Chile
+ST  - Desafíos legales de la inteligencia artificial en Chile
+PY  - 2021
+T2  - Revista Chilena de Derecho y Tecnologia
+VL  - 9
+IS  - 2
+SP  - 257
+EP  - 290
+DO  - 10.5354/0719-2584.2020.54489
+UR  - https://www.scopus.com/pages/publications/85099829624?origin=resultslist
+AD  - Chile
+AB  - Artificial intelligence is a technology that is revolutionizing the way society interacts, consumes, and expresses itself. From recommendation systems in search engines to predictive text in emails this technology has generated intense debate that has even faced ethical issues. Its undeniable impact on human life motivates a series of questions from a legal perspective. This article seeks to immerse itself in these questions and propose some solutions, from the same technology and understanding its basics features. © 2020 Universidad de Chile. All rights reserved.
+KW  - Artificial intelligence
+KW  - Chile
+KW  - Innovation
+KW  - Liability
+PB  - Universidad de Chile
+SN  - 07192576 (ISSN)
+LA  - Spanish
+J2  - Rev. Chil. Derecho Tecnol.
+M3  - Article
+DB  - Scopus
+N1  - EID: 2-s2.0-85099829624
+N1  - Export Date: 13 November 2026
+N1  - Cited By: 18
+N1  - Correspondence Address: C.A. Paz; Chile; email: carlosarayapaz@gmail.com
+ER  -
+
+TY  - JOUR
+AU  - Rahimunnisa, K.
+AU  - Atchaiya, M.
+AU  - Arunachalam, B.
+AU  - Divyaa, V.
+TI  - AI-based smart and intelligent wheelchair
+PY  - 2021
+T2  - Journal of Applied Research and Technology
+VL  - 18
+IS  - 6
+SP  - 362
+EP  - 367
+UR  - https://www.scopus.com/pages/publications/85100048532?origin=resultslist
+AD  - Department of Electronics and Communication Engineering, Easwari Engineering College, Chennai, Tamil Nadu, India
+AB  - The differently abled and/or old-aged people require assistance for their movement. Generally, such assistant providing tool is wheelchair. Normal wheelchairs are manually operated and heavy to move adding burden to the suffered. Hence, automated wheelchairs that are equipped with sensors and a data processing unit constitute a special class of wheeled mobile robots, termed as “smart wheelchairs” in general. In the existing system, the wheelchair movement that is controlled by joystick uses buttons to start and stop the wheel. This is difficult for the differently abled to press the required button with precision. Although there are smart wheelchairs with gesture control, it lacks accuracy in the calculation of the location. The proposed system uses artificial intelligence for its working and proves to be a unique combination of wheelchair and health monitoring system. The wheelchair can be accessed both in manual and automatic modes. In the manual mode, the wheel is controlled using joystick whereas in the automated mode, MPU6050 sensor and accelerometer is used to control the direction by gesture. SPO2 sensor attached to the wheelchair is used to collect the health parameters. Thus, enabling the self-dependency of the person. Further, deep learning analysis of the data from the sensors and the wheelchair usage pattern is compared with the dataset to determine the stress level. The signal from the sensors is monitored and the vitals data is updated in the ThingSpeak website via Bluetooth module serving as a digital health chart. © 2017 Universidad Nacional Autónoma de México, Instituto de Ciencias Aplicadas y Tecnología. This is an open access article under the CC BY-NC-ND license (http://creativecommons.org/licenses/by-nc-nd/4.0/).
+KW  - Artificial intelligence
+KW  - Deep learning analysis
+KW  - Digital health chart
+KW  - Gesture recognition
+KW  - Health monitoring
+KW  - Self-dependency
+KW  - Smart wheelchair
+KW  - ThingSpeak
+PB  - Universidad Nacional Autonoma de Mexico
+SN  - 16656423 (ISSN)
+LA  - English
+J2  - J. Appl. Res. Technol.
+M3  - Article
+DB  - Scopus
+N1  - EID: 2-s2.0-85100048532
+N1  - Export Date: 13 November 2026
+N1  - Cited By: 24
+N1  - Funding details: Department of Electronics and Communication Engineering; Easwari Engineering College
+N1  - Funding text 1: Authors would like to acknowledge the Department of Electronics and Communication Engineering, Easwari Engineering College, for providing the necessary facilities to complete this work.
+N1  - Correspondence Address: V. Divyaa; Department of Electronics and Communication Engineering, Easwari Engineering College, Chennai, Tamil Nadu, India; email: divyaavinkal@gmail.com
+ER  -
+
+TY  - JOUR
+AU  - Alnaqbi, A.M.A.
+AU  - Yassin, A.M.
+TI  - Current Status, Challenges and Strategies of Artificial Intelligence and E-learning the UAE Military Education System
+PY  - 2021
+T2  - International Journal of Sustainable Construction Engineering and Technology
+VL  - 12
+IS  - 3
+SP  - 352
+EP  - 361
+DO  - 10.30880/ijscet.2021.12.03.034
+UR  - https://www.scopus.com/pages/publications/85127380664?origin=resultslist
+AD  - Faculty of Technology Management and Business, Universiti Tun Hussein Onn Malaysia, Batu Pahat, Johor, Parit Raja, Malaysia
+AB  - Recently, UAE has adopted Artificial Intelligence (AI) and e-learning system in several fields including education. Together with the institutions running on conventional educational system, military colleges have also embrassed this new technology. This study assessed the current status of adoption, challenges and strategies of using AI based e-learning system in the UAE military based colleges. The study was carried out based on the perception of the teachers and students of Joint Command and Staff College (JCSC). A set of the questions was presented to the 50 teachers and 157 students for highlighting the level of agreement for each question. The questions were devided into three sections as level of adoption, challenges, and strategies in using AI based e-learning education system. The study found that for current status, AI and e-learning have got siginificant popularity in the education system due to high level of flexibility. While the challenges, the lack of human relations between teacher and student is reported as the major challenge faced in adoption of AI based e-learning system. Finally, for the strategies, the respondents indicated that the UAE is trying to develop plans and alternatives to address the discrepancy between traditional teaching and artificial intelligence methods adapted in the military college. This study provides a valuable source of information for devicing strategies to promote the uses of these modern tools and also motivate the students to get the maximum benefits of AI and e-learning technologies. © Universiti Tun Hussein Onn Malaysia Publisher’s Office.
+KW  - Challenges and strategy of artificial intelligence
+KW  - e-learning
+KW  - military colleges
+KW  - UAE
+PB  - Penerbit UTHM
+SN  - 21803242 (ISSN)
+LA  - English
+J2  - Int. J. Sustain. Constr. Eng. Technol.
+M3  - Article
+DB  - Scopus
+N1  - EID: 2-s2.0-85127380664
+N1  - Export Date: 13 November 2026
+N1  - Cited By: 10
+N1  - Correspondence Address: A.M. Yassin; Faculty of Technology Management and Business, Universiti Tun Hussein Onn Malaysia, Parit Raja, Batu Pahat, Johor, Malaysia; email: azlina@uthm.edu.my
+ER  -
+
+TY  - JOUR
+AU  - Öztürk, F.
+AU  - Özel, N.
+TI  - Artificial Intelligence and Libraries
+ST  - Yapay Zekâ ve Kütüphaneler
+PY  - 2021
+T2  - Bilgi Dunyasi
+VL  - 22
+IS  - 2
+SP  - 351
+EP  - 386
+DO  - 10.15612/BD.2021.648
+UR  - https://www.scopus.com/pages/publications/85122990865?origin=resultslist
+AD  - Turkey Ministry of Culture and Tourism, General Directorate of Libraries and Publications, Turkey
+AD  - Ankara University, Faculty of Languages History and Geography, Department of Information and Record Management, Turkey
+AB  - Innovations and changes in Information and Communication Technologies (ICT) affect almost every sector, accelerate the fields and increase the quality of products and services. Especially the constantly developing software and web technologies provide the emergence of innovative ideas and inventions and open new horizons. Artificial Intelligence (AI), one of the technologies that has developed since the middle of the 20th century and is the focal point in today’s world, has a structure that can realize the dream of intelligent beings with thinking and reasoning functions, which human beings have dreamed of since the beginning of history. This technology, which is thought to bring about great transformations in almost every field, has the potential to fundamentally change libraries, which are information centers, in terms of both service understanding and institutional structure. In this study, AI implementations in the field of AI and libraries were examined based on the literature; the perceptions, awareness and expectations of university librarians about AI technology and implementations was tried to be determined. For this purpose, a questionnaire consisting of 18 questions was applied to all librarians (160 people) working in university libraries in Ankara, and the research data were obtained from 110 librarians who volunteered to participate in the study. These data were analyzed through SPSS program. In this study, where the descriptive method was used, it was found that the level of knowledge and skills of librarians about artificial intelligence technologies and applications was low; and it was determined that there are training needs to develop them. It is supposed that this study will provide opportunities by giving information about new technologies that can be used in libraries; raise awareness about AI and give ideas and contribute to librarians and administrators while planning the training to be held in libraries. © 2021 University and Research Librarians Association (UNAK). All rights reserved.
+KW  - Artificial intelligence
+KW  - Big data
+KW  - Expert systems
+KW  - Intelligent agents
+KW  - Natural language processing
+KW  - Pattern recognition
+KW  - Robotics
+PB  - University and Research Librarians Association (UNAK)
+SN  - 13023217 (ISSN)
+LA  - Turkish
+J2  - Bilgi Dunyasi
+M3  - Article
+DB  - Scopus
+N1  - EID: 2-s2.0-85122990865
+N1  - Export Date: 13 November 2026
+N1  - Cited By: 9
+N1  - Correspondence Address: F. Öztürk; Turkey Ministry of Culture and Tourism, General Directorate of Libraries and Publications, Turkey; email: ferhat.ozturk@ktb.gov.tr
+ER  -
+

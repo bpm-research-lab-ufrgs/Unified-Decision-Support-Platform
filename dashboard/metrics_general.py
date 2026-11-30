@@ -5,15 +5,22 @@ import plotly.express as px
 from typing import Callable, Any, Optional, List, Union
 from utils.exports import _download_button, safe_run
 from core.ingestion import normalize_columns, TARGET_COLUMNS
-from features.gender import split_authors_string
+from utils.author_utils import split_authors_string
 
-@safe_run
-def display_header_data(df: pd.DataFrame):
-    parsed = df["Author"].apply(lambda x: split_authors_string(str(x)) if pd.notna(x) else [])
+
+@st.cache_data(max_entries=10, show_spinner=False)
+def _count_unique_authors(author_series: pd.Series) -> int:
+    parsed = author_series.apply(lambda x: split_authors_string(str(x)) if pd.notna(x) else [])
     exploded = parsed.explode().dropna().astype(str).str.strip()
     invalid_tokens = {'', 'nan', '<na>', 'none', 'null', 'n/a', 'unknown', 'et al', 'et al.', 'anonymous'}
     valid_authors = exploded[~exploded.str.lower().isin(invalid_tokens) & (exploded.str.len() >= 2)].unique()
-    num_authors = len(valid_authors)
+    return len(valid_authors)
+
+
+@safe_run
+def display_header_data(df: pd.DataFrame, num_authors: Optional[int] = None):
+    if num_authors is None:
+        num_authors = _count_unique_authors(df["Author"]) if "Author" in df.columns else 0
     total_citations = df["Times Cited"].sum(skipna=True)
     avg_citations = df["Times Cited"].mean(skipna=True)
 
@@ -22,6 +29,7 @@ def display_header_data(df: pd.DataFrame):
     col2.metric("Total Citations", int(total_citations))
     col3.metric("Average Citations", round(avg_citations, 2))
 
+@st.fragment
 @safe_run
 def display_most_cited_per_year_graph(df: pd.DataFrame, min_cit: Optional[int] = None):
     if df.empty:
@@ -162,6 +170,7 @@ def display_most_cited_per_year_graph(df: pd.DataFrame, min_cit: Optional[int] =
         )
 
 
+@st.fragment
 @safe_run
 def display_authors_with_more_citations(df_results: pd.DataFrame, df: pd.DataFrame):
     max_author_cit = 0
@@ -243,6 +252,36 @@ def display_authors_with_more_citations(df_results: pd.DataFrame, df: pd.DataFra
     st.plotly_chart(fig, width="stretch")
     st.dataframe(year_df, width="stretch", height=180)
 
+@st.cache_data(max_entries=10, show_spinner=False)
+def _compute_missing_data_summary(df: pd.DataFrame) -> tuple:
+    total_articles = len(df)
+    df_norm = normalize_columns(df.copy())
+
+    missing_counts = df_norm.isna().sum()
+    for col in df_norm.columns:
+        if df_norm[col].dtype == object:
+            empty_str_count = int(df_norm[col].astype(str).str.strip().eq("").sum())
+            missing_counts[col] += empty_str_count
+
+    missing_df = pd.DataFrame({
+        "Column": missing_counts.index,
+        "Missing Count": missing_counts.values,
+        "Missing Percentage": (missing_counts.values / total_articles) * 100
+    }).sort_values(by="Missing Percentage", ascending=False)
+
+    schema_mask = missing_df["Column"].isin(TARGET_COLUMNS)
+    main_missing = missing_df[schema_mask & (missing_df["Missing Count"] < total_articles)].sort_values(
+        by=["Missing Percentage", "Column"], ascending=[False, True]
+    )
+    omitted_schema_missing = missing_df[schema_mask & (missing_df["Missing Count"] == total_articles)].sort_values(
+        by="Column", ascending=True
+    )
+    additional_missing = missing_df[(~schema_mask) & (missing_df["Missing Count"] > 0)].sort_values(
+        by=["Missing Percentage", "Column"], ascending=[False, True]
+    )
+    return df_norm, main_missing, omitted_schema_missing, additional_missing
+
+
 @safe_run
 def display_error_info(df: pd.DataFrame, key_prefix: str = "err_info", is_core_screen: bool = False, is_sidebar: bool = False):
     st.markdown("<h3 style='font-size: 19px; font-weight: 700; color: #1E293B; margin-top: 15px;'><i class='bi bi-exclamation-triangle-fill' style='color: #697aa2;'></i> Error Information (Missing Data Diagnostics)</h3>", unsafe_allow_html=True)
@@ -253,36 +292,7 @@ def display_error_info(df: pd.DataFrame, key_prefix: str = "err_info", is_core_s
         st.info("No data available.")
         return
 
-    # 1. Normalize columns first so raw synonymous fields merge
-    df_norm = normalize_columns(df.copy())
-
-    # 2. Calculate missing counts
-    missing_counts = df_norm.isna().sum()
-    for col in df_norm.columns:
-        empty_str_count = df_norm[col].apply(lambda x: isinstance(x, str) and x.strip() == '').sum()
-        missing_counts[col] += empty_str_count
-
-    missing_df = pd.DataFrame({
-        "Column": missing_counts.index,
-        "Missing Count": missing_counts.values,
-        "Missing Percentage": (missing_counts.values / total_articles) * 100
-    }).sort_values(by="Missing Percentage", ascending=False)
-
-    # 3. Categorize into Main Schema Columns vs Additional Columns
-    schema_mask = missing_df["Column"].isin(TARGET_COLUMNS)
-
-    # Main schema columns to display:
-    # Include all schema fields where missing count is less than total (e.g. 0 missing like Title, Times Cited, or partially missing).
-    # When missing count equals total (100% unpopulated), omit from main table and chart, and mention in the additional section below.
-    main_missing = missing_df[schema_mask & (missing_df["Missing Count"] < total_articles)].sort_values(
-        by=["Missing Percentage", "Column"], ascending=[False, True]
-    )
-    omitted_schema_missing = missing_df[schema_mask & (missing_df["Missing Count"] == total_articles)].sort_values(
-        by="Column", ascending=True
-    )
-    additional_missing = missing_df[(~schema_mask) & (missing_df["Missing Count"] > 0)].sort_values(
-        by=["Missing Percentage", "Column"], ascending=[False, True]
-    )
+    df_norm, main_missing, omitted_schema_missing, additional_missing = _compute_missing_data_summary(df)
 
     if main_missing.empty and omitted_schema_missing.empty and additional_missing.empty:
         st.info("No data available.")
@@ -333,11 +343,13 @@ def display_error_info(df: pd.DataFrame, key_prefix: str = "err_info", is_core_s
 
         if is_sidebar:
             # In sidebar mode: Avoid 2 squished columns; use compact tabbed view
-            t_chart, t_table = st.tabs(["📊 Missing % Chart", "📋 Data Breakdown"])
-            with t_chart:
-                render_chart()
-            with t_table:
-                render_table()
+            t_chart, t_table = st.tabs(["📊 Missing % Chart", "📋 Data Breakdown"], on_change="rerun")
+            if t_chart.open:
+                with t_chart:
+                    render_chart()
+            if t_table.open:
+                with t_table:
+                    render_table()
         else:
             # Fullscreen / main area: spacious 2-column view
             col_chart, col_table = st.columns([1, 1], gap="medium")
@@ -351,57 +363,63 @@ def display_error_info(df: pd.DataFrame, key_prefix: str = "err_info", is_core_s
     has_additional = not additional_missing.empty
 
     if has_omitted_schema or has_additional:
-        with st.expander("Additional Dataset Columns Diagnostics (Non-Schema)", expanded=False):
-            if has_omitted_schema:
-                omitted_cols_names = omitted_schema_missing["Column"].tolist()
-                st.markdown(
-                    f"<div style='background-color: #F8FAFC; border-left: 4px solid #697aa2; padding: 10px 14px; border-radius: 4px; margin-bottom: 12px; font-size: 13px; color: #334155;'>"
-                    f"<strong><i class='bi bi-info-circle-fill' style='color: #697aa2;'></i> Omitted 100% Missing Schema Fields:</strong><br>"
-                    f"<span style='color: #64748B;'>The following <b>{len(omitted_cols_names)} schema fields</b> have 0 populated records in the current dataset (count of missing equals total articles). They are omitted from the main breakdown above and can be populated via <b>Data Enrichment</b>:</span><br>"
-                    f"<div style='margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px;'>"
-                    + "".join([f"<span style='background: #E2E8F0; color: #334155; padding: 2px 7px; border-radius: 4px; font-size: 11.5px; font-family: monospace;'>{c}</span>" for c in omitted_cols_names])
-                    + "</div></div>",
-                    unsafe_allow_html=True
-                )
-                with st.expander(f"View Omitted 100% Missing Schema Fields Table ({len(omitted_schema_missing)} fields)", expanded=False):
+        exp_add = st.expander("Additional Dataset Columns Diagnostics (Non-Schema)", expanded=False, on_change="rerun")
+        if exp_add.open:
+            with exp_add:
+                if has_omitted_schema:
+                    omitted_cols_names = omitted_schema_missing["Column"].tolist()
+                    st.markdown(
+                        f"<div style='background-color: #F8FAFC; border-left: 4px solid #697aa2; padding: 10px 14px; border-radius: 4px; margin-bottom: 12px; font-size: 13px; color: #334155;'>"
+                        f"<strong><i class='bi bi-info-circle-fill' style='color: #697aa2;'></i> Omitted 100% Missing Schema Fields:</strong><br>"
+                        f"<span style='color: #64748B;'>The following <b>{len(omitted_cols_names)} schema fields</b> have 0 populated records in the current dataset (count of missing equals total articles). They are omitted from the main breakdown above and can be populated via <b>Data Enrichment</b>:</span><br>"
+                        f"<div style='margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px;'>"
+                        + "".join([f"<span style='background: #E2E8F0; color: #334155; padding: 2px 7px; border-radius: 4px; font-size: 11.5px; font-family: monospace;'>{c}</span>" for c in omitted_cols_names])
+                        + "</div></div>",
+                        unsafe_allow_html=True
+                    )
+                    exp_omitted = st.expander(f"View Omitted 100% Missing Schema Fields Table ({len(omitted_schema_missing)} fields)", expanded=False, on_change="rerun")
+                    if exp_omitted.open:
+                        with exp_omitted:
+                            st.dataframe(
+                                omitted_schema_missing.style.format({"Missing Percentage": "{:.2f}%"}),
+                                width="stretch",
+                                hide_index=True,
+                                height=min(220, max(120, len(omitted_schema_missing) * 35 + 38))
+                            )
+
+                if has_additional:
+                    st.caption("Secondary Raw Columns Present in File (Outside Core Schema):")
                     st.dataframe(
-                        omitted_schema_missing.style.format({"Missing Percentage": "{:.2f}%"}),
+                        additional_missing.style.format({"Missing Percentage": "{:.2f}%"}),
                         width="stretch",
                         hide_index=True,
-                        height=min(220, max(120, len(omitted_schema_missing) * 35 + 38))
+                        height=min(220, max(120, len(additional_missing) * 35 + 38))
                     )
-
-            if has_additional:
-                st.caption("Secondary Raw Columns Present in File (Outside Core Schema):")
-                st.dataframe(
-                    additional_missing.style.format({"Missing Percentage": "{:.2f}%"}),
-                    width="stretch",
-                    hide_index=True,
-                    height=min(220, max(120, len(additional_missing) * 35 + 38))
-                )
 
     # Incomplete records inspection (only columns with actual missing records)
     inspectable_main = main_missing[main_missing["Missing Count"] > 0]
     active_missing = inspectable_main if not inspectable_main.empty else (additional_missing if not additional_missing.empty else omitted_schema_missing)
     if not active_missing.empty:
-        with st.expander("Inspect & Download Records Missing Specific Fields", expanded=False):
-            col_to_check = st.selectbox(
-                "Select column to inspect:", 
-                active_missing["Column"].tolist(),
-                key=f"{key_prefix}_col_select"
-            )
-
-            if col_to_check:
-                is_nan = df_norm[col_to_check].isna()
-                is_empty = df_norm[col_to_check].apply(lambda x: isinstance(x, str) and x.strip() == '') if df_norm[col_to_check].dtype == object else False
-                incomplete_records = df_norm[is_nan | is_empty]
-                
-                st.warning(f"Found **{len(incomplete_records)}** records missing **{col_to_check}**.")
-                from utils.formatters import sanitize_df_for_streamlit
-                st.dataframe(sanitize_df_for_streamlit(incomplete_records.head(5)), width="stretch", height=180)
-                
-                _download_button(
-                    incomplete_records, 
-                    f"Download Records Missing {col_to_check}", 
-                    f"missing_{col_to_check.lower().replace(' ', '_')}.csv"
+        exp_inspect = st.expander("Inspect & Download Records Missing Specific Fields", expanded=False, on_change="rerun")
+        if exp_inspect.open:
+            with exp_inspect:
+                col_to_check = st.selectbox(
+                    "Select column to inspect:", 
+                    active_missing["Column"].tolist(),
+                    key=f"{key_prefix}_col_select"
                 )
+
+                if col_to_check:
+                    is_nan = df_norm[col_to_check].isna()
+                    is_empty = df_norm[col_to_check].astype(str).str.strip().eq("") if df_norm[col_to_check].dtype == object else False
+                    incomplete_records = df_norm[is_nan | is_empty]
+                    
+                    st.warning(f"Found **{len(incomplete_records)}** records missing **{col_to_check}**.")
+                    from utils.formatters import sanitize_df_for_streamlit
+                    st.dataframe(sanitize_df_for_streamlit(incomplete_records.head(5)), width="stretch", height=180)
+                    
+                    _download_button(
+                        incomplete_records, 
+                        f"Download Records Missing {col_to_check}", 
+                        f"missing_{col_to_check.lower().replace(' ', '_')}.csv"
+                    )

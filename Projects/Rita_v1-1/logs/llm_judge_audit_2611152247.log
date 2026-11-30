@@ -1,0 +1,37 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — LLM-AS-A-JUDGE QUALITATIVE RUBRIC & WORD INTRUSION AUDIT
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : MOD-04C-LLM-JUDGE-AUDIT
+  Active Project        : Rita_v1-1 (Projects/Rita_v1-1/)
+  Timestamp (ISO-8601)  : 2026-11-15 22:47:09
+  Wall-Clock Latency    : 6.47 seconds (6.475 s)
+  Corpus Transformation : 7 in -> 7 out (Delta: +0 records)
+  Global Focus Mode     : Inactive (Full Dataset)
+  No-Author Filter      : Active (Hidden: 5 no-author records)
+  Git Commit Hash       : f16fb36
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB total (1.1 GB avail)
+  Core Dependencies     : pandas==2.2.2, numpy==2.0.1, streamlit==1.64.0, scikit-learn==1.7.1, bertopic==0.17.4, sentence-transformers==5.7.0
+  Deterministic Model   : all-MiniLM-L6-v2 (384-dim dense semantic embeddings)
+  Labeler Provider      : Gemini
+  Judge Provider        : Groq (LLaMA 3)
+  Cross-Provider Blind Mode: True
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  Labeler Provider                : Gemini
+  Audit Judge Provider            : Groq (LLaMA 3)
+  Rubric Dimensions               : Intra-Topic Cohesion, Label Fidelity, Taxonomic Distinctiveness, Boundary Purity (1-5 Likert)
+  Word Intrusion Seed             : random_state = 42 (5 native high-weight + 1 orthogonal intruder)
+----------------------------------------------------------------------------------------
+[3. PER-TOPIC QUALITATIVE & WORD INTRUSION RESULTS]
+  Topic 00 (Natural Language Processing): Coh=4.0, Fid=3.0, Dist=5.0, Bnd=3.0 | Mean=3.75 | Intruder=agents vs Exp=agents (PASS)
+  Topic 01 (Cloud Computing Performance): Coh=5.0, Fid=5.0, Dist=5.0, Bnd=2.0 | Mean=4.25 | Intruder=agents vs Exp=agents (PASS)
+  Topic 02 (Multiagent Systems): Coh=5.0, Fid=5.0, Dist=5.0, Bnd=2.0 | Mean=4.25 | Intruder=process vs Exp=process (PASS)
+  Topic 03 (Network Security): Coh=3.0, Fid=3.0, Dist=4.0, Bnd=2.0 | Mean=3.00 | Intruder=process vs Exp=process (PASS)
+  Topic 04 (Computer Vision): Coh=5.0, Fid=5.0, Dist=5.0, Bnd=3.0 | Mean=4.50 | Intruder=agents vs Exp=agents (PASS)
+  Topic 05 (Unsupervised Clustering): Coh=5.0, Fid=5.0, Dist=5.0, Bnd=4.0 | Mean=4.75 | Intruder=security vs Exp=security (PASS)
+  Topic 06 (Financial Forecasting): Coh=4.0, Fid=4.0, Dist=4.0, Bnd=3.0 | Mean=3.75 | Intruder=agents vs Exp=agents (PASS)
+========================================================================================
+END OF AUDIT LOG [MOD-04C-LLM-JUDGE-AUDIT] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

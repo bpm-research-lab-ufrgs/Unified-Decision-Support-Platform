@@ -1,0 +1,73 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — DESCRIPTIVE SCIENTOMETRIC PERFORMANCE & IMPACT LAWS
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : MOD-09-BIBLIOMETRIC-KPIS
+  Active Project        : Rita_v1-1 (Projects/Rita_v1-1/)
+  Timestamp (ISO-8601)  : 2026-11-28 11:15:36
+  Corpus Transformation : 478 in -> 478 out (Delta: +0 records)
+  Global Focus Mode     : Inactive (Full Dataset)
+  No-Author Filter      : Active (Default)
+  Git Commit Hash       : 38bd92f
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB total (1.0 GB avail)
+  Core Dependencies     : pandas==2.2.2, numpy==2.0.1, streamlit==1.64.0, scikit-learn==1.7.1, bertopic==0.17.4, sentence-transformers==5.7.0
+  Deterministic Model   : all-MiniLM-L6-v2 (384-dim dense semantic embeddings)
+  Publication Span      : 2004 - 2026
+  Unique Disambiguated Authors: 1,272 authors
+  Total Corpus Citations: 1,316 (Mean: 2.75, Median: 1.0, Max: 81)
+  Global Corpus Indices : h-index = 17 | g-index = 26
+  Gini Concentration Index: G_authors = 0.7679 | G_articles = 0.7847
+  Lotka Productivity Law (MLE): alpha_MLE = 3.18 +/- 0.08 (D_KS = 0.0038, singletons = 85.1%)
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  Hirsch h-index Estimator        : h = max{i : c_(i) >= i} (Hirsch, 2005)
+  Egghe g-index Estimator         : g = max{i : sum_{k<=i} c_(k) >= i^2} (Egghe, 2006)
+  Lorenz-Gini Concentration       : G = (n + 1 - 2 * sum(cum_c) / tot_c) / n
+  Lotka Power-Law Estimator       : Discrete MLE P(X=k) = k^(-alpha) / zeta(alpha, 1) (Clauset et al., 2009)
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  3.1. Macroscopic Scientometric Impact Summary:
+    - Total Evaluated Publications (N)      :      478
+    - Unique Authors Identified             :    1,272
+    - Total Cumulative Citations            :    1,316
+    - Mean / Median Citations per Article   :     2.75 / 1.0
+    - Global Corpus h-index / g-index       : h = 17   / g = 26  
+    - Author Citation Gini Coefficient      :   0.7679
+    - Article Citation Gini Coefficient     :   0.7847
+    - Lotka Productivity Fit (Discrete MLE) : alpha_MLE = 3.18 +/- 0.08 (D_KS = 0.0038, singletons = 85.1%)
+
+  3.2. Top-10 Authors by Scientometric Impact (Sorted by Total Citations):
+  Rank | Author                           | Articles |  Citations |  Avg Cit | h-index | g-index
+  --------------------------------------------------------------------------------------------
+     1 | Aldo von Wangenheim              |        4 |         87 |    21.75 |       2 |       2
+     2 | Karla Aparecida Justen           |        1 |         81 |    81.00 |       1 |       1
+     3 | Thiago Rateke                    |        1 |         81 |    81.00 |       1 |       1
+     4 | Ivan Torres Pisa                 |        3 |         76 |    25.33 |       2 |       3
+     5 | Frederico Molina Cohrs           |        1 |         71 |    71.00 |       1 |       1
+     6 | Heimar de Fátima Marín           |        1 |         71 |    71.00 |       1 |       1
+     7 | Josceli Maria Tenório            |        1 |         71 |    71.00 |       1 |       1
+     8 | Vera Lúcia Sdepanian             |        1 |         71 |    71.00 |       1 |       1
+     9 | Ana Carolina Lorena              |        2 |         62 |    31.00 |       2 |       2
+    10 | André C. P. L. F. de Carvalho    |        2 |         62 |    31.00 |       2 |       2
+----------------------------------------------------------------------------------------
+[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]
+  Top-15 Most Cited Landmark Publications in Corpus:
+  [01] Citations:     81 | Year: 2019.0 | DOI: 10.22456/2175-2745.91522 | "Road Surface Classification with Images Captured From Low-cost"
+  [02] Citations:     71 | Year: 2011.0 | DOI: 10.22456/2175-2745.12119 | "Desenvolvimento e Avaliação de um Protocolo Eletrônico para At"
+  [03] Citations:     59 | Year: 2007.0 | DOI: 10.22456/2175-2745.5690  | "Uma Introdução às Support Vector Machines"
+  [04] Citations:     51 | Year: 2008.0 | DOI: 10.22456/2175-2745.7015  | "On the Development and Evaluation of a Brazilian Portuguese Di"
+  [05] Citations:     38 | Year: 2004.0 | DOI: 10.22456/2175-2745.5961  | "An Introduction to Light Interaction with Human Skin"
+  [06] Citations:     37 | Year: 2018.0 | DOI: 10.22456/2175-2745.77994 | "Virtual Reality as a Support Tool for the Treatment of People "
+  [07] Citations:     29 | Year: 2018.0 | DOI: 10.22456/2175-2745.80702 | "Extreme Learning Machine combined with a Differential Evolutio"
+  [08] Citations:     27 | Year: 2016.0 | DOI: 10.22456/2175-2745.64431 | "Computação na Educação Básica no Brasil: o Estado da Arte"
+  [09] Citations:     26 | Year: 2010.0 | DOI: 10.22456/2175-2745.11477 | "Tutorial: Introdução à Visão Computacional usando OpenCV"
+  [10] Citations:     24 | Year: 2011.0 | DOI: 10.22456/2175-2745.17679 | "Planejamento de um Serious Games Voltado para Saúde Bucal em B"
+  [11] Citations:     24 | Year: 2007.0 | DOI: 10.22456/2175-2745.5696  | "Um Olhar Sociotécnico sobre a Engenharia de Software"
+  [12] Citations:     22 | Year: 2008.0 | DOI: 10.22456/2175-2745.6014  | "Steganography and Steganalysis in Digital Multimedia: Hype or "
+  [13] Citations:     19 | Year: 2018.0 | DOI: 10.22456/2175-2745.74030 | "Sleep Stages Classification Using Spectral Based Statistical M"
+  [14] Citations:     19 | Year: 2004.0 | DOI: 10.22456/2175-2745.5962  | "A Gentle Introduction to Predictive Filters"
+  [15] Citations:     19 | Year: 2020.0 | DOI: 10.22456/2175-2745.10434 | "Creating Digital Musical Instruments with libmosaic-sound and "
+========================================================================================
+END OF AUDIT LOG [MOD-09-BIBLIOMETRIC-KPIS] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

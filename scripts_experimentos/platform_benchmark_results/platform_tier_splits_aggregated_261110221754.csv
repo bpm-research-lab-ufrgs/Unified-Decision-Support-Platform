@@ -1,0 +1,2 @@
+mode,batch_id,records,mean_duration_sec,mean_phase0_sec,p0_pct,mean_tier1_sec,t1_pct,mean_tier2_sec,t2_pct,mean_tier3_sec,t3_pct,mean_tier4_sec,t4_pct,mean_tier5_sec,t5_pct,mean_post_sec,post_pct
+asano_parity,1,100,59.21,31.91,53.9,6.31,10.7,11.14,18.8,6.87,11.6,1.81,3.1,0.0,0.0,0.09,0.1

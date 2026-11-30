@@ -1,0 +1,3 @@
+mode,fields_count,batch_id,batch_size,is_full_corpus,run_id,slice_file,duration_sec,throughput_rec_sec,throughput_rec_hour,doi_count,doi_coverage_pct,enriched_count,hit_rate_pct
+asano_parity,9,1,100,False,1,batch_01_100_run_01.csv,295.635,0.338,1217.7,86,86.0,99,99.0
+full_fields,25,1,100,False,1,batch_01_100_run_01.csv,152.575,0.655,2359.5,86,86.0,99,99.0

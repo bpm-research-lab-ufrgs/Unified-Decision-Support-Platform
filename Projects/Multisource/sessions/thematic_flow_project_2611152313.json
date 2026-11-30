@@ -1,0 +1,6366 @@
+{
+  "nodes": [
+    {
+      "id": "E1_T1",
+      "global_idx": 0,
+      "era_idx": 0,
+      "era_name": "1828-2023",
+      "topic_idx": 0,
+      "words": [
+        "learning",
+        "machine",
+        "machine learning",
+        "deep",
+        "deep learning",
+        "neural",
+        "model",
+        "algorithms",
+        "networks",
+        "diagnosis",
+        "network",
+        "models",
+        "image",
+        "neural networks",
+        "neural network",
+        "prediction",
+        "human",
+        "cognitive",
+        "psychology",
+        "methods",
+        "applications",
+        "mathematics",
+        "used",
+        "systems",
+        "field"
+      ],
+      "weighted_words": [
+        [
+          "learning",
+          1.0
+        ],
+        [
+          "machine",
+          0.6074
+        ],
+        [
+          "machine learning",
+          0.5717
+        ],
+        [
+          "deep",
+          0.4177
+        ],
+        [
+          "deep learning",
+          0.3768
+        ],
+        [
+          "neural",
+          0.3135
+        ],
+        [
+          "model",
+          0.198
+        ],
+        [
+          "algorithms",
+          0.1832
+        ],
+        [
+          "networks",
+          0.1778
+        ],
+        [
+          "diagnosis",
+          0.1754
+        ],
+        [
+          "network",
+          0.174
+        ],
+        [
+          "models",
+          0.173
+        ],
+        [
+          "image",
+          0.1696
+        ],
+        [
+          "neural networks",
+          0.1588
+        ],
+        [
+          "neural network",
+          0.1544
+        ],
+        [
+          "prediction",
+          0.1496
+        ],
+        [
+          "human",
+          0.148
+        ],
+        [
+          "cognitive",
+          0.1473
+        ],
+        [
+          "psychology",
+          0.1408
+        ],
+        [
+          "methods",
+          0.1403
+        ],
+        [
+          "applications",
+          0.1391
+        ],
+        [
+          "mathematics",
+          0.1369
+        ],
+        [
+          "used",
+          0.1365
+        ],
+        [
+          "systems",
+          0.1294
+        ],
+        [
+          "field",
+          0.1284
+        ]
+      ],
+      "medoid_titles": [
+        "Applied machine learning and artificial intelligence in rheumatology",
+        "CORR Synthesis: When Should the Orthopaedic Surgeon Use Artificial Intelligence, Machine Learning, and Deep Learning?",
+        "A Review of Recent Deep Learning Approaches in Human-Centered Machine Learning"
+      ],
+      "vol": 987,
+      "default_label": "1828-2023: T1"
+    },
+    {
+      "id": "E1_T2",
+      "global_idx": 1,
+      "era_idx": 0,
+      "era_name": "1828-2023",
+      "topic_idx": 1,
+      "words": [
+        "engineering",
+        "science",
+        "technology",
+        "management",
+        "materials",
+        "energy",
+        "computer",
+        "environmental",
+        "ethics",
+        "science engineering",
+        "systems",
+        "computer science",
+        "business",
+        "mathematics",
+        "mechanical",
+        "development",
+        "research",
+        "engineering ethics",
+        "system",
+        "physics",
+        "design",
+        "mechanical engineering",
+        "sustainable",
+        "electrical",
+        "biology"
+      ],
+      "weighted_words": [
+        [
+          "engineering",
+          1.0
+        ],
+        [
+          "science",
+          0.357
+        ],
+        [
+          "technology",
+          0.3451
+        ],
+        [
+          "management",
+          0.3054
+        ],
+        [
+          "materials",
+          0.2657
+        ],
+        [
+          "energy",
+          0.2485
+        ],
+        [
+          "computer",
+          0.2273
+        ],
+        [
+          "environmental",
+          0.2106
+        ],
+        [
+          "ethics",
+          0.1994
+        ],
+        [
+          "science engineering",
+          0.1828
+        ],
+        [
+          "systems",
+          0.1822
+        ],
+        [
+          "computer science",
+          0.1819
+        ],
+        [
+          "business",
+          0.1533
+        ],
+        [
+          "mathematics",
+          0.1533
+        ],
+        [
+          "mechanical",
+          0.1512
+        ],
+        [
+          "development",
+          0.1511
+        ],
+        [
+          "research",
+          0.1436
+        ],
+        [
+          "engineering ethics",
+          0.1355
+        ],
+        [
+          "system",
+          0.1353
+        ],
+        [
+          "physics",
+          0.1343
+        ],
+        [
+          "design",
+          0.1341
+        ],
+        [
+          "mechanical engineering",
+          0.1336
+        ],
+        [
+          "sustainable",
+          0.1176
+        ],
+        [
+          "electrical",
+          0.1148
+        ],
+        [
+          "biology",
+          0.1136
+        ]
+      ],
+      "medoid_titles": [
+        "Applied Science and Engineering Laboratories: A Comprehensive Research, Information, and Education Program in AAC",
+        "Academia Engineering",
+        "Review Engineering Perspective"
+      ],
+      "vol": 1397,
+      "default_label": "1828-2023: T2"
+    },
+    {
+      "id": "E1_T3",
+      "global_idx": 2,
+      "era_idx": 0,
+      "era_name": "1828-2023",
+      "topic_idx": 2,
+      "words": [
+        "health",
+        "care",
+        "health care",
+        "public",
+        "healthcare",
+        "public health",
+        "nursing",
+        "mental",
+        "digital",
+        "law",
+        "mental health",
+        "patient",
+        "political",
+        "political science",
+        "equity",
+        "digital health",
+        "economic",
+        "medicine",
+        "ethical",
+        "environmental health",
+        "population",
+        "economics",
+        "environmental",
+        "economic growth",
+        "services"
+      ],
+      "weighted_words": [
+        [
+          "health",
+          1.0
+        ],
+        [
+          "care",
+          0.4668
+        ],
+        [
+          "health care",
+          0.363
+        ],
+        [
+          "public",
+          0.2538
+        ],
+        [
+          "healthcare",
+          0.2533
+        ],
+        [
+          "public health",
+          0.2199
+        ],
+        [
+          "nursing",
+          0.1536
+        ],
+        [
+          "mental",
+          0.1139
+        ],
+        [
+          "digital",
+          0.1116
+        ],
+        [
+          "law",
+          0.1104
+        ],
+        [
+          "mental health",
+          0.1033
+        ],
+        [
+          "patient",
+          0.1015
+        ],
+        [
+          "political",
+          0.1004
+        ],
+        [
+          "political science",
+          0.0971
+        ],
+        [
+          "equity",
+          0.0876
+        ],
+        [
+          "digital health",
+          0.0839
+        ],
+        [
+          "economic",
+          0.0808
+        ],
+        [
+          "medicine",
+          0.0782
+        ],
+        [
+          "ethical",
+          0.0749
+        ],
+        [
+          "environmental health",
+          0.073
+        ],
+        [
+          "population",
+          0.0726
+        ],
+        [
+          "economics",
+          0.0717
+        ],
+        [
+          "environmental",
+          0.0709
+        ],
+        [
+          "economic growth",
+          0.0694
+        ],
+        [
+          "services",
+          0.0683
+        ]
+      ],
+      "medoid_titles": [
+        "Artificial Intelligence for Healthcare in Africa",
+        "Obzornik zdravstvene nege - spletna metrika 2009-2013",
+        "Artificial Intelligence as an Enabler of Achieving Primary Care + Public Health = 1"
+      ],
+      "vol": 851,
+      "default_label": "1828-2023: T3"
+    },
+    {
+      "id": "E1_T4",
+      "global_idx": 3,
+      "era_idx": 0,
+      "era_name": "1828-2023",
+      "topic_idx": 3,
+      "words": [
+        "medicine",
+        "clinical",
+        "medical",
+        "imaging",
+        "radiology",
+        "surgery",
+        "care",
+        "cardiovascular",
+        "practice",
+        "intensive",
+        "intensive care",
+        "medical physics",
+        "internal",
+        "internal medicine",
+        "cardiology",
+        "emergency",
+        "medicine medicine",
+        "physics",
+        "patient",
+        "decision",
+        "diagnostic",
+        "care medicine",
+        "medicine medical",
+        "diagnosis",
+        "clinical practice"
+      ],
+      "weighted_words": [
+        [
+          "medicine",
+          1.0
+        ],
+        [
+          "clinical",
+          0.642
+        ],
+        [
+          "medical",
+          0.5983
+        ],
+        [
+          "imaging",
+          0.4407
+        ],
+        [
+          "radiology",
+          0.338
+        ],
+        [
+          "surgery",
+          0.338
+        ],
+        [
+          "care",
+          0.2996
+        ],
+        [
+          "cardiovascular",
+          0.219
+        ],
+        [
+          "practice",
+          0.2138
+        ],
+        [
+          "intensive",
+          0.185
+        ],
+        [
+          "intensive care",
+          0.1847
+        ],
+        [
+          "medical physics",
+          0.1777
+        ],
+        [
+          "internal",
+          0.1727
+        ],
+        [
+          "internal medicine",
+          0.1721
+        ],
+        [
+          "cardiology",
+          0.17
+        ],
+        [
+          "emergency",
+          0.1694
+        ],
+        [
+          "medicine medicine",
+          0.1645
+        ],
+        [
+          "physics",
+          0.1624
+        ],
+        [
+          "patient",
+          0.1585
+        ],
+        [
+          "decision",
+          0.1581
+        ],
+        [
+          "diagnostic",
+          0.1578
+        ],
+        [
+          "care medicine",
+          0.1558
+        ],
+        [
+          "medicine medical",
+          0.1544
+        ],
+        [
+          "diagnosis",
+          0.1521
+        ],
+        [
+          "clinical practice",
+          0.1508
+        ]
+      ],
+      "medoid_titles": [
+        "Modern Medicine: Its Theory and Practice",
+        "Journal of Clinical Interventional Radiology ISVIR",
+        "Indian Journal of Radiology and Imaging"
+      ],
+      "vol": 1169,
+      "default_label": "1828-2023: T4"
+    },
+    {
+      "id": "E1_T5",
+      "global_idx": 4,
+      "era_idx": 0,
+      "era_name": "1828-2023",
+      "topic_idx": 4,
+      "words": [
+        "education",
+        "teaching",
+        "educational",
+        "students",
+        "medical education",
+        "higher education",
+        "medical",
+        "mathematics",
+        "curriculum",
+        "higher",
+        "mathematics education",
+        "pedagogy",
+        "psychology",
+        "research",
+        "learning",
+        "technology",
+        "education education",
+        "development",
+        "student",
+        "teacher",
+        "teachers",
+        "knowledge",
+        "school",
+        "chatgpt",
+        "training"
+      ],
+      "weighted_words": [
+        [
+          "education",
+          1.0
+        ],
+        [
+          "teaching",
+          0.2091
+        ],
+        [
+          "educational",
+          0.1795
+        ],
+        [
+          "students",
+          0.1692
+        ],
+        [
+          "medical education",
+          0.1663
+        ],
+        [
+          "higher education",
+          0.1472
+        ],
+        [
+          "medical",
+          0.1465
+        ],
+        [
+          "mathematics",
+          0.1426
+        ],
+        [
+          "curriculum",
+          0.1364
+        ],
+        [
+          "higher",
+          0.1278
+        ],
+        [
+          "mathematics education",
+          0.121
+        ],
+        [
+          "pedagogy",
+          0.1012
+        ],
+        [
+          "psychology",
+          0.1008
+        ],
+        [
+          "research",
+          0.0944
+        ],
+        [
+          "learning",
+          0.0901
+        ],
+        [
+          "technology",
+          0.0789
+        ],
+        [
+          "education education",
+          0.0769
+        ],
+        [
+          "development",
+          0.073
+        ],
+        [
+          "student",
+          0.0696
+        ],
+        [
+          "teacher",
+          0.0688
+        ],
+        [
+          "teachers",
+          0.0677
+        ],
+        [
+          "knowledge",
+          0.065
+        ],
+        [
+          "school",
+          0.0649
+        ],
+        [
+          "chatgpt",
+          0.0637
+        ],
+        [
+          "training",
+          0.0624
+        ]
+      ],
+      "medoid_titles": [
+        "Democracy & Education",
+        "Science Education International",
+        "Journal of Urban Mathematics Education"
+      ],
+      "vol": 703,
+      "default_label": "1828-2023: T5"
+    },
+    {
+      "id": "E1_T6",
+      "global_idx": 5,
+      "era_idx": 0,
+      "era_name": "1828-2023",
+      "topic_idx": 5,
+      "words": [
+        "history",
+        "social",
+        "sciences",
+        "social sciences",
+        "philosophy",
+        "psychology",
+        "general",
+        "los",
+        "humanities",
+        "art",
+        "political",
+        "science",
+        "revista",
+        "del",
+        "las",
+        "anthropology",
+        "religion",
+        "political science",
+        "geography",
+        "una",
+        "history general",
+        "studies",
+        "law",
+        "sociology",
+        "philosophy psychology"
+      ],
+      "weighted_words": [
+        [
+          "history",
+          1.0
+        ],
+        [
+          "social",
+          0.8945
+        ],
+        [
+          "sciences",
+          0.7829
+        ],
+        [
+          "social sciences",
+          0.6488
+        ],
+        [
+          "philosophy",
+          0.6073
+        ],
+        [
+          "psychology",
+          0.6013
+        ],
+        [
+          "general",
+          0.4357
+        ],
+        [
+          "los",
+          0.4193
+        ],
+        [
+          "humanities",
+          0.4127
+        ],
+        [
+          "art",
+          0.4113
+        ],
+        [
+          "political",
+          0.3973
+        ],
+        [
+          "science",
+          0.377
+        ],
+        [
+          "revista",
+          0.3531
+        ],
+        [
+          "del",
+          0.3446
+        ],
+        [
+          "las",
+          0.3324
+        ],
+        [
+          "anthropology",
+          0.3178
+        ],
+        [
+          "religion",
+          0.3064
+        ],
+        [
+          "political science",
+          0.3061
+        ],
+        [
+          "geography",
+          0.2911
+        ],
+        [
+          "una",
+          0.2776
+        ],
+        [
+          "history general",
+          0.2699
+        ],
+        [
+          "studies",
+          0.2575
+        ],
+        [
+          "law",
+          0.2427
+        ],
+        [
+          "sociology",
+          0.2417
+        ],
+        [
+          "philosophy psychology",
+          0.2315
+        ]
+      ],
+      "medoid_titles": [
+        "Chronologia.",
+        "Ergot",
+        "PRETEXTOS"
+      ],
+      "vol": 1430,
+      "default_label": "1828-2023: T6"
+    },
+    {
+      "id": "E1_T7",
+      "global_idx": 6,
+      "era_idx": 0,
+      "era_name": "1828-2023",
+      "topic_idx": 6,
+      "words": [
+        "cancer",
+        "breast",
+        "breast cancer",
+        "screening",
+        "detection",
+        "colorectal",
+        "diagnosis",
+        "oncology",
+        "lung",
+        "colorectal cancer",
+        "cancer screening",
+        "colonoscopy",
+        "internal medicine",
+        "internal",
+        "lung cancer",
+        "mammography",
+        "treatment",
+        "imaging",
+        "medicine",
+        "tumor",
+        "endoscopy",
+        "prostate",
+        "early",
+        "computeraided",
+        "pancreatic"
+      ],
+      "weighted_words": [
+        [
+          "cancer",
+          1.0
+        ],
+        [
+          "breast",
+          0.4501
+        ],
+        [
+          "breast cancer",
+          0.2787
+        ],
+        [
+          "screening",
+          0.2295
+        ],
+        [
+          "detection",
+          0.2127
+        ],
+        [
+          "colorectal",
+          0.1955
+        ],
+        [
+          "diagnosis",
+          0.1737
+        ],
+        [
+          "oncology",
+          0.1606
+        ],
+        [
+          "lung",
+          0.1467
+        ],
+        [
+          "colorectal cancer",
+          0.1445
+        ],
+        [
+          "cancer screening",
+          0.1376
+        ],
+        [
+          "colonoscopy",
+          0.1311
+        ],
+        [
+          "internal medicine",
+          0.1221
+        ],
+        [
+          "internal",
+          0.1206
+        ],
+        [
+          "lung cancer",
+          0.1193
+        ],
+        [
+          "mammography",
+          0.1091
+        ],
+        [
+          "treatment",
+          0.1042
+        ],
+        [
+          "imaging",
+          0.1031
+        ],
+        [
+          "medicine",
+          0.1
+        ],
+        [
+          "tumor",
+          0.0961
+        ],
+        [
+          "endoscopy",
+          0.0944
+        ],
+        [
+          "prostate",
+          0.0935
+        ],
+        [
+          "early",
+          0.0913
+        ],
+        [
+          "computeraided",
+          0.0766
+        ],
+        [
+          "pancreatic",
+          0.0737
+        ]
+      ],
+      "medoid_titles": [
+        "Cancer statistics, 2022",
+        "Breast Cancer Research",
+        "Artificial Intelligence in Breast Cancer Screening and Diagnosis"
+      ],
+      "vol": 491,
+      "default_label": "1828-2023: T7"
+    },
+    {
+      "id": "E1_T8",
+      "global_idx": 7,
+      "era_idx": 0,
+      "era_name": "1828-2023",
+      "topic_idx": 7,
+      "words": [
+        "drug",
+        "drug discovery",
+        "discovery",
+        "biology",
+        "drug development",
+        "development",
+        "design",
+        "pharmacology",
+        "drug design",
+        "bioinformatics",
+        "molecular",
+        "discovery drug",
+        "pharmaceutical",
+        "drugs",
+        "computational",
+        "repurposing",
+        "chemistry",
+        "identification",
+        "learning drug",
+        "medicine",
+        "computational biology",
+        "target",
+        "drug repurposing",
+        "science drug",
+        "discovery development"
+      ],
+      "weighted_words": [
+        [
+          "drug",
+          1.0
+        ],
+        [
+          "drug discovery",
+          0.4864
+        ],
+        [
+          "discovery",
+          0.4837
+        ],
+        [
+          "biology",
+          0.1877
+        ],
+        [
+          "drug development",
+          0.1692
+        ],
+        [
+          "development",
+          0.1688
+        ],
+        [
+          "design",
+          0.1437
+        ],
+        [
+          "pharmacology",
+          0.1427
+        ],
+        [
+          "drug design",
+          0.1393
+        ],
+        [
+          "bioinformatics",
+          0.1175
+        ],
+        [
+          "molecular",
+          0.096
+        ],
+        [
+          "discovery drug",
+          0.0943
+        ],
+        [
+          "pharmaceutical",
+          0.0879
+        ],
+        [
+          "drugs",
+          0.0849
+        ],
+        [
+          "computational",
+          0.083
+        ],
+        [
+          "repurposing",
+          0.0815
+        ],
+        [
+          "chemistry",
+          0.0766
+        ],
+        [
+          "identification",
+          0.0624
+        ],
+        [
+          "learning drug",
+          0.0618
+        ],
+        [
+          "medicine",
+          0.0601
+        ],
+        [
+          "computational biology",
+          0.0598
+        ],
+        [
+          "target",
+          0.0562
+        ],
+        [
+          "drug repurposing",
+          0.0534
+        ],
+        [
+          "science drug",
+          0.0532
+        ],
+        [
+          "discovery development",
+          0.0509
+        ]
+      ],
+      "medoid_titles": [
+        "Enhancing preclinical drug discovery with artificial intelligence",
+        "ChatGPT or LLM in next-generation drug discovery and development: pharmaceutical and biotechnology companies can make use of the artificial intelligence-based device for a faster way of drug discovery and development",
+        "Editorial: Computer-aided drug design: Drug discovery, computational modelling, and artificial intelligence"
+      ],
+      "vol": 260,
+      "default_label": "1828-2023: T8"
+    },
+    {
+      "id": "E1_T9",
+      "global_idx": 8,
+      "era_idx": 0,
+      "era_name": "1828-2023",
+      "topic_idx": 8,
+      "words": [
+        "disease",
+        "coronavirus",
+        "pandemic",
+        "outbreak",
+        "infectious",
+        "coronavirus disease",
+        "infectious disease",
+        "disease medical",
+        "medical specialty",
+        "specialty",
+        "respiratory",
+        "acute respiratory",
+        "syndrome",
+        "severe",
+        "respiratory syndrome",
+        "severe acute",
+        "acute",
+        "syndrome coronavirus",
+        "coronavirus outbreak",
+        "pathology",
+        "virology",
+        "medical",
+        "diseases",
+        "outbreak severe",
+        "diagnosis"
+      ],
+      "weighted_words": [
+        [
+          "disease",
+          1.0
+        ],
+        [
+          "coronavirus",
+          0.7824
+        ],
+        [
+          "pandemic",
+          0.7233
+        ],
+        [
+          "outbreak",
+          0.456
+        ],
+        [
+          "infectious",
+          0.3788
+        ],
+        [
+          "coronavirus disease",
+          0.3232
+        ],
+        [
+          "infectious disease",
+          0.3134
+        ],
+        [
+          "disease medical",
+          0.2886
+        ],
+        [
+          "medical specialty",
+          0.2837
+        ],
+        [
+          "specialty",
+          0.2744
+        ],
+        [
+          "respiratory",
+          0.2538
+        ],
+        [
+          "acute respiratory",
+          0.2339
+        ],
+        [
+          "syndrome",
+          0.2315
+        ],
+        [
+          "severe",
+          0.231
+        ],
+        [
+          "respiratory syndrome",
+          0.2307
+        ],
+        [
+          "severe acute",
+          0.2302
+        ],
+        [
+          "acute",
+          0.2286
+        ],
+        [
+          "syndrome coronavirus",
+          0.2265
+        ],
+        [
+          "coronavirus outbreak",
+          0.2128
+        ],
+        [
+          "pathology",
+          0.209
+        ],
+        [
+          "virology",
+          0.205
+        ],
+        [
+          "medical",
+          0.144
+        ],
+        [
+          "diseases",
+          0.1375
+        ],
+        [
+          "outbreak severe",
+          0.1167
+        ],
+        [
+          "diagnosis",
+          0.1082
+        ]
+      ],
+      "medoid_titles": [
+        "Forecasting COVID-19 and Other Infectious Diseases for Proactive Policy: Artificial Intelligence Can Help",
+        "Beyond Covid-19, why AI is revolutionizing the scientific ecosystem",
+        "Using AI ethically to tackle covid-19"
+      ],
+      "vol": 383,
+      "default_label": "1828-2023: T9"
+    },
+    {
+      "id": "E1_T10",
+      "global_idx": 9,
+      "era_idx": 0,
+      "era_name": "1828-2023",
+      "topic_idx": 9,
+      "words": [
+        "language",
+        "literature",
+        "linguistics",
+        "language literature",
+        "philology",
+        "philology linguistics",
+        "literature philology",
+        "languages",
+        "english",
+        "philosophy",
+        "chatgpt",
+        "communication",
+        "linguistics language",
+        "media",
+        "natural language",
+        "teaching",
+        "natural",
+        "language teaching",
+        "studies",
+        "language models",
+        "language processing",
+        "large language",
+        "linguistic",
+        "english language",
+        "culture"
+      ],
+      "weighted_words": [
+        [
+          "language",
+          1.0
+        ],
+        [
+          "literature",
+          0.6385
+        ],
+        [
+          "linguistics",
+          0.5751
+        ],
+        [
+          "language literature",
+          0.4841
+        ],
+        [
+          "philology",
+          0.2795
+        ],
+        [
+          "philology linguistics",
+          0.248
+        ],
+        [
+          "literature philology",
+          0.2418
+        ],
+        [
+          "languages",
+          0.2142
+        ],
+        [
+          "english",
+          0.203
+        ],
+        [
+          "philosophy",
+          0.2006
+        ],
+        [
+          "chatgpt",
+          0.1763
+        ],
+        [
+          "communication",
+          0.163
+        ],
+        [
+          "linguistics language",
+          0.1616
+        ],
+        [
+          "media",
+          0.1593
+        ],
+        [
+          "natural language",
+          0.1234
+        ],
+        [
+          "teaching",
+          0.1215
+        ],
+        [
+          "natural",
+          0.1166
+        ],
+        [
+          "language teaching",
+          0.1137
+        ],
+        [
+          "studies",
+          0.112
+        ],
+        [
+          "language models",
+          0.1002
+        ],
+        [
+          "language processing",
+          0.0994
+        ],
+        [
+          "large language",
+          0.0939
+        ],
+        [
+          "linguistic",
+          0.0911
+        ],
+        [
+          "english language",
+          0.0906
+        ],
+        [
+          "culture",
+          0.0903
+        ]
+      ],
+      "medoid_titles": [
+        "Linguistik online",
+        "GAUDEAMUS",
+        "Estudios Hisp\u00e1nicos"
+      ],
+      "vol": 456,
+      "default_label": "1828-2023: T10"
+    },
+    {
+      "id": "E1_T11",
+      "global_idx": 10,
+      "era_idx": 0,
+      "era_name": "1828-2023",
+      "topic_idx": 10,
+      "words": [
+        "data",
+        "big data",
+        "big",
+        "data science",
+        "mining",
+        "science",
+        "data mining",
+        "science data",
+        "computer",
+        "analytics",
+        "information",
+        "internet",
+        "healthcare",
+        "computer science",
+        "privacy",
+        "security",
+        "research",
+        "system",
+        "data data",
+        "mathematics",
+        "technology",
+        "data analytics",
+        "web",
+        "management",
+        "field"
+      ],
+      "weighted_words": [
+        [
+          "data",
+          1.0
+        ],
+        [
+          "big data",
+          0.5138
+        ],
+        [
+          "big",
+          0.5095
+        ],
+        [
+          "data science",
+          0.1991
+        ],
+        [
+          "mining",
+          0.1757
+        ],
+        [
+          "science",
+          0.1655
+        ],
+        [
+          "data mining",
+          0.1655
+        ],
+        [
+          "science data",
+          0.1182
+        ],
+        [
+          "computer",
+          0.1179
+        ],
+        [
+          "analytics",
+          0.1166
+        ],
+        [
+          "information",
+          0.0982
+        ],
+        [
+          "internet",
+          0.0944
+        ],
+        [
+          "healthcare",
+          0.0861
+        ],
+        [
+          "computer science",
+          0.0844
+        ],
+        [
+          "privacy",
+          0.0844
+        ],
+        [
+          "security",
+          0.0829
+        ],
+        [
+          "research",
+          0.0793
+        ],
+        [
+          "system",
+          0.0764
+        ],
+        [
+          "data data",
+          0.0724
+        ],
+        [
+          "mathematics",
+          0.0701
+        ],
+        [
+          "technology",
+          0.0693
+        ],
+        [
+          "data analytics",
+          0.0688
+        ],
+        [
+          "web",
+          0.0599
+        ],
+        [
+          "management",
+          0.0578
+        ],
+        [
+          "field",
+          0.0546
+        ]
+      ],
+      "medoid_titles": [
+        "Big Data and Artificial Intelligence",
+        "Making Big Sense From Big Data",
+        "Big Data, artificial intelligence and laboratory medicine: time for integration"
+      ],
+      "vol": 487,
+      "default_label": "1828-2023: T11"
+    },
+    {
+      "id": "E1_T12",
+      "global_idx": 11,
+      "era_idx": 0,
+      "era_name": "1828-2023",
+      "topic_idx": 11,
+      "words": [
+        "journal",
+        "publishing",
+        "open",
+        "open access",
+        "access",
+        "research",
+        "science",
+        "journals",
+        "library",
+        "editorial",
+        "scientific",
+        "library science",
+        "articles",
+        "publication",
+        "international",
+        "scholarly",
+        "new",
+        "peer",
+        "published",
+        "scholarly publishing",
+        "access publishing",
+        "computer",
+        "computer science",
+        "political",
+        "reviewers"
+      ],
+      "weighted_words": [
+        [
+          "journal",
+          1.0
+        ],
+        [
+          "publishing",
+          0.4736
+        ],
+        [
+          "open",
+          0.4647
+        ],
+        [
+          "open access",
+          0.384
+        ],
+        [
+          "access",
+          0.3757
+        ],
+        [
+          "research",
+          0.3565
+        ],
+        [
+          "science",
+          0.3256
+        ],
+        [
+          "journals",
+          0.282
+        ],
+        [
+          "library",
+          0.2699
+        ],
+        [
+          "editorial",
+          0.2659
+        ],
+        [
+          "scientific",
+          0.2284
+        ],
+        [
+          "library science",
+          0.2195
+        ],
+        [
+          "articles",
+          0.198
+        ],
+        [
+          "publication",
+          0.1965
+        ],
+        [
+          "international",
+          0.184
+        ],
+        [
+          "scholarly",
+          0.1694
+        ],
+        [
+          "new",
+          0.1589
+        ],
+        [
+          "peer",
+          0.1583
+        ],
+        [
+          "published",
+          0.1532
+        ],
+        [
+          "scholarly publishing",
+          0.1369
+        ],
+        [
+          "access publishing",
+          0.1357
+        ],
+        [
+          "computer",
+          0.1303
+        ],
+        [
+          "computer science",
+          0.122
+        ],
+        [
+          "political",
+          0.1197
+        ],
+        [
+          "reviewers",
+          0.1196
+        ]
+      ],
+      "medoid_titles": [
+        "Annals of Surgery Open Access: Where is the Value, and What does the Future Hold?",
+        "Journal of Craniofacial Surgery Open: Welcome to the New Era of Education and Research in the Field of Maxillofacial Surgery",
+        "Artificial Intelligence and Promoting Open Access in Academic Publishing."
+      ],
+      "vol": 831,
+      "default_label": "1828-2023: T12"
+    },
+    {
+      "id": "E2_T1",
+      "global_idx": 12,
+      "era_idx": 1,
+      "era_name": "2024-2025",
+      "topic_idx": 0,
+      "words": [
+        "learning",
+        "machine",
+        "machine learning",
+        "deep",
+        "deep learning",
+        "neural",
+        "data",
+        "network",
+        "models",
+        "networks",
+        "model",
+        "neural networks",
+        "neural network",
+        "prediction",
+        "learning deep",
+        "computer",
+        "convolutional",
+        "algorithms",
+        "processing",
+        "convolutional neural",
+        "science",
+        "system",
+        "applications",
+        "personalized",
+        "explainable"
+      ],
+      "weighted_words": [
+        [
+          "learning",
+          1.0
+        ],
+        [
+          "machine",
+          0.5622
+        ],
+        [
+          "machine learning",
+          0.5254
+        ],
+        [
+          "deep",
+          0.4142
+        ],
+        [
+          "deep learning",
+          0.3772
+        ],
+        [
+          "neural",
+          0.3747
+        ],
+        [
+          "data",
+          0.3264
+        ],
+        [
+          "network",
+          0.2474
+        ],
+        [
+          "models",
+          0.2445
+        ],
+        [
+          "networks",
+          0.2378
+        ],
+        [
+          "model",
+          0.2248
+        ],
+        [
+          "neural networks",
+          0.2024
+        ],
+        [
+          "neural network",
+          0.1896
+        ],
+        [
+          "prediction",
+          0.1837
+        ],
+        [
+          "learning deep",
+          0.1595
+        ],
+        [
+          "computer",
+          0.1406
+        ],
+        [
+          "convolutional",
+          0.1367
+        ],
+        [
+          "algorithms",
+          0.1359
+        ],
+        [
+          "processing",
+          0.1283
+        ],
+        [
+          "convolutional neural",
+          0.1281
+        ],
+        [
+          "science",
+          0.1262
+        ],
+        [
+          "system",
+          0.1218
+        ],
+        [
+          "applications",
+          0.1155
+        ],
+        [
+          "personalized",
+          0.1148
+        ],
+        [
+          "explainable",
+          0.1141
+        ]
+      ],
+      "medoid_titles": [
+        "Basics of Artificial Intelligence (AI) Modeling",
+        "Principles of artificial intelligence in radiooncology",
+        "Roadmap for the Use of Machine Learning and Artificial Intelligence in Sensing"
+      ],
+      "vol": 698,
+      "default_label": "2024-2025: T1"
+    },
+    {
+      "id": "E2_T2",
+      "global_idx": 13,
+      "era_idx": 1,
+      "era_name": "2024-2025",
+      "topic_idx": 1,
+      "words": [
+        "education",
+        "teaching",
+        "students",
+        "learning",
+        "educational",
+        "higher education",
+        "higher",
+        "teachers",
+        "student",
+        "literacy",
+        "teacher",
+        "technology",
+        "medical education",
+        "mathematics",
+        "mathematics education",
+        "curriculum",
+        "medical",
+        "development",
+        "skills",
+        "academic",
+        "personalized learning",
+        "university",
+        "pedagogy",
+        "personalized",
+        "professional"
+      ],
+      "weighted_words": [
+        [
+          "education",
+          1.0
+        ],
+        [
+          "teaching",
+          0.4236
+        ],
+        [
+          "students",
+          0.3826
+        ],
+        [
+          "learning",
+          0.3386
+        ],
+        [
+          "educational",
+          0.3231
+        ],
+        [
+          "higher education",
+          0.3098
+        ],
+        [
+          "higher",
+          0.2788
+        ],
+        [
+          "teachers",
+          0.2255
+        ],
+        [
+          "student",
+          0.2175
+        ],
+        [
+          "literacy",
+          0.1932
+        ],
+        [
+          "teacher",
+          0.1822
+        ],
+        [
+          "technology",
+          0.1537
+        ],
+        [
+          "medical education",
+          0.149
+        ],
+        [
+          "mathematics",
+          0.1471
+        ],
+        [
+          "mathematics education",
+          0.144
+        ],
+        [
+          "curriculum",
+          0.1362
+        ],
+        [
+          "medical",
+          0.1303
+        ],
+        [
+          "development",
+          0.1284
+        ],
+        [
+          "skills",
+          0.1236
+        ],
+        [
+          "academic",
+          0.1226
+        ],
+        [
+          "personalized learning",
+          0.119
+        ],
+        [
+          "university",
+          0.117
+        ],
+        [
+          "pedagogy",
+          0.1118
+        ],
+        [
+          "personalized",
+          0.1102
+        ],
+        [
+          "professional",
+          0.1052
+        ]
+      ],
+      "medoid_titles": [
+        "Research on Excellent Cases of \"Artificial Intelligence + Higher Education\" Application Scenarios in Chinese Universities",
+        "Integration of Artificial Intelligence with Education 5.0 for Enhancing Personalized Learning in the New Era",
+        "Emancipatory Education Without Boundaries in the Age of Neoliberalism, Artificial Intelligence and Digital Learning Platforms"
+      ],
+      "vol": 1131,
+      "default_label": "2024-2025: T2"
+    },
+    {
+      "id": "E2_T3",
+      "global_idx": 14,
+      "era_idx": 1,
+      "era_name": "2024-2025",
+      "topic_idx": 2,
+      "words": [
+        "los",
+        "las",
+        "inteligencia",
+        "del",
+        "una",
+        "con",
+        "educaci\u00f3n",
+        "humanities",
+        "estudiantes",
+        "aprendizaje",
+        "investigaci\u00f3n",
+        "an\u00e1lisis",
+        "datos",
+        "resultados",
+        "estudio",
+        "philosophy",
+        "m\u00e1s",
+        "herramientas",
+        "revisi\u00f3n",
+        "objetivo",
+        "desaf\u00edos",
+        "los resultados",
+        "sus",
+        "desarrollo",
+        "tecnolog\u00edas"
+      ],
+      "weighted_words": [
+        [
+          "los",
+          1.0
+        ],
+        [
+          "las",
+          0.6608
+        ],
+        [
+          "inteligencia",
+          0.5385
+        ],
+        [
+          "del",
+          0.5382
+        ],
+        [
+          "una",
+          0.511
+        ],
+        [
+          "con",
+          0.4654
+        ],
+        [
+          "educaci\u00f3n",
+          0.2513
+        ],
+        [
+          "humanities",
+          0.2326
+        ],
+        [
+          "estudiantes",
+          0.2232
+        ],
+        [
+          "aprendizaje",
+          0.1951
+        ],
+        [
+          "investigaci\u00f3n",
+          0.1897
+        ],
+        [
+          "an\u00e1lisis",
+          0.1789
+        ],
+        [
+          "datos",
+          0.1739
+        ],
+        [
+          "resultados",
+          0.17
+        ],
+        [
+          "estudio",
+          0.1679
+        ],
+        [
+          "philosophy",
+          0.1562
+        ],
+        [
+          "m\u00e1s",
+          0.1508
+        ],
+        [
+          "herramientas",
+          0.1478
+        ],
+        [
+          "revisi\u00f3n",
+          0.1451
+        ],
+        [
+          "objetivo",
+          0.1398
+        ],
+        [
+          "desaf\u00edos",
+          0.1367
+        ],
+        [
+          "los resultados",
+          0.1296
+        ],
+        [
+          "sus",
+          0.1259
+        ],
+        [
+          "desarrollo",
+          0.1256
+        ],
+        [
+          "tecnolog\u00edas",
+          0.1256
+        ]
+      ],
+      "medoid_titles": [
+        "Importancia de la inteligencia artificial para los cuerpos de polic\u00eda: un an\u00e1lisis bibliom\u00e9trico",
+        "Perspectivas de Adopci\u00f3n de Inteligencia Artificial en Estudiantes de Ingenier\u00eda en Administraci\u00f3n del ITES Los Cabos, M\u00e9xico",
+        "MULTI-AGENTES CON APRENDIZAJE.AUTOM\u00c1TICO EN EL PROCESO DE MORFOSINTAXIS"
+      ],
+      "vol": 676,
+      "default_label": "2024-2025: T3"
+    },
+    {
+      "id": "E2_T4",
+      "global_idx": 15,
+      "era_idx": 1,
+      "era_name": "2024-2025",
+      "topic_idx": 3,
+      "words": [
+        "clinical",
+        "care",
+        "patient",
+        "medicine",
+        "healthcare",
+        "medical",
+        "decision",
+        "decision support",
+        "ethical",
+        "treatment",
+        "surgery",
+        "support",
+        "data",
+        "clinical decision",
+        "surgical",
+        "practice",
+        "applications",
+        "challenges",
+        "privacy",
+        "decisionmaking",
+        "clinical practice",
+        "review",
+        "implementation",
+        "potential",
+        "integration"
+      ],
+      "weighted_words": [
+        [
+          "clinical",
+          1.0
+        ],
+        [
+          "care",
+          0.7759
+        ],
+        [
+          "patient",
+          0.6297
+        ],
+        [
+          "medicine",
+          0.6263
+        ],
+        [
+          "healthcare",
+          0.5642
+        ],
+        [
+          "medical",
+          0.4937
+        ],
+        [
+          "decision",
+          0.4016
+        ],
+        [
+          "decision support",
+          0.3689
+        ],
+        [
+          "ethical",
+          0.3477
+        ],
+        [
+          "treatment",
+          0.3461
+        ],
+        [
+          "surgery",
+          0.3461
+        ],
+        [
+          "support",
+          0.3439
+        ],
+        [
+          "data",
+          0.3285
+        ],
+        [
+          "clinical decision",
+          0.3274
+        ],
+        [
+          "surgical",
+          0.3103
+        ],
+        [
+          "practice",
+          0.3008
+        ],
+        [
+          "applications",
+          0.2566
+        ],
+        [
+          "challenges",
+          0.2335
+        ],
+        [
+          "privacy",
+          0.2322
+        ],
+        [
+          "decisionmaking",
+          0.2242
+        ],
+        [
+          "clinical practice",
+          0.2209
+        ],
+        [
+          "review",
+          0.2198
+        ],
+        [
+          "implementation",
+          0.2151
+        ],
+        [
+          "potential",
+          0.2132
+        ],
+        [
+          "integration",
+          0.2117
+        ]
+      ],
+      "medoid_titles": [
+        "Role of Artificial Intelligence in Assisting Pulmonary and Critical Care Clinical Decision-Making",
+        "Preparing Allergists to Practice in 2050 Using Artificial Intelligence",
+        "Artificial intelligence to advance acute and intensive care medicine"
+      ],
+      "vol": 1319,
+      "default_label": "2024-2025: T4"
+    },
+    {
+      "id": "E2_T5",
+      "global_idx": 16,
+      "era_idx": 1,
+      "era_name": "2024-2025",
+      "topic_idx": 4,
+      "words": [
+        "chatgpt",
+        "language",
+        "large language",
+        "language models",
+        "large",
+        "questions",
+        "models",
+        "chatbots",
+        "responses",
+        "gemini",
+        "llms",
+        "information",
+        "accuracy",
+        "readability",
+        "medical",
+        "chatbot",
+        "dental",
+        "patient education",
+        "patient",
+        "copilot",
+        "reliability",
+        "performance",
+        "answers",
+        "natural",
+        "natural language"
+      ],
+      "weighted_words": [
+        [
+          "chatgpt",
+          1.0
+        ],
+        [
+          "language",
+          0.9774
+        ],
+        [
+          "large language",
+          0.6677
+        ],
+        [
+          "language models",
+          0.6483
+        ],
+        [
+          "large",
+          0.6155
+        ],
+        [
+          "questions",
+          0.6101
+        ],
+        [
+          "models",
+          0.5783
+        ],
+        [
+          "chatbots",
+          0.5776
+        ],
+        [
+          "responses",
+          0.4932
+        ],
+        [
+          "gemini",
+          0.4666
+        ],
+        [
+          "llms",
+          0.3996
+        ],
+        [
+          "information",
+          0.3848
+        ],
+        [
+          "accuracy",
+          0.3254
+        ],
+        [
+          "readability",
+          0.3228
+        ],
+        [
+          "medical",
+          0.3084
+        ],
+        [
+          "chatbot",
+          0.2548
+        ],
+        [
+          "dental",
+          0.2237
+        ],
+        [
+          "patient education",
+          0.2191
+        ],
+        [
+          "patient",
+          0.2132
+        ],
+        [
+          "copilot",
+          0.2126
+        ],
+        [
+          "reliability",
+          0.212
+        ],
+        [
+          "performance",
+          0.2045
+        ],
+        [
+          "answers",
+          0.2039
+        ],
+        [
+          "natural",
+          0.2005
+        ],
+        [
+          "natural language",
+          0.1965
+        ]
+      ],
+      "medoid_titles": [
+        "Performance of artificial intelligence large language models (LLMs) in answering frequently asked questions about isotretinoin",
+        "The Language Model Revolution: LLM and SLM Analysis",
+        "Putting AI Chatbots to the Test: A Comparative Analysis of Large Language Models' Performance in the Context of Basal Cell Carcinoma"
+      ],
+      "vol": 771,
+      "default_label": "2024-2025: T5"
+    },
+    {
+      "id": "E2_T6",
+      "global_idx": 17,
+      "era_idx": 1,
+      "era_name": "2024-2025",
+      "topic_idx": 5,
+      "words": [
+        "cancer",
+        "breast",
+        "breast cancer",
+        "prostate",
+        "treatment",
+        "lung",
+        "oncology",
+        "prostate cancer",
+        "screening",
+        "lung cancer",
+        "diagnosis",
+        "tumor",
+        "medicine",
+        "cancer screening",
+        "pathology",
+        "detection",
+        "mammography",
+        "colorectal",
+        "cancer diagnosis",
+        "cancer detection",
+        "internal medicine",
+        "internal",
+        "colorectal cancer",
+        "precision",
+        "early"
+      ],
+      "weighted_words": [
+        [
+          "cancer",
+          1.0
+        ],
+        [
+          "breast",
+          0.4279
+        ],
+        [
+          "breast cancer",
+          0.2979
+        ],
+        [
+          "prostate",
+          0.1766
+        ],
+        [
+          "treatment",
+          0.1346
+        ],
+        [
+          "lung",
+          0.1325
+        ],
+        [
+          "oncology",
+          0.1318
+        ],
+        [
+          "prostate cancer",
+          0.1284
+        ],
+        [
+          "screening",
+          0.128
+        ],
+        [
+          "lung cancer",
+          0.119
+        ],
+        [
+          "diagnosis",
+          0.1129
+        ],
+        [
+          "tumor",
+          0.1117
+        ],
+        [
+          "medicine",
+          0.1114
+        ],
+        [
+          "cancer screening",
+          0.1053
+        ],
+        [
+          "pathology",
+          0.0999
+        ],
+        [
+          "detection",
+          0.0961
+        ],
+        [
+          "mammography",
+          0.0896
+        ],
+        [
+          "colorectal",
+          0.087
+        ],
+        [
+          "cancer diagnosis",
+          0.0821
+        ],
+        [
+          "cancer detection",
+          0.0791
+        ],
+        [
+          "internal medicine",
+          0.0788
+        ],
+        [
+          "internal",
+          0.0755
+        ],
+        [
+          "colorectal cancer",
+          0.0719
+        ],
+        [
+          "precision",
+          0.0666
+        ],
+        [
+          "early",
+          0.0622
+        ]
+      ],
+      "medoid_titles": [
+        "Advanced artificial intelligence combined with SERS platforms for diagnosis and therapeutic effects of cancer in clinical applications",
+        "Portrayal of Cancer Patients in the Era of AI: A Content Analysis of Images Produced by Generative AI Tools",
+        "A Review of Artificial Intelligence in Breast Imaging"
+      ],
+      "vol": 506,
+      "default_label": "2024-2025: T6"
+    },
+    {
+      "id": "E2_T7",
+      "global_idx": 18,
+      "era_idx": 1,
+      "era_name": "2024-2025",
+      "topic_idx": 6,
+      "words": [
+        "management",
+        "data",
+        "research",
+        "engineering",
+        "digital",
+        "science",
+        "business",
+        "governance",
+        "technology",
+        "human",
+        "development",
+        "social",
+        "systems",
+        "ethical",
+        "knowledge",
+        "ethics",
+        "innovation",
+        "marketing",
+        "environmental",
+        "adoption",
+        "sustainable",
+        "industry",
+        "process",
+        "computer",
+        "resource"
+      ],
+      "weighted_words": [
+        [
+          "management",
+          1.0
+        ],
+        [
+          "data",
+          0.7811
+        ],
+        [
+          "research",
+          0.7129
+        ],
+        [
+          "engineering",
+          0.6467
+        ],
+        [
+          "digital",
+          0.6073
+        ],
+        [
+          "science",
+          0.5935
+        ],
+        [
+          "business",
+          0.5704
+        ],
+        [
+          "governance",
+          0.5036
+        ],
+        [
+          "technology",
+          0.4624
+        ],
+        [
+          "human",
+          0.4616
+        ],
+        [
+          "development",
+          0.4435
+        ],
+        [
+          "social",
+          0.4002
+        ],
+        [
+          "systems",
+          0.3869
+        ],
+        [
+          "ethical",
+          0.3803
+        ],
+        [
+          "knowledge",
+          0.3723
+        ],
+        [
+          "ethics",
+          0.3707
+        ],
+        [
+          "innovation",
+          0.3638
+        ],
+        [
+          "marketing",
+          0.3533
+        ],
+        [
+          "environmental",
+          0.3531
+        ],
+        [
+          "adoption",
+          0.332
+        ],
+        [
+          "sustainable",
+          0.3279
+        ],
+        [
+          "industry",
+          0.3247
+        ],
+        [
+          "process",
+          0.3134
+        ],
+        [
+          "computer",
+          0.3134
+        ],
+        [
+          "resource",
+          0.3115
+        ]
+      ],
+      "medoid_titles": [
+        "The Role of Artificial Intelligence in Human Resource Management and Business Management in Today\u2019s Scenario",
+        "A Bibliometric Analysis of Artificial Intelligence in Green Human Resource Management: Trends, Themes, and Future Directions",
+        "Innovative Applications of Artificial Intelligence and Machine Learning in Management"
+      ],
+      "vol": 2096,
+      "default_label": "2024-2025: T7"
+    },
+    {
+      "id": "E2_T8",
+      "global_idx": 19,
+      "era_idx": 1,
+      "era_name": "2024-2025",
+      "topic_idx": 7,
+      "words": [
+        "drug",
+        "discovery",
+        "drug discovery",
+        "drug development",
+        "development",
+        "biology",
+        "pharmaceutical",
+        "pharmacology",
+        "design",
+        "computational",
+        "molecular",
+        "medicine",
+        "drugs",
+        "bioinformatics",
+        "drug design",
+        "protein",
+        "identification",
+        "drug delivery",
+        "development drug",
+        "resistance",
+        "discovery drug",
+        "anticancer",
+        "prediction",
+        "repurposing",
+        "trial"
+      ],
+      "weighted_words": [
+        [
+          "drug",
+          1.0
+        ],
+        [
+          "discovery",
+          0.4368
+        ],
+        [
+          "drug discovery",
+          0.4232
+        ],
+        [
+          "drug development",
+          0.2384
+        ],
+        [
+          "development",
+          0.1855
+        ],
+        [
+          "biology",
+          0.1567
+        ],
+        [
+          "pharmaceutical",
+          0.1386
+        ],
+        [
+          "pharmacology",
+          0.1304
+        ],
+        [
+          "design",
+          0.1106
+        ],
+        [
+          "computational",
+          0.0924
+        ],
+        [
+          "molecular",
+          0.089
+        ],
+        [
+          "medicine",
+          0.088
+        ],
+        [
+          "drugs",
+          0.0862
+        ],
+        [
+          "bioinformatics",
+          0.0835
+        ],
+        [
+          "drug design",
+          0.0791
+        ],
+        [
+          "protein",
+          0.0782
+        ],
+        [
+          "identification",
+          0.0722
+        ],
+        [
+          "drug delivery",
+          0.0715
+        ],
+        [
+          "development drug",
+          0.0713
+        ],
+        [
+          "resistance",
+          0.0704
+        ],
+        [
+          "discovery drug",
+          0.0702
+        ],
+        [
+          "anticancer",
+          0.0696
+        ],
+        [
+          "prediction",
+          0.0674
+        ],
+        [
+          "repurposing",
+          0.0673
+        ],
+        [
+          "trial",
+          0.064
+        ]
+      ],
+      "medoid_titles": [
+        "Transforming Pharmacological Research: Utilizing AI and Machine Learning in Drug Discovery and Development",
+        "Integrating Artificial Intelligence for Drug Discovery in the Context of Revolutionizing Drug Delivery",
+        "Insights into artificial intelligence utilisation in drug discovery"
+      ],
+      "vol": 280,
+      "default_label": "2024-2025: T8"
+    },
+    {
+      "id": "E2_T9",
+      "global_idx": 20,
+      "era_idx": 1,
+      "era_name": "2024-2025",
+      "topic_idx": 8,
+      "words": [
+        "health",
+        "mental",
+        "care",
+        "mental health",
+        "health care",
+        "public",
+        "healthcare",
+        "public health",
+        "equity",
+        "health equity",
+        "digital health",
+        "digital",
+        "law",
+        "psychology",
+        "social",
+        "disparities",
+        "political",
+        "population",
+        "global",
+        "political science",
+        "science",
+        "disease",
+        "data",
+        "policy",
+        "access"
+      ],
+      "weighted_words": [
+        [
+          "health",
+          1.0
+        ],
+        [
+          "mental",
+          0.2817
+        ],
+        [
+          "care",
+          0.2612
+        ],
+        [
+          "mental health",
+          0.2563
+        ],
+        [
+          "health care",
+          0.2458
+        ],
+        [
+          "public",
+          0.2357
+        ],
+        [
+          "healthcare",
+          0.2343
+        ],
+        [
+          "public health",
+          0.2096
+        ],
+        [
+          "equity",
+          0.1329
+        ],
+        [
+          "health equity",
+          0.0959
+        ],
+        [
+          "digital health",
+          0.0927
+        ],
+        [
+          "digital",
+          0.089
+        ],
+        [
+          "law",
+          0.0769
+        ],
+        [
+          "psychology",
+          0.0653
+        ],
+        [
+          "social",
+          0.0636
+        ],
+        [
+          "disparities",
+          0.0635
+        ],
+        [
+          "political",
+          0.0634
+        ],
+        [
+          "population",
+          0.0626
+        ],
+        [
+          "global",
+          0.062
+        ],
+        [
+          "political science",
+          0.0601
+        ],
+        [
+          "science",
+          0.059
+        ],
+        [
+          "disease",
+          0.0587
+        ],
+        [
+          "data",
+          0.0552
+        ],
+        [
+          "policy",
+          0.0546
+        ],
+        [
+          "access",
+          0.0534
+        ]
+      ],
+      "medoid_titles": [
+        "Public Health and Primary Care",
+        "Advocating for population health: The role of public health practitioners in the age of artificial intelligence",
+        "Artificial intelligence and digital health in the health systems of developing countries: the challenges and vision of integration in the primary health care setting"
+      ],
+      "vol": 651,
+      "default_label": "2024-2025: T9"
+    },
+    {
+      "id": "E2_T10",
+      "global_idx": 21,
+      "era_idx": 1,
+      "era_name": "2024-2025",
+      "topic_idx": 9,
+      "words": [
+        "imaging",
+        "diagnostic",
+        "accuracy",
+        "diagnosis",
+        "studies",
+        "detection",
+        "diagnostic accuracy",
+        "image",
+        "disease",
+        "radiology",
+        "sensitivity",
+        "images",
+        "specificity",
+        "performance",
+        "segmentation",
+        "review",
+        "clinical",
+        "systematic",
+        "medicine",
+        "patients",
+        "model",
+        "tomography",
+        "sensitivity specificity",
+        "medical",
+        "ultrasound"
+      ],
+      "weighted_words": [
+        [
+          "imaging",
+          1.0
+        ],
+        [
+          "diagnostic",
+          0.9267
+        ],
+        [
+          "accuracy",
+          0.7051
+        ],
+        [
+          "diagnosis",
+          0.6034
+        ],
+        [
+          "studies",
+          0.5647
+        ],
+        [
+          "detection",
+          0.5153
+        ],
+        [
+          "diagnostic accuracy",
+          0.5144
+        ],
+        [
+          "image",
+          0.5127
+        ],
+        [
+          "disease",
+          0.4761
+        ],
+        [
+          "radiology",
+          0.4736
+        ],
+        [
+          "sensitivity",
+          0.4722
+        ],
+        [
+          "images",
+          0.4182
+        ],
+        [
+          "specificity",
+          0.4074
+        ],
+        [
+          "performance",
+          0.4059
+        ],
+        [
+          "segmentation",
+          0.4021
+        ],
+        [
+          "review",
+          0.3903
+        ],
+        [
+          "clinical",
+          0.3778
+        ],
+        [
+          "systematic",
+          0.3669
+        ],
+        [
+          "medicine",
+          0.3618
+        ],
+        [
+          "patients",
+          0.3483
+        ],
+        [
+          "model",
+          0.3383
+        ],
+        [
+          "tomography",
+          0.3335
+        ],
+        [
+          "sensitivity specificity",
+          0.3328
+        ],
+        [
+          "medical",
+          0.3268
+        ],
+        [
+          "ultrasound",
+          0.2998
+        ]
+      ],
+      "medoid_titles": [
+        "Evaluating the Diagnostic Accuracy of Artificial Intelligence in Spondylolisthesis Detection: A Systematic Review and Meta-analysis",
+        "Artificial intelligence performance in detecting lymphoma from medical imaging: a systematic review and meta-analysis",
+        "Diagnostic performance of artificial intelligence for facial fracture detection: a systematic review"
+      ],
+      "vol": 1347,
+      "default_label": "2024-2025: T10"
+    },
+    {
+      "id": "E2_T11",
+      "global_idx": 22,
+      "era_idx": 1,
+      "era_name": "2024-2025",
+      "topic_idx": 10,
+      "words": [
+        "generative",
+        "writing",
+        "genai",
+        "grammar",
+        "generative grammar",
+        "academic",
+        "use",
+        "scientific",
+        "integrity",
+        "research",
+        "gai",
+        "tools",
+        "science",
+        "academic writing",
+        "cognitive",
+        "psychology",
+        "generative model",
+        "academic integrity",
+        "aigenerated",
+        "chatgpt",
+        "generative genai",
+        "design",
+        "scientific writing",
+        "use generative",
+        "publishing"
+      ],
+      "weighted_words": [
+        [
+          "generative",
+          1.0
+        ],
+        [
+          "writing",
+          0.3122
+        ],
+        [
+          "genai",
+          0.3112
+        ],
+        [
+          "grammar",
+          0.2064
+        ],
+        [
+          "generative grammar",
+          0.2015
+        ],
+        [
+          "academic",
+          0.1859
+        ],
+        [
+          "use",
+          0.1351
+        ],
+        [
+          "scientific",
+          0.132
+        ],
+        [
+          "integrity",
+          0.1306
+        ],
+        [
+          "research",
+          0.125
+        ],
+        [
+          "gai",
+          0.1151
+        ],
+        [
+          "tools",
+          0.1039
+        ],
+        [
+          "science",
+          0.0967
+        ],
+        [
+          "academic writing",
+          0.0941
+        ],
+        [
+          "cognitive",
+          0.0926
+        ],
+        [
+          "psychology",
+          0.0911
+        ],
+        [
+          "generative model",
+          0.0776
+        ],
+        [
+          "academic integrity",
+          0.0755
+        ],
+        [
+          "aigenerated",
+          0.0735
+        ],
+        [
+          "chatgpt",
+          0.0733
+        ],
+        [
+          "generative genai",
+          0.0732
+        ],
+        [
+          "design",
+          0.0729
+        ],
+        [
+          "scientific writing",
+          0.0725
+        ],
+        [
+          "use generative",
+          0.0721
+        ],
+        [
+          "publishing",
+          0.0689
+        ]
+      ],
+      "medoid_titles": [
+        "Generative artificial intelligence tools in scientific writing: entering a brave new world?",
+        "Generative artificial intelligence in orthopaedic academic writing",
+        "Generative artificial intelligence and academic writing: friend or foe?"
+      ],
+      "vol": 667,
+      "default_label": "2024-2025: T11"
+    },
+    {
+      "id": "E2_T12",
+      "global_idx": 23,
+      "era_idx": 1,
+      "era_name": "2024-2025",
+      "topic_idx": 11,
+      "words": [
+        "nursing",
+        "students",
+        "nursing education",
+        "nursing students",
+        "nurses",
+        "attitudes",
+        "nurse",
+        "nursing practice",
+        "care",
+        "practice",
+        "psychology",
+        "education",
+        "knowledge",
+        "dental",
+        "perceptions",
+        "nursing research",
+        "nursing care",
+        "education nursing",
+        "qualitative",
+        "medical",
+        "literacy",
+        "use",
+        "toward",
+        "scale",
+        "perception"
+      ],
+      "weighted_words": [
+        [
+          "nursing",
+          1.0
+        ],
+        [
+          "students",
+          0.2923
+        ],
+        [
+          "nursing education",
+          0.21
+        ],
+        [
+          "nursing students",
+          0.2069
+        ],
+        [
+          "nurses",
+          0.1812
+        ],
+        [
+          "attitudes",
+          0.1643
+        ],
+        [
+          "nurse",
+          0.1287
+        ],
+        [
+          "nursing practice",
+          0.1159
+        ],
+        [
+          "care",
+          0.1137
+        ],
+        [
+          "practice",
+          0.1046
+        ],
+        [
+          "psychology",
+          0.0962
+        ],
+        [
+          "education",
+          0.0947
+        ],
+        [
+          "knowledge",
+          0.0938
+        ],
+        [
+          "dental",
+          0.0911
+        ],
+        [
+          "perceptions",
+          0.0856
+        ],
+        [
+          "nursing research",
+          0.0842
+        ],
+        [
+          "nursing care",
+          0.0781
+        ],
+        [
+          "education nursing",
+          0.0759
+        ],
+        [
+          "qualitative",
+          0.0756
+        ],
+        [
+          "medical",
+          0.0753
+        ],
+        [
+          "literacy",
+          0.0735
+        ],
+        [
+          "use",
+          0.0722
+        ],
+        [
+          "toward",
+          0.071
+        ],
+        [
+          "scale",
+          0.0693
+        ],
+        [
+          "perception",
+          0.0674
+        ]
+      ],
+      "medoid_titles": [
+        "Nursing student\u2019s awareness, intention and perception towards the utilization of artificial intelligence (AI) in nursing practice",
+        "Nursing Students' Perceptions and Attitudes on the Application of Artificial Intelligence in Nursing Education: A Mixed\u2010Methods Systematic Review",
+        "Postgraduate nursing students\u2019 knowledge, attitudes, and practices regarding artificial intelligence: a qualitative study"
+      ],
+      "vol": 242,
+      "default_label": "2024-2025: T12"
+    },
+    {
+      "id": "E3_T1",
+      "global_idx": 24,
+      "era_idx": 2,
+      "era_name": "2026",
+      "topic_idx": 0,
+      "words": [
+        "language",
+        "large language",
+        "language models",
+        "large",
+        "models",
+        "natural",
+        "natural language",
+        "llms",
+        "reasoning",
+        "generation",
+        "language processing",
+        "processing",
+        "generative",
+        "retrieval",
+        "science",
+        "llm",
+        "software",
+        "information",
+        "semantic",
+        "model",
+        "language model",
+        "computer",
+        "models llms",
+        "gemini",
+        "computer science"
+      ],
+      "weighted_words": [
+        [
+          "language",
+          1.0
+        ],
+        [
+          "large language",
+          0.4994
+        ],
+        [
+          "language models",
+          0.4811
+        ],
+        [
+          "large",
+          0.4734
+        ],
+        [
+          "models",
+          0.4229
+        ],
+        [
+          "natural",
+          0.3385
+        ],
+        [
+          "natural language",
+          0.333
+        ],
+        [
+          "llms",
+          0.3119
+        ],
+        [
+          "reasoning",
+          0.2309
+        ],
+        [
+          "generation",
+          0.2222
+        ],
+        [
+          "language processing",
+          0.2093
+        ],
+        [
+          "processing",
+          0.187
+        ],
+        [
+          "generative",
+          0.1859
+        ],
+        [
+          "retrieval",
+          0.1791
+        ],
+        [
+          "science",
+          0.1713
+        ],
+        [
+          "llm",
+          0.1649
+        ],
+        [
+          "software",
+          0.1637
+        ],
+        [
+          "information",
+          0.1637
+        ],
+        [
+          "semantic",
+          0.1612
+        ],
+        [
+          "model",
+          0.1523
+        ],
+        [
+          "language model",
+          0.1484
+        ],
+        [
+          "computer",
+          0.1419
+        ],
+        [
+          "models llms",
+          0.138
+        ],
+        [
+          "gemini",
+          0.1288
+        ],
+        [
+          "computer science",
+          0.1238
+        ]
+      ],
+      "medoid_titles": [
+        "Behavior-Driven Test Generation from Natural Language Using Agents and Large Language Models",
+        "Resolving Natural Language Ambiguity for Verified Code Generation: A Two-Stage LLM Framework",
+        "Explainability of large language models: Opportunities and challenges toward generating trustworthy explanations"
+      ],
+      "vol": 1015,
+      "default_label": "2026: T1"
+    },
+    {
+      "id": "E3_T2",
+      "global_idx": 25,
+      "era_idx": 2,
+      "era_name": "2026",
+      "topic_idx": 1,
+      "words": [
+        "education",
+        "students",
+        "learning",
+        "higher education",
+        "educational",
+        "higher",
+        "generative",
+        "teaching",
+        "student",
+        "academic",
+        "literacy",
+        "medical",
+        "teacher",
+        "curriculum",
+        "teachers",
+        "medical education",
+        "development",
+        "faculty",
+        "research",
+        "thinking",
+        "ethics",
+        "genai",
+        "ethical",
+        "pedagogical",
+        "professional"
+      ],
+      "weighted_words": [
+        [
+          "education",
+          1.0
+        ],
+        [
+          "students",
+          0.4001
+        ],
+        [
+          "learning",
+          0.3908
+        ],
+        [
+          "higher education",
+          0.3753
+        ],
+        [
+          "educational",
+          0.32
+        ],
+        [
+          "higher",
+          0.3164
+        ],
+        [
+          "generative",
+          0.2899
+        ],
+        [
+          "teaching",
+          0.2743
+        ],
+        [
+          "student",
+          0.2384
+        ],
+        [
+          "academic",
+          0.2375
+        ],
+        [
+          "literacy",
+          0.2262
+        ],
+        [
+          "medical",
+          0.1922
+        ],
+        [
+          "teacher",
+          0.1876
+        ],
+        [
+          "curriculum",
+          0.1865
+        ],
+        [
+          "teachers",
+          0.1844
+        ],
+        [
+          "medical education",
+          0.1718
+        ],
+        [
+          "development",
+          0.1629
+        ],
+        [
+          "faculty",
+          0.1619
+        ],
+        [
+          "research",
+          0.1612
+        ],
+        [
+          "thinking",
+          0.1572
+        ],
+        [
+          "ethics",
+          0.1555
+        ],
+        [
+          "genai",
+          0.1534
+        ],
+        [
+          "ethical",
+          0.1475
+        ],
+        [
+          "pedagogical",
+          0.1471
+        ],
+        [
+          "professional",
+          0.1426
+        ]
+      ],
+      "medoid_titles": [
+        "Artificial Intelligence as an Aiding Tool Among Higher Education Students",
+        "Teachers\u2019 challenges in assessing student performance in the era of generative artificial intelligence",
+        "Comparing educator experiences and perceptions of generative artificial intelligence in PK-12 and higher education instruction"
+      ],
+      "vol": 1666,
+      "default_label": "2026: T2"
+    },
+    {
+      "id": "E3_T3",
+      "global_idx": 26,
+      "era_idx": 2,
+      "era_name": "2026",
+      "topic_idx": 2,
+      "words": [
+        "clinical",
+        "decision",
+        "care",
+        "decision support",
+        "medicine",
+        "support",
+        "patient",
+        "clinical decision",
+        "medical",
+        "risk",
+        "practice",
+        "disease",
+        "support system",
+        "emergency",
+        "applications",
+        "system",
+        "intensive care",
+        "intensive",
+        "healthcare",
+        "treatment",
+        "data",
+        "clinical practice",
+        "prediction",
+        "surgical",
+        "workflow"
+      ],
+      "weighted_words": [
+        [
+          "clinical",
+          1.0
+        ],
+        [
+          "decision",
+          0.4866
+        ],
+        [
+          "care",
+          0.476
+        ],
+        [
+          "decision support",
+          0.4064
+        ],
+        [
+          "medicine",
+          0.3766
+        ],
+        [
+          "support",
+          0.3673
+        ],
+        [
+          "patient",
+          0.3443
+        ],
+        [
+          "clinical decision",
+          0.331
+        ],
+        [
+          "medical",
+          0.2863
+        ],
+        [
+          "risk",
+          0.2639
+        ],
+        [
+          "practice",
+          0.221
+        ],
+        [
+          "disease",
+          0.1953
+        ],
+        [
+          "support system",
+          0.1918
+        ],
+        [
+          "emergency",
+          0.1874
+        ],
+        [
+          "applications",
+          0.1726
+        ],
+        [
+          "system",
+          0.1667
+        ],
+        [
+          "intensive care",
+          0.1665
+        ],
+        [
+          "intensive",
+          0.1659
+        ],
+        [
+          "healthcare",
+          0.1655
+        ],
+        [
+          "treatment",
+          0.1649
+        ],
+        [
+          "data",
+          0.1636
+        ],
+        [
+          "clinical practice",
+          0.1584
+        ],
+        [
+          "prediction",
+          0.155
+        ],
+        [
+          "surgical",
+          0.1539
+        ],
+        [
+          "workflow",
+          0.153
+        ]
+      ],
+      "medoid_titles": [
+        "Artificial intelligence assisted telemedicine, clinical decision support for anesthesia and critical care in intensive care units: a scoping review",
+        "The Promises and Perils of Clinical Decision Support Artificial Intelligence",
+        "Utilization of artificial intelligence in the management of cardiovascular diseases: Promise versus reality"
+      ],
+      "vol": 1786,
+      "default_label": "2026: T3"
+    },
+    {
+      "id": "E3_T4",
+      "global_idx": 27,
+      "era_idx": 2,
+      "era_name": "2026",
+      "topic_idx": 3,
+      "words": [
+        "management",
+        "governance",
+        "digital",
+        "data",
+        "research",
+        "business",
+        "engineering",
+        "supply",
+        "science",
+        "chain",
+        "process",
+        "knowledge",
+        "supply chain",
+        "organizational",
+        "innovation",
+        "transformation",
+        "sustainable",
+        "resource",
+        "adoption",
+        "sustainability",
+        "systems",
+        "knowledge management",
+        "human",
+        "framework",
+        "risk"
+      ],
+      "weighted_words": [
+        [
+          "management",
+          1.0
+        ],
+        [
+          "governance",
+          0.7785
+        ],
+        [
+          "digital",
+          0.5713
+        ],
+        [
+          "data",
+          0.4608
+        ],
+        [
+          "research",
+          0.4482
+        ],
+        [
+          "business",
+          0.447
+        ],
+        [
+          "engineering",
+          0.4114
+        ],
+        [
+          "supply",
+          0.3946
+        ],
+        [
+          "science",
+          0.3744
+        ],
+        [
+          "chain",
+          0.3698
+        ],
+        [
+          "process",
+          0.3672
+        ],
+        [
+          "knowledge",
+          0.3608
+        ],
+        [
+          "supply chain",
+          0.3556
+        ],
+        [
+          "organizational",
+          0.3507
+        ],
+        [
+          "innovation",
+          0.315
+        ],
+        [
+          "transformation",
+          0.3141
+        ],
+        [
+          "sustainable",
+          0.2909
+        ],
+        [
+          "resource",
+          0.2824
+        ],
+        [
+          "adoption",
+          0.2813
+        ],
+        [
+          "sustainability",
+          0.2811
+        ],
+        [
+          "systems",
+          0.2779
+        ],
+        [
+          "knowledge management",
+          0.2723
+        ],
+        [
+          "human",
+          0.2587
+        ],
+        [
+          "framework",
+          0.2584
+        ],
+        [
+          "risk",
+          0.2566
+        ]
+      ],
+      "medoid_titles": [
+        "Artificial intelligence and digital transformation for sustainable supply chain performance",
+        "OM Forum\u2014Supply Chain Management in the AI Era: A Vision Statement from the Operations Management Community",
+        "Artificial intelligence-enabled sustainability in sme supply chains: a systematic and bibliometric literature review"
+      ],
+      "vol": 2338,
+      "default_label": "2026: T4"
+    },
+    {
+      "id": "E3_T5",
+      "global_idx": 28,
+      "era_idx": 2,
+      "era_name": "2026",
+      "topic_idx": 4,
+      "words": [
+        "cancer",
+        "drug",
+        "breast",
+        "breast cancer",
+        "discovery",
+        "tumor",
+        "screening",
+        "molecular",
+        "oncology",
+        "drug discovery",
+        "precision",
+        "medicine",
+        "biology",
+        "treatment",
+        "lung",
+        "cell",
+        "multiomics",
+        "therapy",
+        "immune",
+        "therapeutic",
+        "lung cancer",
+        "precision medicine",
+        "computational",
+        "resistance",
+        "prostate"
+      ],
+      "weighted_words": [
+        [
+          "cancer",
+          1.0
+        ],
+        [
+          "drug",
+          0.5337
+        ],
+        [
+          "breast",
+          0.4368
+        ],
+        [
+          "breast cancer",
+          0.303
+        ],
+        [
+          "discovery",
+          0.2661
+        ],
+        [
+          "tumor",
+          0.2479
+        ],
+        [
+          "screening",
+          0.2227
+        ],
+        [
+          "molecular",
+          0.2096
+        ],
+        [
+          "oncology",
+          0.2092
+        ],
+        [
+          "drug discovery",
+          0.2017
+        ],
+        [
+          "precision",
+          0.1965
+        ],
+        [
+          "medicine",
+          0.1859
+        ],
+        [
+          "biology",
+          0.1726
+        ],
+        [
+          "treatment",
+          0.1679
+        ],
+        [
+          "lung",
+          0.1543
+        ],
+        [
+          "cell",
+          0.1394
+        ],
+        [
+          "multiomics",
+          0.1338
+        ],
+        [
+          "therapy",
+          0.1326
+        ],
+        [
+          "immune",
+          0.1257
+        ],
+        [
+          "therapeutic",
+          0.1249
+        ],
+        [
+          "lung cancer",
+          0.1247
+        ],
+        [
+          "precision medicine",
+          0.1219
+        ],
+        [
+          "computational",
+          0.1213
+        ],
+        [
+          "resistance",
+          0.1192
+        ],
+        [
+          "prostate",
+          0.1072
+        ]
+      ],
+      "medoid_titles": [
+        "Towards Precision Oncology: How Advances in Cancer Genomics, Immunobiology and Artificial Intelligence Will Change Molecular Diagnostics",
+        "Comparison of Artificial Intelligence Detection and Short-Term Breast Cancer Risk Models within and beyond Their Intended Use in Mammography Screening",
+        "Multi-omics integration in deciphering non-small cell lung cancer drug resistance: current status, challenges, and future prospects"
+      ],
+      "vol": 970,
+      "default_label": "2026: T5"
+    },
+    {
+      "id": "E3_T6",
+      "global_idx": 29,
+      "era_idx": 2,
+      "era_name": "2026",
+      "topic_idx": 5,
+      "words": [
+        "learning",
+        "neural",
+        "data",
+        "network",
+        "machine",
+        "feature",
+        "machine learning",
+        "detection",
+        "deep",
+        "model",
+        "neural network",
+        "deep learning",
+        "networks",
+        "classification",
+        "recognition",
+        "computer",
+        "prediction",
+        "fusion",
+        "explainable",
+        "mining",
+        "framework",
+        "image",
+        "neural networks",
+        "models",
+        "data mining"
+      ],
+      "weighted_words": [
+        [
+          "learning",
+          1.0
+        ],
+        [
+          "neural",
+          0.5913
+        ],
+        [
+          "data",
+          0.5715
+        ],
+        [
+          "network",
+          0.5584
+        ],
+        [
+          "machine",
+          0.54
+        ],
+        [
+          "feature",
+          0.5299
+        ],
+        [
+          "machine learning",
+          0.4685
+        ],
+        [
+          "detection",
+          0.4622
+        ],
+        [
+          "deep",
+          0.4401
+        ],
+        [
+          "model",
+          0.4135
+        ],
+        [
+          "neural network",
+          0.362
+        ],
+        [
+          "deep learning",
+          0.35
+        ],
+        [
+          "networks",
+          0.34
+        ],
+        [
+          "classification",
+          0.3251
+        ],
+        [
+          "recognition",
+          0.3049
+        ],
+        [
+          "computer",
+          0.3017
+        ],
+        [
+          "prediction",
+          0.2814
+        ],
+        [
+          "fusion",
+          0.2725
+        ],
+        [
+          "explainable",
+          0.2632
+        ],
+        [
+          "mining",
+          0.2586
+        ],
+        [
+          "framework",
+          0.2542
+        ],
+        [
+          "image",
+          0.2522
+        ],
+        [
+          "neural networks",
+          0.2506
+        ],
+        [
+          "models",
+          0.2491
+        ],
+        [
+          "data mining",
+          0.2464
+        ]
+      ],
+      "medoid_titles": [
+        "Demystifying Machine Learning in Artificial Intelligence",
+        "A Comparative Evaluation of Machine Learning, Deep Learning, and Vision Transformer Models for Alzheimer\u2019s Disease Classification",
+        "Fine\u2010Grained Hybrid Attention\u2010Aware Deep Learning Framework for Automated Multi\u2010Layer Cyberattack Detection in IoT\u2010Cloud Environments"
+      ],
+      "vol": 3283,
+      "default_label": "2026: T6"
+    },
+    {
+      "id": "E3_T7",
+      "global_idx": 30,
+      "era_idx": 2,
+      "era_name": "2026",
+      "topic_idx": 6,
+      "words": [
+        "diagnostic",
+        "imaging",
+        "accuracy",
+        "diagnostic accuracy",
+        "studies",
+        "diagnosis",
+        "sensitivity",
+        "performance",
+        "medical",
+        "validation",
+        "review",
+        "specificity",
+        "systematic",
+        "image",
+        "segmentation",
+        "detection",
+        "tomography",
+        "radiology",
+        "medicine",
+        "disease",
+        "systematic review",
+        "oral",
+        "clinical",
+        "dental",
+        "external"
+      ],
+      "weighted_words": [
+        [
+          "diagnostic",
+          1.0
+        ],
+        [
+          "imaging",
+          0.7936
+        ],
+        [
+          "accuracy",
+          0.584
+        ],
+        [
+          "diagnostic accuracy",
+          0.4866
+        ],
+        [
+          "studies",
+          0.4849
+        ],
+        [
+          "diagnosis",
+          0.4326
+        ],
+        [
+          "sensitivity",
+          0.4056
+        ],
+        [
+          "performance",
+          0.3686
+        ],
+        [
+          "medical",
+          0.3523
+        ],
+        [
+          "validation",
+          0.3514
+        ],
+        [
+          "review",
+          0.3496
+        ],
+        [
+          "specificity",
+          0.3383
+        ],
+        [
+          "systematic",
+          0.3342
+        ],
+        [
+          "image",
+          0.3161
+        ],
+        [
+          "segmentation",
+          0.3089
+        ],
+        [
+          "detection",
+          0.3071
+        ],
+        [
+          "tomography",
+          0.3008
+        ],
+        [
+          "radiology",
+          0.3007
+        ],
+        [
+          "medicine",
+          0.2936
+        ],
+        [
+          "disease",
+          0.284
+        ],
+        [
+          "systematic review",
+          0.2838
+        ],
+        [
+          "oral",
+          0.2819
+        ],
+        [
+          "clinical",
+          0.2778
+        ],
+        [
+          "dental",
+          0.2703
+        ],
+        [
+          "external",
+          0.2673
+        ]
+      ],
+      "medoid_titles": [
+        "Comparing Traditional Versus AI\u2010Assisted TMJ Disorder Management Approaches: A Systematic Review and Meta\u2010Analysis",
+        "Artificial intelligence in imaging-based diagnosis of temporomandibular disorders: A systematic review and meta-analysis of diagnostic accuracy",
+        "Diagnostic Accuracy of Medical Imaging\u2013Based Artificial Intelligence for Osteonecrosis of the Femoral Head: Systematic Review and Meta-Analysis"
+      ],
+      "vol": 1699,
+      "default_label": "2026: T7"
+    },
+    {
+      "id": "E3_T8",
+      "global_idx": 31,
+      "era_idx": 2,
+      "era_name": "2026",
+      "topic_idx": 7,
+      "words": [
+        "health",
+        "care",
+        "public",
+        "mental",
+        "public health",
+        "mental health",
+        "health care",
+        "healthcare",
+        "digital health",
+        "digital",
+        "equity",
+        "data",
+        "policy",
+        "patient",
+        "governance",
+        "privacy",
+        "surveillance",
+        "health equity",
+        "medical",
+        "informatics",
+        "health policy",
+        "population",
+        "services",
+        "disease",
+        "global"
+      ],
+      "weighted_words": [
+        [
+          "health",
+          1.0
+        ],
+        [
+          "care",
+          0.2774
+        ],
+        [
+          "public",
+          0.2494
+        ],
+        [
+          "mental",
+          0.2317
+        ],
+        [
+          "public health",
+          0.2205
+        ],
+        [
+          "mental health",
+          0.2134
+        ],
+        [
+          "health care",
+          0.1984
+        ],
+        [
+          "healthcare",
+          0.1848
+        ],
+        [
+          "digital health",
+          0.118
+        ],
+        [
+          "digital",
+          0.117
+        ],
+        [
+          "equity",
+          0.094
+        ],
+        [
+          "data",
+          0.079
+        ],
+        [
+          "policy",
+          0.0778
+        ],
+        [
+          "patient",
+          0.0734
+        ],
+        [
+          "governance",
+          0.0709
+        ],
+        [
+          "privacy",
+          0.0659
+        ],
+        [
+          "surveillance",
+          0.0636
+        ],
+        [
+          "health equity",
+          0.0605
+        ],
+        [
+          "medical",
+          0.0602
+        ],
+        [
+          "informatics",
+          0.0579
+        ],
+        [
+          "health policy",
+          0.056
+        ],
+        [
+          "population",
+          0.0553
+        ],
+        [
+          "services",
+          0.0528
+        ],
+        [
+          "disease",
+          0.0522
+        ],
+        [
+          "global",
+          0.0506
+        ]
+      ],
+      "medoid_titles": [
+        "The Lancet Public Health at 10",
+        "Artificial Intelligence and Health Equity",
+        "Reimagining Governmental State and Local Public Health Practice in the Era of Artificial Intelligence: Why Public Health Must Engage With AI Now."
+      ],
+      "vol": 862,
+      "default_label": "2026: T8"
+    },
+    {
+      "id": "E3_T9",
+      "global_idx": 32,
+      "era_idx": 2,
+      "era_name": "2026",
+      "topic_idx": 8,
+      "words": [
+        "energy",
+        "environmental",
+        "consumption",
+        "sustainable",
+        "renewable",
+        "energy consumption",
+        "renewable energy",
+        "engineering",
+        "power",
+        "carbon",
+        "optimization",
+        "sustainability",
+        "storage",
+        "green",
+        "control",
+        "systems",
+        "electricity",
+        "smart",
+        "emissions",
+        "water",
+        "efficiency",
+        "thermal",
+        "energy storage",
+        "energy use",
+        "grid"
+      ],
+      "weighted_words": [
+        [
+          "energy",
+          1.0
+        ],
+        [
+          "environmental",
+          0.256
+        ],
+        [
+          "consumption",
+          0.2001
+        ],
+        [
+          "sustainable",
+          0.1889
+        ],
+        [
+          "renewable",
+          0.1874
+        ],
+        [
+          "energy consumption",
+          0.1658
+        ],
+        [
+          "renewable energy",
+          0.1652
+        ],
+        [
+          "engineering",
+          0.1641
+        ],
+        [
+          "power",
+          0.1588
+        ],
+        [
+          "carbon",
+          0.1461
+        ],
+        [
+          "optimization",
+          0.1413
+        ],
+        [
+          "sustainability",
+          0.1295
+        ],
+        [
+          "storage",
+          0.129
+        ],
+        [
+          "green",
+          0.1193
+        ],
+        [
+          "control",
+          0.1178
+        ],
+        [
+          "systems",
+          0.1123
+        ],
+        [
+          "electricity",
+          0.1051
+        ],
+        [
+          "smart",
+          0.1043
+        ],
+        [
+          "emissions",
+          0.104
+        ],
+        [
+          "water",
+          0.1001
+        ],
+        [
+          "efficiency",
+          0.0975
+        ],
+        [
+          "thermal",
+          0.0973
+        ],
+        [
+          "energy storage",
+          0.0958
+        ],
+        [
+          "energy use",
+          0.0948
+        ],
+        [
+          "grid",
+          0.0947
+        ]
+      ],
+      "medoid_titles": [
+        "Energy storage meets intelligence: Towards AI-driven energy management, system design and smart operation with energy-usage awareness",
+        "Electrochemical energy transition technologies in advancing circular economy - a review",
+        "Predicting energy prices and renewable energy adoption through an optimized tree-based learning framework with explainable artificial intelligence"
+      ],
+      "vol": 770,
+      "default_label": "2026: T9"
+    },
+    {
+      "id": "E3_T10",
+      "global_idx": 33,
+      "era_idx": 2,
+      "era_name": "2026",
+      "topic_idx": 9,
+      "words": [
+        "financial",
+        "article",
+        "market",
+        "article focuses",
+        "billion",
+        "focuses",
+        "investment",
+        "inc",
+        "companies",
+        "capital",
+        "banking",
+        "industry",
+        "technology",
+        "services",
+        "economic",
+        "stocks",
+        "stock",
+        "growth",
+        "finance",
+        "investments",
+        "revenue",
+        "anthropic",
+        "company",
+        "amid",
+        "markets"
+      ],
+      "weighted_words": [
+        [
+          "financial",
+          1.0
+        ],
+        [
+          "article",
+          0.9873
+        ],
+        [
+          "market",
+          0.9034
+        ],
+        [
+          "article focuses",
+          0.7586
+        ],
+        [
+          "billion",
+          0.7449
+        ],
+        [
+          "focuses",
+          0.714
+        ],
+        [
+          "investment",
+          0.6775
+        ],
+        [
+          "inc",
+          0.6414
+        ],
+        [
+          "companies",
+          0.5651
+        ],
+        [
+          "capital",
+          0.5604
+        ],
+        [
+          "banking",
+          0.5487
+        ],
+        [
+          "industry",
+          0.5104
+        ],
+        [
+          "technology",
+          0.5043
+        ],
+        [
+          "services",
+          0.493
+        ],
+        [
+          "economic",
+          0.49
+        ],
+        [
+          "stocks",
+          0.4652
+        ],
+        [
+          "stock",
+          0.4635
+        ],
+        [
+          "growth",
+          0.4401
+        ],
+        [
+          "finance",
+          0.439
+        ],
+        [
+          "investments",
+          0.4267
+        ],
+        [
+          "revenue",
+          0.4265
+        ],
+        [
+          "anthropic",
+          0.4035
+        ],
+        [
+          "company",
+          0.4011
+        ],
+        [
+          "amid",
+          0.3975
+        ],
+        [
+          "markets",
+          0.3918
+        ]
+      ],
+      "medoid_titles": [
+        "Tech Stocks Rally as Nvidia Fuels Bets on AI Trade: Markets Wrap.",
+        "Chip Stocks Tumble on AI Anxiety as Oil Climbs: Markets Wrap.",
+        "Stock Slide Extends on AI Jitters, Oil Above $100: Markets Wrap."
+      ],
+      "vol": 1598,
+      "default_label": "2026: T10"
+    },
+    {
+      "id": "E3_T11",
+      "global_idx": 34,
+      "era_idx": 2,
+      "era_name": "2026",
+      "topic_idx": 10,
+      "words": [
+        "social",
+        "psychology",
+        "cognitive",
+        "perceived",
+        "generative",
+        "trust",
+        "acceptance",
+        "human",
+        "use",
+        "theory",
+        "intention",
+        "emotional",
+        "social psychology",
+        "perception",
+        "anxiety",
+        "psychological",
+        "genai",
+        "attitudes",
+        "cognition",
+        "technology",
+        "interaction",
+        "adoption",
+        "behavioral",
+        "structural equation",
+        "equation"
+      ],
+      "weighted_words": [
+        [
+          "social",
+          1.0
+        ],
+        [
+          "psychology",
+          0.8018
+        ],
+        [
+          "cognitive",
+          0.7725
+        ],
+        [
+          "perceived",
+          0.6959
+        ],
+        [
+          "generative",
+          0.4793
+        ],
+        [
+          "trust",
+          0.4398
+        ],
+        [
+          "acceptance",
+          0.4046
+        ],
+        [
+          "human",
+          0.3579
+        ],
+        [
+          "use",
+          0.3507
+        ],
+        [
+          "theory",
+          0.3502
+        ],
+        [
+          "intention",
+          0.3322
+        ],
+        [
+          "emotional",
+          0.3243
+        ],
+        [
+          "social psychology",
+          0.2984
+        ],
+        [
+          "perception",
+          0.2869
+        ],
+        [
+          "anxiety",
+          0.2777
+        ],
+        [
+          "psychological",
+          0.2558
+        ],
+        [
+          "genai",
+          0.2447
+        ],
+        [
+          "attitudes",
+          0.2443
+        ],
+        [
+          "cognition",
+          0.2369
+        ],
+        [
+          "technology",
+          0.2359
+        ],
+        [
+          "interaction",
+          0.2318
+        ],
+        [
+          "adoption",
+          0.2309
+        ],
+        [
+          "behavioral",
+          0.2287
+        ],
+        [
+          "structural equation",
+          0.222
+        ],
+        [
+          "equation",
+          0.2211
+        ]
+      ],
+      "medoid_titles": [
+        "Determinants of Intention to Use Artificial Intelligence in Online Cosmetic Shopping: An Integrated Technology Acceptance \u2013 Unified Theory of Acceptance and Use of Technology Model",
+        "Acceptance and use of GenAI among medical and health sciences students in Saudi Arabia: an extended TAM study",
+        "How Do Chinese Pre\u2010Service Teachers Navigate Cognitive\u2010Emotional Patterns to Accept GenAI in Teaching? An Expanded AIDUA Framework Perspective"
+      ],
+      "vol": 1711,
+      "default_label": "2026: T11"
+    },
+    {
+      "id": "E3_T12",
+      "global_idx": 35,
+      "era_idx": 2,
+      "era_name": "2026",
+      "topic_idx": 11,
+      "words": [
+        "nursing",
+        "literacy",
+        "nursing students",
+        "nurses",
+        "students",
+        "attitudes",
+        "nursing education",
+        "care",
+        "education",
+        "nurse",
+        "anxiety",
+        "attitudes toward",
+        "scale",
+        "practice",
+        "nursing practice",
+        "healthcare",
+        "toward",
+        "nursing care",
+        "qualitative",
+        "nurse education",
+        "readiness",
+        "among",
+        "crosssectional",
+        "clinical",
+        "medical education"
+      ],
+      "weighted_words": [
+        [
+          "nursing",
+          1.0
+        ],
+        [
+          "literacy",
+          0.3363
+        ],
+        [
+          "nursing students",
+          0.2487
+        ],
+        [
+          "nurses",
+          0.2301
+        ],
+        [
+          "students",
+          0.2217
+        ],
+        [
+          "attitudes",
+          0.2033
+        ],
+        [
+          "nursing education",
+          0.1914
+        ],
+        [
+          "care",
+          0.1398
+        ],
+        [
+          "education",
+          0.1372
+        ],
+        [
+          "nurse",
+          0.1346
+        ],
+        [
+          "anxiety",
+          0.1225
+        ],
+        [
+          "attitudes toward",
+          0.1109
+        ],
+        [
+          "scale",
+          0.0957
+        ],
+        [
+          "practice",
+          0.0937
+        ],
+        [
+          "nursing practice",
+          0.0933
+        ],
+        [
+          "healthcare",
+          0.0892
+        ],
+        [
+          "toward",
+          0.0866
+        ],
+        [
+          "nursing care",
+          0.077
+        ],
+        [
+          "qualitative",
+          0.0764
+        ],
+        [
+          "nurse education",
+          0.0755
+        ],
+        [
+          "readiness",
+          0.0719
+        ],
+        [
+          "among",
+          0.0716
+        ],
+        [
+          "crosssectional",
+          0.0696
+        ],
+        [
+          "clinical",
+          0.0681
+        ],
+        [
+          "medical education",
+          0.0665
+        ]
+      ],
+      "medoid_titles": [
+        "Building a predictive model for nursing students\u2019 use of artificial intelligence: advancing technology acceptance and application in nursing education",
+        "Attitudes toward artificial intelligence in nursing education, research, and clinical practice: a cross-sectional survey of Iranian faculty, nurses, and students",
+        "Assessment of Artificial Intelligence Attitudes, Literacy, and Self\u2010Efficacy in Nursing Students"
+      ],
+      "vol": 434,
+      "default_label": "2026: T12"
+    },
+    {
+      "id": "E4_T1",
+      "global_idx": 36,
+      "era_idx": 3,
+      "era_name": "2027",
+      "topic_idx": 0,
+      "words": [
+        "game",
+        "deception",
+        "game deception",
+        "deception subterfuge",
+        "subterfuge game",
+        "subterfuge",
+        "game intelligences",
+        "confidence game",
+        "intelligences",
+        "confidence",
+        "genai",
+        "literacy",
+        "behaviors",
+        "bias",
+        "genai literacy",
+        "understand",
+        "prompt",
+        "qualitative",
+        "public",
+        "computer",
+        "work",
+        "generative",
+        "becomes",
+        "social",
+        "biases"
+      ],
+      "weighted_words": [
+        [
+          "game",
+          1.0
+        ],
+        [
+          "deception",
+          0.5228
+        ],
+        [
+          "game deception",
+          0.5228
+        ],
+        [
+          "deception subterfuge",
+          0.5228
+        ],
+        [
+          "subterfuge game",
+          0.5228
+        ],
+        [
+          "subterfuge",
+          0.5228
+        ],
+        [
+          "game intelligences",
+          0.5228
+        ],
+        [
+          "confidence game",
+          0.5228
+        ],
+        [
+          "intelligences",
+          0.5228
+        ],
+        [
+          "confidence",
+          0.4972
+        ],
+        [
+          "genai",
+          0.0228
+        ],
+        [
+          "literacy",
+          0.014
+        ],
+        [
+          "behaviors",
+          0.0109
+        ],
+        [
+          "bias",
+          0.0091
+        ],
+        [
+          "genai literacy",
+          0.0059
+        ],
+        [
+          "understand",
+          0.0058
+        ],
+        [
+          "prompt",
+          0.0053
+        ],
+        [
+          "qualitative",
+          0.0048
+        ],
+        [
+          "public",
+          0.0043
+        ],
+        [
+          "computer",
+          0.0036
+        ],
+        [
+          "work",
+          0.0033
+        ],
+        [
+          "generative",
+          0.003
+        ],
+        [
+          "becomes",
+          0.0026
+        ],
+        [
+          "social",
+          0.0026
+        ],
+        [
+          "biases",
+          0.0026
+        ]
+      ],
+      "medoid_titles": [
+        "Confidence Game: Intelligence, Deception, and Subterfuge",
+        "Confidence Game: Intelligence, Deception, and Subterfuge",
+        "Confidence Game: Intelligence, Deception, and Subterfuge"
+      ],
+      "vol": 5,
+      "default_label": "2027: T1"
+    },
+    {
+      "id": "E4_T2",
+      "global_idx": 37,
+      "era_idx": 3,
+      "era_name": "2027",
+      "topic_idx": 1,
+      "words": [
+        "development",
+        "digital",
+        "genai",
+        "education",
+        "learning",
+        "sustainable",
+        "systems",
+        "research",
+        "training",
+        "data",
+        "language",
+        "defi",
+        "tracking",
+        "models",
+        "energy",
+        "human",
+        "sustainable development",
+        "university",
+        "generative",
+        "legal",
+        "creative",
+        "assessment",
+        "model",
+        "management",
+        "risk"
+      ],
+      "weighted_words": [
+        [
+          "development",
+          1.0
+        ],
+        [
+          "digital",
+          0.9688
+        ],
+        [
+          "genai",
+          0.9209
+        ],
+        [
+          "education",
+          0.9185
+        ],
+        [
+          "learning",
+          0.8618
+        ],
+        [
+          "sustainable",
+          0.8368
+        ],
+        [
+          "systems",
+          0.8254
+        ],
+        [
+          "research",
+          0.7356
+        ],
+        [
+          "training",
+          0.7072
+        ],
+        [
+          "data",
+          0.7054
+        ],
+        [
+          "language",
+          0.6664
+        ],
+        [
+          "defi",
+          0.627
+        ],
+        [
+          "tracking",
+          0.6171
+        ],
+        [
+          "models",
+          0.6082
+        ],
+        [
+          "energy",
+          0.5728
+        ],
+        [
+          "human",
+          0.5622
+        ],
+        [
+          "sustainable development",
+          0.5568
+        ],
+        [
+          "university",
+          0.5532
+        ],
+        [
+          "generative",
+          0.5296
+        ],
+        [
+          "legal",
+          0.5275
+        ],
+        [
+          "creative",
+          0.5216
+        ],
+        [
+          "assessment",
+          0.5146
+        ],
+        [
+          "model",
+          0.51
+        ],
+        [
+          "management",
+          0.4985
+        ],
+        [
+          "risk",
+          0.4916
+        ]
+      ],
+      "medoid_titles": [
+        "Digital Renewal of University Education: Barriers, Opportunities, and Contributions to Sustainable Development Goals (SDGs)",
+        "Intellectual Landscape of Technical and Vocational Education and Training: Knowledge Bases, Fronts, and Global Collaboration",
+        "Training and Institutional Guidelines in Teachers\u2019 Adoption of Generative Artificial Intelligence: Bibliometric Analysis, Empirical Evidence, and Implications for Quality Education and Sustainable Development Goals (SDGs)"
+      ],
+      "vol": 37,
+      "default_label": "2027: T2"
+    },
+    {
+      "id": "E4_T3",
+      "global_idx": 38,
+      "era_idx": 3,
+      "era_name": "2027",
+      "topic_idx": 2,
+      "words": [
+        "love",
+        "science",
+        "ethics",
+        "animation",
+        "emotional",
+        "simulation",
+        "fiction",
+        "science fictions",
+        "science fiction",
+        "fictions",
+        "service",
+        "design",
+        "digital",
+        "tools",
+        "contributors",
+        "popular",
+        "narratives",
+        "aimediated",
+        "world",
+        "stories",
+        "media",
+        "television",
+        "life",
+        "meaning",
+        "volume"
+      ],
+      "weighted_words": [
+        [
+          "love",
+          1.0
+        ],
+        [
+          "science",
+          0.13
+        ],
+        [
+          "ethics",
+          0.1022
+        ],
+        [
+          "animation",
+          0.1003
+        ],
+        [
+          "emotional",
+          0.0992
+        ],
+        [
+          "simulation",
+          0.0932
+        ],
+        [
+          "fiction",
+          0.0866
+        ],
+        [
+          "science fictions",
+          0.0866
+        ],
+        [
+          "science fiction",
+          0.0866
+        ],
+        [
+          "fictions",
+          0.0837
+        ],
+        [
+          "service",
+          0.0817
+        ],
+        [
+          "design",
+          0.0782
+        ],
+        [
+          "digital",
+          0.078
+        ],
+        [
+          "tools",
+          0.0677
+        ],
+        [
+          "contributors",
+          0.0586
+        ],
+        [
+          "popular",
+          0.0585
+        ],
+        [
+          "narratives",
+          0.0469
+        ],
+        [
+          "aimediated",
+          0.0344
+        ],
+        [
+          "world",
+          0.032
+        ],
+        [
+          "stories",
+          0.0313
+        ],
+        [
+          "media",
+          0.0313
+        ],
+        [
+          "television",
+          0.0273
+        ],
+        [
+          "life",
+          0.0245
+        ],
+        [
+          "meaning",
+          0.023
+        ],
+        [
+          "volume",
+          0.0214
+        ]
+      ],
+      "medoid_titles": [
+        "The AI/Doll versus the Icon: Love and Reflexive Idolatry in Gekidol and Ave Mujica",
+        "Artificial Love and the Mormon Theology of Physicality in Orson Scott Card\u2019s Enderverse",
+        "Designing Digital Love: Animation, AI Tools, and the Ethics of Emotional Simulation"
+      ],
+      "vol": 6,
+      "default_label": "2027: T3"
+    }
+  ],
+  "node_colors": [
+    "#aec7e8",
+    "#ffbb78",
+    "#98df8a",
+    "#ff9896",
+    "#c5b0d5",
+    "#c49c94",
+    "#f7b6d2",
+    "#c7c7c7",
+    "#dbdb8d",
+    "#9edae5",
+    "#aec7e8",
+    "#ffbb78",
+    "#aec7e8",
+    "#ffbb78",
+    "#98df8a",
+    "#ff9896",
+    "#c5b0d5",
+    "#c49c94",
+    "#f7b6d2",
+    "#c7c7c7",
+    "#dbdb8d",
+    "#9edae5",
+    "#aec7e8",
+    "#ffbb78",
+    "#aec7e8",
+    "#ffbb78",
+    "#98df8a",
+    "#ff9896",
+    "#c5b0d5",
+    "#c49c94",
+    "#f7b6d2",
+    "#c7c7c7",
+    "#dbdb8d",
+    "#9edae5",
+    "#aec7e8",
+    "#ffbb78",
+    "#aec7e8",
+    "#ffbb78",
+    "#98df8a"
+  ],
+  "links_source": [
+    0,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    10,
+    11,
+    12,
+    12,
+    12,
+    13,
+    13,
+    15,
+    15,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    20,
+    21,
+    21,
+    22,
+    22,
+    23,
+    23,
+    24,
+    25,
+    27,
+    29
+  ],
+  "links_target": [
+    12,
+    18,
+    15,
+    20,
+    15,
+    21,
+    13,
+    23,
+    14,
+    20,
+    17,
+    19,
+    21,
+    16,
+    12,
+    18,
+    22,
+    24,
+    26,
+    29,
+    25,
+    35,
+    26,
+    31,
+    35,
+    24,
+    28,
+    27,
+    28,
+    26,
+    31,
+    26,
+    30,
+    25,
+    34,
+    25,
+    35,
+    37,
+    37,
+    37,
+    37
+  ],
+  "links_value": [
+    5412,
+    5323,
+    1367,
+    4811,
+    4004,
+    3003,
+    4152,
+    1431,
+    2808,
+    1910,
+    3770,
+    1939,
+    461,
+    874,
+    723,
+    990,
+    1011,
+    1207,
+    872,
+    3689,
+    7303,
+    1634,
+    6948,
+    2370,
+    1847,
+    2388,
+    2486,
+    11901,
+    729,
+    853,
+    4255,
+    1794,
+    9666,
+    955,
+    1119,
+    389,
+    1548,
+    1435,
+    2902,
+    5420,
+    4644
+  ],
+  "links_color": [
+    "rgba(174, 199, 232, 0.4)",
+    "rgba(255, 187, 120, 0.4)",
+    "rgba(152, 223, 138, 0.4)",
+    "rgba(152, 223, 138, 0.4)",
+    "rgba(255, 152, 150, 0.4)",
+    "rgba(255, 152, 150, 0.4)",
+    "rgba(197, 176, 213, 0.4)",
+    "rgba(197, 176, 213, 0.4)",
+    "rgba(196, 156, 148, 0.4)",
+    "rgba(196, 156, 148, 0.4)",
+    "rgba(247, 182, 210, 0.4)",
+    "rgba(199, 199, 199, 0.4)",
+    "rgba(219, 219, 141, 0.4)",
+    "rgba(158, 218, 229, 0.4)",
+    "rgba(174, 199, 232, 0.4)",
+    "rgba(174, 199, 232, 0.4)",
+    "rgba(255, 187, 120, 0.4)",
+    "rgba(174, 199, 232, 0.4)",
+    "rgba(174, 199, 232, 0.4)",
+    "rgba(174, 199, 232, 0.4)",
+    "rgba(255, 187, 120, 0.4)",
+    "rgba(255, 187, 120, 0.4)",
+    "rgba(255, 152, 150, 0.4)",
+    "rgba(255, 152, 150, 0.4)",
+    "rgba(255, 152, 150, 0.4)",
+    "rgba(197, 176, 213, 0.4)",
+    "rgba(196, 156, 148, 0.4)",
+    "rgba(247, 182, 210, 0.4)",
+    "rgba(199, 199, 199, 0.4)",
+    "rgba(219, 219, 141, 0.4)",
+    "rgba(219, 219, 141, 0.4)",
+    "rgba(158, 218, 229, 0.4)",
+    "rgba(158, 218, 229, 0.4)",
+    "rgba(174, 199, 232, 0.4)",
+    "rgba(174, 199, 232, 0.4)",
+    "rgba(255, 187, 120, 0.4)",
+    "rgba(255, 187, 120, 0.4)",
+    "rgba(174, 199, 232, 0.4)",
+    "rgba(255, 187, 120, 0.4)",
+    "rgba(255, 152, 150, 0.4)",
+    "rgba(196, 156, 148, 0.4)"
+  ],
+  "links_records": [
+    {
+      "Source Era": "1828-2023",
+      "Source Topic": "Topic 1",
+      "Source Node ID": "E1_T1",
+      "Target Era": "2024-2025",
+      "Target Topic": "Topic 1",
+      "Target Node ID": "E2_T1",
+      "Jaccard Similarity": 0.5484,
+      "Flow Weight": 5412
+    },
+    {
+      "Source Era": "1828-2023",
+      "Source Topic": "Topic 2",
+      "Source Node ID": "E1_T2",
+      "Target Era": "2024-2025",
+      "Target Topic": "Topic 7",
+      "Target Node ID": "E2_T7",
+      "Jaccard Similarity": 0.3811,
+      "Flow Weight": 5323
+    },
+    {
+      "Source Era": "1828-2023",
+      "Source Topic": "Topic 3",
+      "Source Node ID": "E1_T3",
+      "Target Era": "2024-2025",
+      "Target Topic": "Topic 4",
+      "Target Node ID": "E2_T4",
+      "Jaccard Similarity": 0.1608,
+      "Flow Weight": 1367
+    },
+    {
+      "Source Era": "1828-2023",
+      "Source Topic": "Topic 3",
+      "Source Node ID": "E1_T3",
+      "Target Era": "2024-2025",
+      "Target Topic": "Topic 9",
+      "Target Node ID": "E2_T9",
+      "Jaccard Similarity": 0.5654,
+      "Flow Weight": 4811
+    },
+    {
+      "Source Era": "1828-2023",
+      "Source Topic": "Topic 4",
+      "Source Node ID": "E1_T4",
+      "Target Era": "2024-2025",
+      "Target Topic": "Topic 4",
+      "Target Node ID": "E2_T4",
+      "Jaccard Similarity": 0.3425,
+      "Flow Weight": 4004
+    },
+    {
+      "Source Era": "1828-2023",
+      "Source Topic": "Topic 4",
+      "Source Node ID": "E1_T4",
+      "Target Era": "2024-2025",
+      "Target Topic": "Topic 10",
+      "Target Node ID": "E2_T10",
+      "Jaccard Similarity": 0.257,
+      "Flow Weight": 3003
+    },
+    {
+      "Source Era": "1828-2023",
+      "Source Topic": "Topic 5",
+      "Source Node ID": "E1_T5",
+      "Target Era": "2024-2025",
+      "Target Topic": "Topic 2",
+      "Target Node ID": "E2_T2",
+      "Jaccard Similarity": 0.5907,
+      "Flow Weight": 4152
+    },
+    {
+      "Source Era": "1828-2023",
+      "Source Topic": "Topic 5",
+      "Source Node ID": "E1_T5",
+      "Target Era": "2024-2025",
+      "Target Topic": "Topic 12",
+      "Target Node ID": "E2_T12",
+      "Jaccard Similarity": 0.2036,
+      "Flow Weight": 1431
+    },
+    {
+      "Source Era": "1828-2023",
+      "Source Topic": "Topic 6",
+      "Source Node ID": "E1_T6",
+      "Target Era": "2024-2025",
+      "Target Topic": "Topic 3",
+      "Target Node ID": "E2_T3",
+      "Jaccard Similarity": 0.1964,
+      "Flow Weight": 2808
+    },
+    {
+      "Source Era": "1828-2023",
+      "Source Topic": "Topic 6",
+      "Source Node ID": "E1_T6",
+      "Target Era": "2024-2025",
+      "Target Topic": "Topic 9",
+      "Target Node ID": "E2_T9",
+      "Jaccard Similarity": 0.1336,
+      "Flow Weight": 1910
+    },
+    {
+      "Source Era": "1828-2023",
+      "Source Topic": "Topic 7",
+      "Source Node ID": "E1_T7",
+      "Target Era": "2024-2025",
+      "Target Topic": "Topic 6",
+      "Target Node ID": "E2_T6",
+      "Jaccard Similarity": 0.7679,
+      "Flow Weight": 3770
+    },
+    {
+      "Source Era": "1828-2023",
+      "Source Topic": "Topic 8",
+      "Source Node ID": "E1_T8",
+      "Target Era": "2024-2025",
+      "Target Topic": "Topic 8",
+      "Target Node ID": "E2_T8",
+      "Jaccard Similarity": 0.7461,
+      "Flow Weight": 1939
+    },
+    {
+      "Source Era": "1828-2023",
+      "Source Topic": "Topic 9",
+      "Source Node ID": "E1_T9",
+      "Target Era": "2024-2025",
+      "Target Topic": "Topic 10",
+      "Target Node ID": "E2_T10",
+      "Jaccard Similarity": 0.1206,
+      "Flow Weight": 461
+    },
+    {
+      "Source Era": "1828-2023",
+      "Source Topic": "Topic 10",
+      "Source Node ID": "E1_T10",
+      "Target Era": "2024-2025",
+      "Target Topic": "Topic 5",
+      "Target Node ID": "E2_T5",
+      "Jaccard Similarity": 0.1919,
+      "Flow Weight": 874
+    },
+    {
+      "Source Era": "1828-2023",
+      "Source Topic": "Topic 11",
+      "Source Node ID": "E1_T11",
+      "Target Era": "2024-2025",
+      "Target Topic": "Topic 1",
+      "Target Node ID": "E2_T1",
+      "Jaccard Similarity": 0.1485,
+      "Flow Weight": 723
+    },
+    {
+      "Source Era": "1828-2023",
+      "Source Topic": "Topic 11",
+      "Source Node ID": "E1_T11",
+      "Target Era": "2024-2025",
+      "Target Topic": "Topic 7",
+      "Target Node ID": "E2_T7",
+      "Jaccard Similarity": 0.2035,
+      "Flow Weight": 990
+    },
+    {
+      "Source Era": "1828-2023",
+      "Source Topic": "Topic 12",
+      "Source Node ID": "E1_T12",
+      "Target Era": "2024-2025",
+      "Target Topic": "Topic 11",
+      "Target Node ID": "E2_T11",
+      "Jaccard Similarity": 0.1217,
+      "Flow Weight": 1011
+    },
+    {
+      "Source Era": "2024-2025",
+      "Source Topic": "Topic 1",
+      "Source Node ID": "E2_T1",
+      "Target Era": "2026",
+      "Target Topic": "Topic 1",
+      "Target Node ID": "E3_T1",
+      "Jaccard Similarity": 0.1731,
+      "Flow Weight": 1207
+    },
+    {
+      "Source Era": "2024-2025",
+      "Source Topic": "Topic 1",
+      "Source Node ID": "E2_T1",
+      "Target Era": "2026",
+      "Target Topic": "Topic 3",
+      "Target Node ID": "E3_T3",
+      "Jaccard Similarity": 0.1249,
+      "Flow Weight": 872
+    },
+    {
+      "Source Era": "2024-2025",
+      "Source Topic": "Topic 1",
+      "Source Node ID": "E2_T1",
+      "Target Era": "2026",
+      "Target Topic": "Topic 6",
+      "Target Node ID": "E3_T6",
+      "Jaccard Similarity": 0.5286,
+      "Flow Weight": 3689
+    },
+    {
+      "Source Era": "2024-2025",
+      "Source Topic": "Topic 2",
+      "Source Node ID": "E2_T2",
+      "Target Era": "2026",
+      "Target Topic": "Topic 2",
+      "Target Node ID": "E3_T2",
+      "Jaccard Similarity": 0.6457,
+      "Flow Weight": 7303
+    },
+    {
+      "Source Era": "2024-2025",
+      "Source Topic": "Topic 2",
+      "Source Node ID": "E2_T2",
+      "Target Era": "2026",
+      "Target Topic": "Topic 12",
+      "Target Node ID": "E3_T12",
+      "Jaccard Similarity": 0.1445,
+      "Flow Weight": 1634
+    },
+    {
+      "Source Era": "2024-2025",
+      "Source Topic": "Topic 4",
+      "Source Node ID": "E2_T4",
+      "Target Era": "2026",
+      "Target Topic": "Topic 3",
+      "Target Node ID": "E3_T3",
+      "Jaccard Similarity": 0.5268,
+      "Flow Weight": 6948
+    },
+    {
+      "Source Era": "2024-2025",
+      "Source Topic": "Topic 4",
+      "Source Node ID": "E2_T4",
+      "Target Era": "2026",
+      "Target Topic": "Topic 8",
+      "Target Node ID": "E3_T8",
+      "Jaccard Similarity": 0.1798,
+      "Flow Weight": 2370
+    },
+    {
+      "Source Era": "2024-2025",
+      "Source Topic": "Topic 4",
+      "Source Node ID": "E2_T4",
+      "Target Era": "2026",
+      "Target Topic": "Topic 12",
+      "Target Node ID": "E3_T12",
+      "Jaccard Similarity": 0.1401,
+      "Flow Weight": 1847
+    },
+    {
+      "Source Era": "2024-2025",
+      "Source Topic": "Topic 5",
+      "Source Node ID": "E2_T5",
+      "Target Era": "2026",
+      "Target Topic": "Topic 1",
+      "Target Node ID": "E3_T1",
+      "Jaccard Similarity": 0.3098,
+      "Flow Weight": 2388
+    },
+    {
+      "Source Era": "2024-2025",
+      "Source Topic": "Topic 6",
+      "Source Node ID": "E2_T6",
+      "Target Era": "2026",
+      "Target Topic": "Topic 5",
+      "Target Node ID": "E3_T5",
+      "Jaccard Similarity": 0.4915,
+      "Flow Weight": 2486
+    },
+    {
+      "Source Era": "2024-2025",
+      "Source Topic": "Topic 7",
+      "Source Node ID": "E2_T7",
+      "Target Era": "2026",
+      "Target Topic": "Topic 4",
+      "Target Node ID": "E3_T4",
+      "Jaccard Similarity": 0.5678,
+      "Flow Weight": 11901
+    },
+    {
+      "Source Era": "2024-2025",
+      "Source Topic": "Topic 8",
+      "Source Node ID": "E2_T8",
+      "Target Era": "2026",
+      "Target Topic": "Topic 5",
+      "Target Node ID": "E3_T5",
+      "Jaccard Similarity": 0.2605,
+      "Flow Weight": 729
+    },
+    {
+      "Source Era": "2024-2025",
+      "Source Topic": "Topic 9",
+      "Source Node ID": "E2_T9",
+      "Target Era": "2026",
+      "Target Topic": "Topic 3",
+      "Target Node ID": "E3_T3",
+      "Jaccard Similarity": 0.1311,
+      "Flow Weight": 853
+    },
+    {
+      "Source Era": "2024-2025",
+      "Source Topic": "Topic 9",
+      "Source Node ID": "E2_T9",
+      "Target Era": "2026",
+      "Target Topic": "Topic 8",
+      "Target Node ID": "E3_T8",
+      "Jaccard Similarity": 0.6537,
+      "Flow Weight": 4255
+    },
+    {
+      "Source Era": "2024-2025",
+      "Source Topic": "Topic 10",
+      "Source Node ID": "E2_T10",
+      "Target Era": "2026",
+      "Target Topic": "Topic 3",
+      "Target Node ID": "E3_T3",
+      "Jaccard Similarity": 0.1332,
+      "Flow Weight": 1794
+    },
+    {
+      "Source Era": "2024-2025",
+      "Source Topic": "Topic 10",
+      "Source Node ID": "E2_T10",
+      "Target Era": "2026",
+      "Target Topic": "Topic 7",
+      "Target Node ID": "E3_T7",
+      "Jaccard Similarity": 0.7177,
+      "Flow Weight": 9666
+    },
+    {
+      "Source Era": "2024-2025",
+      "Source Topic": "Topic 11",
+      "Source Node ID": "E2_T11",
+      "Target Era": "2026",
+      "Target Topic": "Topic 2",
+      "Target Node ID": "E3_T2",
+      "Jaccard Similarity": 0.1433,
+      "Flow Weight": 955
+    },
+    {
+      "Source Era": "2024-2025",
+      "Source Topic": "Topic 11",
+      "Source Node ID": "E2_T11",
+      "Target Era": "2026",
+      "Target Topic": "Topic 11",
+      "Target Node ID": "E3_T11",
+      "Jaccard Similarity": 0.1679,
+      "Flow Weight": 1119
+    },
+    {
+      "Source Era": "2024-2025",
+      "Source Topic": "Topic 12",
+      "Source Node ID": "E2_T12",
+      "Target Era": "2026",
+      "Target Topic": "Topic 2",
+      "Target Node ID": "E3_T2",
+      "Jaccard Similarity": 0.1611,
+      "Flow Weight": 389
+    },
+    {
+      "Source Era": "2024-2025",
+      "Source Topic": "Topic 12",
+      "Source Node ID": "E2_T12",
+      "Target Era": "2026",
+      "Target Topic": "Topic 12",
+      "Target Node ID": "E3_T12",
+      "Jaccard Similarity": 0.6399,
+      "Flow Weight": 1548
+    },
+    {
+      "Source Era": "2026",
+      "Source Topic": "Topic 1",
+      "Source Node ID": "E3_T1",
+      "Target Era": "2027",
+      "Target Topic": "Topic 2",
+      "Target Node ID": "E4_T2",
+      "Jaccard Similarity": 0.1415,
+      "Flow Weight": 1435
+    },
+    {
+      "Source Era": "2026",
+      "Source Topic": "Topic 2",
+      "Source Node ID": "E3_T2",
+      "Target Era": "2027",
+      "Target Topic": "Topic 2",
+      "Target Node ID": "E4_T2",
+      "Jaccard Similarity": 0.1742,
+      "Flow Weight": 2902
+    },
+    {
+      "Source Era": "2026",
+      "Source Topic": "Topic 4",
+      "Source Node ID": "E3_T4",
+      "Target Era": "2027",
+      "Target Topic": "Topic 2",
+      "Target Node ID": "E4_T2",
+      "Jaccard Similarity": 0.2318,
+      "Flow Weight": 5420
+    },
+    {
+      "Source Era": "2026",
+      "Source Topic": "Topic 6",
+      "Source Node ID": "E3_T6",
+      "Target Era": "2027",
+      "Target Topic": "Topic 2",
+      "Target Node ID": "E4_T2",
+      "Jaccard Similarity": 0.1415,
+      "Flow Weight": 4644
+    }
+  ],
+  "genai_labels": {
+    "E1_T1": {
+      "name": "Machine Learning Foundations",
+      "description": "Explores core algorithms, neural network architectures, and deep learning methodologies applied across diverse scientific and cognitive domains."
+    },
+    "E1_T2": {
+      "name": "Engineering Systems Science",
+      "description": "Examines multidisciplinary intersections of computer science, environmental engineering, and sustainable technological development."
+    },
+    "E1_T3": {
+      "name": "Healthcare Public Policy",
+      "description": "Investigates public health frameworks, healthcare equity, and the socio-economic impacts of digital health interventions."
+    },
+    "E1_T4": {
+      "name": "Clinical Medicine Practices",
+      "description": "Focuses on medical decision-making, intensive care protocols, surgical workflows, and diagnostic radiology applications."
+    },
+    "E1_T5": {
+      "name": "Educational Technology Pedagogy",
+      "description": "Analyzes modern teaching strategies, student learning outcomes, and curriculum development in higher and medical education."
+    },
+    "E1_T6": {
+      "name": "Social Sciences Philosophy",
+      "description": "Surveys humanities, historical perspectives, psychological theories, and philosophical inquiry within the social sciences."
+    },
+    "E1_T7": {
+      "name": "Cancer Screening Diagnostics",
+      "description": "Evaluates early detection methods, imaging modalities, and clinical screening programs for breast, lung, and colorectal malignancies."
+    },
+    "E1_T8": {
+      "name": "Preclinical Drug Discovery",
+      "description": "Reviews computational modeling, molecular design, and bioinformatics approaches to accelerate pharmaceutical drug development."
+    },
+    "E1_T9": {
+      "name": "Infectious Disease Epidemics",
+      "description": "Examines epidemiological forecasting, viral outbreak responses, and ethical policy frameworks during global respiratory pandemics."
+    },
+    "E1_T10": {
+      "name": "Linguistic Literature Studies",
+      "description": "Investigates natural language structures, philology, literary traditions, and linguistic pedagogy in digital media."
+    },
+    "E1_T11": {
+      "name": "Big Data Analytics",
+      "description": "Explores massive dataset mining, information security, data governance, and analytics integration across modern research platforms."
+    },
+    "E1_T12": {
+      "name": "Scholarly Open Publishing",
+      "description": "Focuses on academic journal management, open access policies, peer review integrity, and library science innovations."
+    },
+    "E2_T1": {
+      "name": "Deep Neural Modeling",
+      "description": "Investigates advanced neural network architectures, predictive modeling, and explainable machine learning sensing applications."
+    },
+    "E2_T2": {
+      "name": "Personalized Student Learning",
+      "description": "Examines student-centric educational technologies, literacy development, and adaptive pedagogical frameworks in universities."
+    },
+    "E2_T3": {
+      "name": "Hispanic Academic Research",
+      "description": "Presents bibliometric analyses, multi-agent systems, and educational technology adoption studies published in Spanish."
+    },
+    "E2_T4": {
+      "name": "Clinical Decision Support",
+      "description": "Analyzes patient-centered healthcare delivery, surgical decision support systems, and ethical clinical implementation challenges."
+    },
+    "E2_T5": {
+      "name": "Conversational Generative Models",
+      "description": "Evaluates the performance, reliability, and readability of large language models and medical chatbots like ChatGPT."
+    },
+    "E2_T6": {
+      "name": "Oncological Imaging Analysis",
+      "description": "Focuses on advanced cancer detection, radiological imaging, and AI-driven precision oncology diagnostic tools."
+    },
+    "E2_T7": {
+      "name": "Digital Business Management",
+      "description": "Explores enterprise digital governance, human resource management, sustainable innovation, and corporate technology adoption."
+    },
+    "E2_T8": {
+      "name": "Pharmacological Drug Design",
+      "description": "Reviews artificial intelligence integration in drug discovery pipelines, molecular targeting, and therapeutic delivery."
+    },
+    "E2_T9": {
+      "name": "Global Mental Health",
+      "description": "Investigates population health disparities, digital health equity, and psychiatric support systems in developing regions."
+    },
+    "E2_T10": {
+      "name": "Medical Imaging Diagnostics",
+      "description": "Assesses diagnostic accuracy, sensitivity, specificity, and systematic reviews of medical image segmentation algorithms."
+    },
+    "E2_T11": {
+      "name": "Generative Academic Writing",
+      "description": "Examines the ethical use, cognitive impacts, and academic integrity challenges of generative AI in scientific publishing."
+    },
+    "E2_T12": {
+      "name": "Nursing Education Perceptions",
+      "description": "Surveys nursing students' and professionals' knowledge, attitudes, and awareness regarding AI integration in clinical practice."
+    },
+    "E3_T1": {
+      "name": "Large Language Architectures",
+      "description": "Explores advanced natural language processing, semantic code generation, agentic reasoning, and explainable AI models."
+    },
+    "E3_T2": {
+      "name": "Educational Technology and Pedagogy",
+      "description": "Examines the integration, pedagogical impacts, and educator challenges of generative tools and artificial intelligence within higher education and student learning environments."
+    },
+    "E3_T3": {
+      "name": "Clinical Decision Support Systems",
+      "description": "Investigates the application of intelligent algorithms and predictive models to enhance clinical workflows, patient risk assessment, and medical decision-making in healthcare."
+    },
+    "E3_T4": {
+      "name": "Digital Supply Chain Management",
+      "description": "Explores the intersection of digital transformation, organizational governance, and knowledge management to optimize sustainable business operations and supply chain performance."
+    },
+    "E3_T5": {
+      "name": "Precision Oncology and Therapeutics",
+      "description": "Focuses on computational methods, multi-omics integration, and machine learning models for cancer detection, drug discovery, and personalized tumor treatment."
+    },
+    "E3_T6": {
+      "name": "Machine Learning and Neural Networks",
+      "description": "Covers foundational algorithms, deep learning architectures, and pattern recognition frameworks used for automated classification, prediction, and cyberattack detection."
+    },
+    "E3_T7": {
+      "name": "Medical Imaging Diagnostic Accuracy",
+      "description": "Evaluates the diagnostic performance, segmentation capabilities, and systematic validation of computer vision algorithms applied to radiology and medical imaging."
+    },
+    "E3_T8": {
+      "name": "Public Health and Digital Equity",
+      "description": "Analyzes the policy implications, governance challenges, and population-level impacts of digital health technologies on mental health and health equity."
+    },
+    "E3_T9": {
+      "name": "Smart Energy and Sustainability",
+      "description": "Addresses the optimization and control of renewable energy systems, carbon reduction, and smart grid operations using intelligent forecasting frameworks."
+    },
+    "E3_T10": {
+      "name": "Financial Markets and Investment",
+      "description": "Focuses on market trends, economic growth, and corporate investments driven by technological advancements and industry developments in the financial sector."
+    },
+    "E3_T11": {
+      "name": "Human-AI Interaction Psychology",
+      "description": "Investigates the cognitive and social psychological factors, including trust, anxiety, and technology acceptance models, that influence human interaction with generative systems."
+    },
+    "E3_T12": {
+      "name": "Nursing Education and Practice",
+      "description": "Examines nursing students' readiness, digital literacy, and attitudes toward incorporating artificial intelligence tools into clinical nursing care and education."
+    },
+    "E4_T1": {
+      "name": "Game Deception and Subterfuge",
+      "description": "Analyzes strategic intelligence, deception mechanisms, and confidence dynamics within game theory and adversarial contexts."
+    },
+    "E4_T2": {
+      "name": "Sustainable Digital Education Development",
+      "description": "Explores institutional frameworks, teacher training guidelines, and digital renewal strategies supporting sustainable development goals in university education."
+    },
+    "E4_T3": {
+      "name": "Artificial Love and Ethics",
+      "description": "Examines the philosophical, theological, and ethical implications of emotional simulation, digital companionship, and artificial intimacy in media and narrative fiction."
+    }
+  },
+  "global_theme_query": "\"artificial intelligence\"",
+  "metric_mode": "hybrid"
+}

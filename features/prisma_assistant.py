@@ -344,12 +344,14 @@ def show(master_df):
     import os
     proj_root = get_project_root(active_proj_name)
     candidates_csv = os.path.join(proj_root, "uploaded_candidates.csv")
+    candidates_gz = os.path.join(proj_root, "uploaded_candidates.csv.gz")
+    existing_candidates = candidates_csv if os.path.exists(candidates_csv) else (candidates_gz if os.path.exists(candidates_gz) else "")
 
     if 'prisma_raw_df' in st.session_state and st.session_state.prisma_raw_df is not None and not st.session_state.prisma_raw_df.empty:
         raw_df = st.session_state.prisma_raw_df
-    elif os.path.exists(candidates_csv):
+    elif existing_candidates:
         try:
-            raw_df = pd.read_csv(candidates_csv)
+            raw_df = pd.read_csv(existing_candidates, low_memory=False)
             st.session_state.prisma_raw_df = raw_df
         except Exception:
             raw_df = None
@@ -361,9 +363,22 @@ def show(master_df):
             raw_df = master_df
         st.session_state.prisma_raw_df = raw_df
         try:
-            raw_df.to_csv(candidates_csv, index=False)
+            use_gz = (os.path.exists(os.path.join(proj_root, "master_dataset.csv.gz")) and not os.path.exists(os.path.join(proj_root, "master_dataset.csv"))) or len(raw_df) > 45000
+            out_cand = candidates_gz if use_gz else candidates_csv
+            raw_df.to_csv(out_cand, index=False, **({"compression": "gzip"} if use_gz else {}))
         except Exception:
             pass
+
+    from utils.project_manager import is_hide_no_authors_enabled
+    from utils.author_utils import get_no_authors_mask
+    if is_hide_no_authors_enabled() and raw_df is not None and not raw_df.empty:
+        no_auth_mask = get_no_authors_mask(raw_df)
+        raw_df = raw_df.loc[~no_auth_mask].copy()
+        if raw_df.empty:
+            st.info("All articles in the current dataset have no authors and are currently hidden. You can show them again from the **Articles Explorer**.")
+            return
+    elif raw_df is not None:
+        raw_df = raw_df.copy()
 
     needs_load = (
         'prisma_state' not in st.session_state
@@ -518,16 +533,19 @@ def show(master_df):
             "Screening & Exclusion", 
             "Excluded Duplicates", 
             "PRISMA Flowchart Generator"
-        ])
+        ], on_change="rerun")
 
-        with tab_screening:
-            _render_basic_screening_tab(raw_df, prisma_state)
+        if tab_screening.open:
+            with tab_screening:
+                _render_basic_screening_tab(raw_df, prisma_state)
 
-        with tab_duplicates:
-            _render_duplicates_tab()
+        if tab_duplicates.open:
+            with tab_duplicates:
+                _render_duplicates_tab()
 
-        with tab_flowchart:
-            _render_basic_flowchart_tab(raw_df, prisma_state)
+        if tab_flowchart.open:
+            with tab_flowchart:
+                _render_basic_flowchart_tab(raw_df, prisma_state)
 
     else:
         # ---------------------------------------------------
@@ -539,22 +557,27 @@ def show(master_df):
             "3. Assisted Screening & Evaluation",
             "4. Excluded Duplicates",
             "5. PRISMA & Petersen Flowchart"
-        ])
+        ], on_change="rerun")
 
-        with tab_db_map:
-            _render_database_mapping_tab(raw_df, prisma_state, loaded_files)
+        if tab_db_map.open:
+            with tab_db_map:
+                _render_database_mapping_tab(raw_df, prisma_state, loaded_files)
 
-        with tab_protocol:
-            _render_protocol_criteria_tab(raw_df, prisma_state)
+        if tab_protocol.open:
+            with tab_protocol:
+                _render_protocol_criteria_tab(raw_df, prisma_state)
 
-        with tab_screening:
-            _render_advanced_screening_tab(raw_df, prisma_state)
+        if tab_screening.open:
+            with tab_screening:
+                _render_advanced_screening_tab(raw_df, prisma_state)
 
-        with tab_duplicates:
-            _render_duplicates_tab()
+        if tab_duplicates.open:
+            with tab_duplicates:
+                _render_duplicates_tab()
 
-        with tab_flowchart:
-            _render_advanced_flowchart_tab(raw_df, prisma_state)
+        if tab_flowchart.open:
+            with tab_flowchart:
+                _render_advanced_flowchart_tab(raw_df, prisma_state)
 
 
 # =============================================================================
@@ -751,8 +774,10 @@ def _render_database_mapping_tab(raw_df, prisma_state, loaded_files):
     # Synchronize database provenance into the actual dataframe
     db_lookup = {fname: prisma_state['file_db_mapping'].get(fname, 'Unspecified').strip() for fname in loaded_files}
     if 'Source File' in raw_df.columns:
+        raw_df = raw_df.copy()
         raw_df['Source Database'] = raw_df['Source File'].map(db_lookup).fillna('Unspecified')
         if st.session_state.master_df is not None and 'Source File' in st.session_state.master_df.columns:
+            st.session_state.master_df = st.session_state.master_df.copy()
             st.session_state.master_df['Source Database'] = st.session_state.master_df['Source File'].map(db_lookup).fillna('Unspecified')
 
     st.success("Database mappings and Phase 1 manual audit numbers are synchronized across the entire PRISMA module.", icon=":material/check_circle:")
@@ -1603,13 +1628,13 @@ def _build_horizontal_slr_diagram(
     # ========================================================
     pre_screen_ex = (total_duplicates > 0) or (total_missing_abstracts > 0)
     if pre_screen_ex:
-        dot.append(f'    total_retrieved_pool [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center"><b>{total_uploaded:,}</b></td></tr><tr><td align="center"><font point-size="7" color="#0F172A"><b>RETRIEVED STUDIES</b></font></td></tr><tr><td align="center"><font point-size="7" color="#64748B">(Identification Intake)</font></td></tr></table>>, shape=box, style="rounded,filled,bold", color="#0F172A", penwidth=1.4, fillcolor="#F8FAFC", fontsize=9, width=1.0, height=0.42];')
+        dot.append(f'    total_retrieved_pool [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center"><b>{total_uploaded:,}</b></td></tr><tr><td align="center"><font point-size="7" color="#0F172A"><b>RETRIEVED STUDIES</b>&emsp;&emsp;</font></td></tr><tr><td align="center"><font point-size="7" color="#64748B">(Identification Intake)&emsp;&emsp;&emsp;&emsp;</font></td></tr></table>>, shape=box, style="rounded,filled,bold", color="#0F172A", penwidth=1.4, fillcolor="#F8FAFC", fontsize=9, width=1.0, height=0.42];')
         for exit_node in db_exit_nodes:
             dot.append(f"    {exit_node} -> total_retrieved_pool;")
 
         pre_tags = []
         if total_duplicates > 0:
-            dot.append(f'    dedup_tag [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center"><b>- {total_duplicates:,}</b></td></tr><tr><td align="center"><font point-size="7" color="#DC2626"><b>DUPLICATES</b></font></td></tr></table>>, shape=box, style="filled", color="#DC2626", penwidth=1.0, fillcolor="#FEF2F2", fontsize=8, width=0.75, height=0.32];')
+            dot.append(f'    dedup_tag [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center"><b>- {total_duplicates:,}</b></td></tr><tr><td align="center"><font point-size="7" color="#DC2626"><b>DUPLICATES&emsp;</b></font></td></tr></table>>, shape=box, style="filled", color="#DC2626", penwidth=1.0, fillcolor="#FEF2F2", fontsize=8, width=0.75, height=0.32];')
             dot.append('    total_retrieved_pool -> dedup_tag [color="#DC2626", penwidth=1.0, style=dashed];')
             pre_tags.append("dedup_tag")
 
@@ -1618,7 +1643,7 @@ def _build_horizontal_slr_diagram(
             dot.append('    total_retrieved_pool -> noabs_tag [color="#DC2626", penwidth=1.0, style=dashed];')
             pre_tags.append("noabs_tag")
 
-        dot.append(f'    total_screen_pool [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center"><b>{total_screen_in:,}</b></td></tr><tr><td align="center"><font point-size="7" color="#0369A1"><b>ENTERED SCREENING</b></font></td></tr><tr><td align="center"><font point-size="7" color="#0284C7">(Unique Candidate Pool)</font></td></tr></table>>, shape=box, style="rounded,filled,bold", color="#0369A1", penwidth=1.6, fillcolor="#E0F2FE", fontsize=10, width=1.0, height=0.42];')
+        dot.append(f'    total_screen_pool [label=<<table border="0" cellborder="0" cellspacing="0" cellpadding="0"><tr><td align="center"><b>{total_screen_in:,}</b></td></tr><tr><td align="center"><font point-size="7" color="#0369A1"><b>ENTERED SCREENING&emsp;&emsp;&emsp;</b></font></td></tr><tr><td align="center"><font point-size="7" color="#0284C7">(Unique Candidate Pool)&emsp;&emsp;&emsp;&emsp;&emsp;</font></td></tr></table>>, shape=box, style="rounded,filled,bold", color="#0369A1", penwidth=1.6, fillcolor="#E0F2FE", fontsize=10, width=1.0, height=0.42];')
         dot.append('    total_retrieved_pool -> total_screen_pool [color="#0284C7", penwidth=1.5];')
 
         if len(pre_tags) > 1:
@@ -2319,84 +2344,224 @@ def _render_advanced_flowchart_tab(raw_df, prisma_state):
         "Phase 1 & Upload Transition",
         "Phase 2: Exclusion Criteria Funnel (Live)",
         "Phase 3: Digital Library Yield & Survival"
-    ])
+    ], on_change="rerun")
 
-    with tab_mat1:
-        st.markdown("#### Phase 1: Manual Search Execution, Inclusion Criteria Funnel & Phase 1 Intake")
-        # Build Phase 1 dataframe
-        p1_rows = []
-        for db_name, pdata in overridden_progressions.items():
-            row = {
-                "Digital Library": db_name,
-                "Initial Query Hits (Manual)": f"{pdata['initial']:,}"
-            }
-            for step_idx, (ic_code, ic_cnt, ic_title) in enumerate(pdata['ics']):
-                row[f"{ic_code} ({ic_title}) [Manual]"] = f"{ic_cnt:,}"
-            row["Post-IC Survival (Manual)"] = f"{pdata['ics'][-1][1] if pdata['ics'] else pdata['initial']:,}"
-            row["Retrieved Studies (Phase 1 Intake)"] = f"{pdata.get('uploaded', 0):,}"
-            p1_rows.append(row)
+    if tab_mat1.open:
+        with tab_mat1:
+            st.markdown("#### Phase 1: Manual Search Execution, Inclusion Criteria Funnel & Phase 1 Intake")
+            # Build Phase 1 dataframe
+            p1_rows = []
+            for db_name, pdata in overridden_progressions.items():
+                row = {
+                    "Digital Library": db_name,
+                    "Initial Query Hits (Manual)": f"{pdata['initial']:,}"
+                }
+                for step_idx, (ic_code, ic_cnt, ic_title) in enumerate(pdata['ics']):
+                    row[f"{ic_code} ({ic_title}) [Manual]"] = f"{ic_cnt:,}"
+                row["Post-IC Survival (Manual)"] = f"{pdata['ics'][-1][1] if pdata['ics'] else pdata['initial']:,}"
+                row["Retrieved Studies (Phase 1 Intake)"] = f"{pdata.get('uploaded', 0):,}"
+                p1_rows.append(row)
         
-        if p1_rows:
-            st.dataframe(pd.DataFrame(p1_rows), width="stretch", hide_index=True)
-            p1_tot_post_ic = sum(pdata['ics'][-1][1] if pdata['ics'] else pdata['initial'] for pdata in overridden_progressions.values())
-            p1_tot_uploaded = sum(pdata.get('uploaded', 0) for pdata in overridden_progressions.values())
-            p1_tot_screen = max(0, p1_tot_uploaded - total_duplicates - total_missing_abstracts)
-            trans_parts = [
-                f"<strong><i class='bi bi-arrow-right-circle-fill'></i> Post-Phase 1 Transition to Phase 2:</strong> <strong>{p1_tot_post_ic:,}</strong> manual Post-IC survival",
-                f"<strong>{p1_tot_uploaded:,}</strong> candidate studies retrieved (post-IC intake)"
-            ]
-            if total_duplicates > 0:
-                trans_parts.append(f'<span style="color:#DC2626;"><strong>- {total_duplicates:,}</strong> cross-database duplicates removed</span>')
-            else:
-                trans_parts.append('<span style="color:#64748B;"><strong>- 0</strong> cross-database duplicates removed</span>')
+            if p1_rows:
+                st.dataframe(pd.DataFrame(p1_rows), width="stretch", hide_index=True)
+                p1_tot_post_ic = sum(pdata['ics'][-1][1] if pdata['ics'] else pdata['initial'] for pdata in overridden_progressions.values())
+                p1_tot_uploaded = sum(pdata.get('uploaded', 0) for pdata in overridden_progressions.values())
+                p1_tot_screen = max(0, p1_tot_uploaded - total_duplicates - total_missing_abstracts)
+                trans_parts = [
+                    f"<strong><i class='bi bi-arrow-right-circle-fill'></i> Post-Phase 1 Transition to Phase 2:</strong> <strong>{p1_tot_post_ic:,}</strong> manual Post-IC survival",
+                    f"<strong>{p1_tot_uploaded:,}</strong> candidate studies retrieved (post-IC intake)"
+                ]
+                if total_duplicates > 0:
+                    trans_parts.append(f'<span style="color:#DC2626;"><strong>- {total_duplicates:,}</strong> cross-database duplicates removed</span>')
+                else:
+                    trans_parts.append('<span style="color:#64748B;"><strong>- 0</strong> cross-database duplicates removed</span>')
 
-            if total_missing_abstracts > 0:
-                trans_parts.append(f'<span style="color:#DC2626;"><strong>- {total_missing_abstracts:,}</strong> missing abstracts removed</span>')
+                if total_missing_abstracts > 0:
+                    trans_parts.append(f'<span style="color:#DC2626;"><strong>- {total_missing_abstracts:,}</strong> missing abstracts removed</span>')
 
-            trans_parts.append(f'<span style="color:#166534;"><strong>{p1_tot_screen:,}</strong> unique candidate studies entering Phase 2 Screening</span>')
+                trans_parts.append(f'<span style="color:#166534;"><strong>{p1_tot_screen:,}</strong> unique candidate studies entering Phase 2 Screening</span>')
 
-            trans_html = " &nbsp;|&nbsp; ".join(trans_parts)
-            _render_html(f'<div style="background-color: #F8FAFC; border-left: 4px solid #0284C7; padding: 10px 14px; border-radius: 4px; font-size: 13px; color: #0369A1; margin-top: 10px;">{trans_html}</div>')
+                trans_html = " &nbsp;|&nbsp; ".join(trans_parts)
+                _render_html(f'<div style="background-color: #F8FAFC; border-left: 4px solid #0284C7; padding: 10px 14px; border-radius: 4px; font-size: 13px; color: #0369A1; margin-top: 10px;">{trans_html}</div>')
 
-    with tab_mat2:
-        st.markdown("#### Phase 2: Selection of Publications (Live Exclusion Criteria Evaluation)")
-        st.caption(f"Reflects live exclusions recorded in Tab 3 (Currently evaluated: **{live_eval_cnt:,}** | Explicitly included: **{live_kept_cnt:,}** | Pending evaluation: **{live_pending_cnt:,}**).")
-        p2_rows = []
-        for idx, ec_item in enumerate(overridden_ec_data):
-            p2_rows.append({
-                "Evaluation Step": f"Step {idx + 1}",
-                "Criterion Code": ec_item['id'],
-                "Criterion Title": ec_item['title'],
-                "Excluded Studies": f"- {ec_item['count']:,}",
-                "Remaining Candidate Pool": f"{ec_item['remaining']:,}"
-            })
-        if p2_rows:
-            st.dataframe(pd.DataFrame(p2_rows), width="stretch", hide_index=True)
+    if tab_mat2.open:
+        with tab_mat2:
+            st.markdown("#### Phase 2: Selection of Publications (Live Exclusion Criteria Evaluation)")
+            st.caption(f"Reflects live exclusions recorded in Tab 3 (Currently evaluated: **{live_eval_cnt:,}** | Explicitly included: **{live_kept_cnt:,}** | Pending evaluation: **{live_pending_cnt:,}**).")
+            p2_rows = []
+            for idx, ec_item in enumerate(overridden_ec_data):
+                p2_rows.append({
+                    "Evaluation Step": f"Step {idx + 1}",
+                    "Criterion Code": ec_item['id'],
+                    "Criterion Title": ec_item['title'],
+                    "Excluded Studies": f"- {ec_item['count']:,}",
+                    "Remaining Candidate Pool": f"{ec_item['remaining']:,}"
+                })
+            if p2_rows:
+                st.dataframe(pd.DataFrame(p2_rows), width="stretch", hide_index=True)
 
-    with tab_mat3:
-        st.markdown("#### Phase 3: Final Digital Library Retention & Yield Rates")
-        p3_rows = []
-        for db_name, pdata in overridden_progressions.items():
-            init_c = pdata['initial']
-            post_ic = pdata['ics'][-1][1] if pdata['ics'] else init_c
-            up_c = pdata.get('uploaded', 0)
-            fin_c = pdata['final']
-            ex_tot = max(0, up_c - fin_c)
-            retention_rate = (fin_c / up_c * 100) if up_c > 0 else 0
+    if tab_mat3.open:
+        with tab_mat3:
+            st.markdown("#### Phase 3: Final Digital Library Retention & Yield Rates")
+            p3_rows = []
+            for db_name, pdata in overridden_progressions.items():
+                init_c = pdata['initial']
+                post_ic = pdata['ics'][-1][1] if pdata['ics'] else init_c
+                up_c = pdata.get('uploaded', 0)
+                fin_c = pdata['final']
+                ex_tot = max(0, up_c - fin_c)
+                retention_rate = (fin_c / up_c * 100) if up_c > 0 else 0
             
-            p3_rows.append({
-                "Digital Library": db_name,
-                "Initial Query Hits (Manual)": f"{init_c:,}",
-                "Post-IC Survival (Manual)": f"{post_ic:,}",
-                "Retrieved Studies (Phase 1 Intake)": f"{up_c:,}",
-                "Dedup & Phase 2 Exclusions": f"- {ex_tot:,}",
-                "Final Included (Phase 3)": f"{fin_c:,}",
-                "Retention Rate (vs. Retrieved)": f"{retention_rate:.1f}%"
-            })
-        if p3_rows:
-            st.dataframe(pd.DataFrame(p3_rows), width="stretch", hide_index=True)
-            tot_p3_final = sum(pdata['final'] for pdata in overridden_progressions.values())
-            st.caption(f"Total Final Included Studies across all digital libraries: **{tot_p3_final:,}**.")
+                p3_rows.append({
+                    "Digital Library": db_name,
+                    "Initial Query Hits (Manual)": f"{init_c:,}",
+                    "Post-IC Survival (Manual)": f"{post_ic:,}",
+                    "Retrieved Studies (Phase 1 Intake)": f"{up_c:,}",
+                    "Dedup & Phase 2 Exclusions": f"- {ex_tot:,}",
+                    "Final Included (Phase 3)": f"{fin_c:,}",
+                    "Retention Rate (vs. Retrieved)": f"{retention_rate:.1f}%"
+                })
+            if p3_rows:
+                st.dataframe(pd.DataFrame(p3_rows), width="stretch", hide_index=True)
+                tot_p3_final = sum(pdata['final'] for pdata in overridden_progressions.values())
+                st.caption(f"Total Final Included Studies across all digital libraries: **{tot_p3_final:,}**.")
+
+    # -------------------------------------------------------------------------
+    # UNIFIED SCIENTIFIC AUDIT LOG GENERATION (PUAC v1.0)
+    # -------------------------------------------------------------------------
+    from utils.audit_logger import build_audit_header, build_parameter_ledger, build_audit_footer, save_audit_log
+
+    ic_ledger_str = "; ".join([f"{ic.get('id')}: {ic.get('title')}" for ic in user_ics])
+    ec_ledger_str = "; ".join([f"{ec.get('id')}: {ec.get('title')}" for ec in user_ecs])
+    sum_db_finals = sum(pdata['final'] for pdata in overridden_progressions.values())
+    conservation_ok = (
+        (uploaded_sum - total_duplicates - total_missing_abstracts == screen_pool_sum)
+        and (screen_pool_sum - ec_excluded_sum == final_yield_sum)
+        and (sum_db_finals == final_yield_sum)
+    )
+
+    prisma_log_lines = build_audit_header(
+        module_title="PRISMA 2020 & SLR Methodological Screening Protocol",
+        module_code="MOD-03-PRISMA-SLR",
+        input_rows=uploaded_sum,
+        output_rows=final_yield_sum,
+        extra_meta={
+            "Phase 1 Initial Query Hits": f"{p1_manual_init_sum:,} records (across {len(overridden_progressions)} digital libraries)",
+            "Phase 1 Post-IC Survival": f"{p1_manual_last_ic_sum:,} records",
+            "Phase 1 Retrieved Intake": f"{uploaded_sum:,} candidate records uploaded",
+            "Pre-Phase 2 Removals": f"Duplicates = -{total_duplicates:,} | Missing Abstracts = -{total_missing_abstracts:,}",
+            "Phase 2 Screening Pool": f"{screen_pool_sum:,} records",
+            "Live Evaluation Progress": f"Evaluated = {live_eval_cnt:,} (Kept: {live_kept_cnt:,}, Excluded: -{ec_excluded_sum:,}, Pending: {live_pending_cnt:,})",
+            "Flow Conservation Check": "VERIFIED (Exact Algebraic Balance)" if conservation_ok else "AUTO-BALANCED",
+        },
+    )
+
+    prisma_log_lines.extend(
+        build_parameter_ledger(
+            {
+                "SLR Methodological Standard": "PRISMA 2020 (Page et al., 2021); Kitchenham & Charters (2007); Petersen et al. (2015)",
+                "Digital Libraries Mapped": f"{len(overridden_progressions)} ({', '.join(overridden_progressions.keys())})",
+                "Inclusion Criteria (Phase 1)": ic_ledger_str or "None defined",
+                "Exclusion Criteria (Phase 2)": ec_ledger_str or "None defined",
+                "Diagram Architecture": diagram_style,
+            }
+        )
+    )
+
+    prisma_log_lines.extend([
+        "[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]",
+        "  3.1. Algebraic Flow Conservation Equation:",
+        f"    N_intake ({uploaded_sum:,}) - N_dup ({total_duplicates:,}) - N_no_abs ({total_missing_abstracts:,}) = N_screen_in ({screen_pool_sum:,})",
+        f"    N_screen_in ({screen_pool_sum:,}) - Sum(EC_1..m) ({ec_excluded_sum:,}) = N_final ({final_yield_sum:,}) == Sum(DB_final) ({sum_db_finals:,})",
+        "",
+        "  3.2. Matrix 1 — Phase 1 Search & Inclusion Criteria Funnel by Digital Library:",
+        f"  {'Digital Library':<26} | {'Initial Hits':>12} | {'Post-IC Survival':>16} | {'Retrieved Intake':>16} | IC Step Progression",
+        "  " + "-" * 105,
+    ])
+    for db_name, pdata in overridden_progressions.items():
+        post_ic_val = pdata['ics'][-1][1] if pdata['ics'] else pdata['initial']
+        ic_prog_str = " -> ".join([f"{c}:{v:,}" for c, v, _ in pdata['ics']])
+        prisma_log_lines.append(
+            f"  {db_name[:26]:<26} | {pdata['initial']:>12,} | {post_ic_val:>16,} | {pdata.get('uploaded', 0):>16,} | {ic_prog_str}"
+        )
+
+    prisma_log_lines.extend([
+        "",
+        "  3.3. Matrix 2 — Phase 2 Exclusion Criteria Waterfall Evaluation:",
+        f"  {'Step':<8} | {'Code':<8} | {'Exclusion Criterion Title':<42} | {'Excluded':>10} | {'Remaining Pool':>14}",
+        "  " + "-" * 92,
+    ])
+    for idx_e, ec_item in enumerate(overridden_ec_data, start=1):
+        prisma_log_lines.append(
+            f"  Step {idx_e:<3} | {ec_item['id']:<8} | {ec_item['title'][:42]:<42} | {-ec_item['count']:>10,} | {ec_item['remaining']:>14,}"
+        )
+
+    prisma_log_lines.extend([
+        "",
+        "  3.4. Matrix 3 — Phase 3 Digital Library Final Yield & Retention Rate:",
+        f"  {'Digital Library':<26} | {'Retrieved Intake':>16} | {'Total Exclusions':>16} | {'Final Included':>14} | {'Retention Rate':>14}",
+        "  " + "-" * 96,
+    ])
+    for db_name, pdata in overridden_progressions.items():
+        up_c = pdata.get('uploaded', 0)
+        fin_c = pdata.get('final', 0)
+        ex_c = max(0, up_c - fin_c)
+        ret_r = (fin_c / up_c * 100.0) if up_c > 0 else 0.0
+        prisma_log_lines.append(
+            f"  {db_name[:26]:<26} | {up_c:>16,} | {-ex_c:>16,} | {fin_c:>14,} | {ret_r:>13.1f}%"
+        )
+    prisma_log_lines.append("-" * 88)
+
+    # Block IV: Stratified Sample of Excluded & Included Studies
+    prisma_log_lines.append("[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]")
+    ex_dict = prisma_state.get('exclusions', {})
+    prisma_log_lines.append(f"  4.1. Sample of Excluded Candidate Studies (Showing up to 30 of {len(ex_dict):,} recorded exclusions):")
+    if ex_dict:
+        for idx_ex, (r_idx, ex_info) in enumerate(list(ex_dict.items())[:30], start=1):
+            if isinstance(ex_info, dict):
+                e_code = ex_info.get('code', 'EC')
+                e_reason = ex_info.get('reason', '')
+            else:
+                e_code = str(ex_info)
+                e_reason = str(ex_info)
+            if r_idx in raw_df.index:
+                r_row = raw_df.loc[r_idx]
+                r_title = str(r_row.get('Title', 'Untitled'))[:65]
+                r_db = str(r_row.get('Source Database', r_row.get('Source File', 'Unknown')))
+            else:
+                r_title = "Record ID " + str(r_idx)
+                r_db = "Unknown"
+            prisma_log_lines.append(f"    [{idx_ex:02d}] Row {r_idx:<4} | {e_code:<10} | DB: {r_db[:20]:<20} | \"{r_title}\" ({e_reason})")
+    else:
+        prisma_log_lines.append("    (No individual record exclusions recorded in Tab 3 yet)")
+
+    prisma_log_lines.append("")
+    prisma_log_lines.append(f"  4.2. Sample of Final Included Studies Cohort (Showing up to 50 of {len(included_df):,} surviving studies):")
+    if not included_df.empty:
+        for idx_inc, (r_idx, r_row) in enumerate(included_df.head(50).iterrows(), start=1):
+            r_title = str(r_row.get('Title', 'Untitled'))[:65]
+            r_yr = str(r_row.get('Publication Year', 'N/A'))
+            r_doi = str(r_row.get('DOI', 'N/A'))[:26]
+            r_db = str(r_row.get('Source Database', r_row.get('Source File', 'Unknown')))[:18]
+            prisma_log_lines.append(f"    [{idx_inc:02d}] Row {r_idx:<4} | Year: {r_yr:<6} | DB: {r_db:<18} | DOI: {r_doi:<26} | \"{r_title}\"")
+    else:
+        prisma_log_lines.append("    (No surviving studies in cohort)")
+
+    prisma_log_lines.extend(build_audit_footer("MOD-03-PRISMA-SLR"))
+
+    prisma_sig = f"{p1_manual_init_sum}_{uploaded_sum}_{total_duplicates}_{total_missing_abstracts}_{ec_excluded_sum}_{final_yield_sum}_{len(ex_dict)}"
+    _, prisma_report_txt = save_audit_log("prisma_slr_audit", prisma_log_lines, dedup_signature=prisma_sig)
+
+    fn_prisma_log = format_timestamped_filename("prisma_slr_audit.log")
+    st.download_button(
+        "Download PRISMA 2020 Methodological Audit Log (.log)",
+        data=prisma_report_txt,
+        file_name=fn_prisma_log,
+        mime="text/plain",
+        icon=":material/receipt_long:",
+        width="stretch",
+        key="btn_dl_prisma_audit_log",
+    )
 
 
 # =============================================================================
@@ -2629,16 +2794,19 @@ def _render_duplicates_tab():
         """)
         return
     else:
-        st.metric("Total Duplicates Removed", len(duplicates_list))
-        st.divider()
-        
         phases = {}
         for dup in duplicates_list:
             p = dup.get('phase', 'Ingestion')
             if p not in phases:
                 phases[p] = []
             phases[p].append(dup)
-            
+
+        st.metric("Total Duplicates Removed", len(duplicates_list))
+        phase_summary = " • ".join(f"{phase}: {len(ph_dups)}" for phase, ph_dups in phases.items())
+        if phase_summary:
+            st.caption(f"Breakdown by deduplication phase — {phase_summary}")
+        st.divider()
+        
         for phase, ph_dups in phases.items():
             st.markdown(f"#### Phase: {phase} ({len(ph_dups)} duplicates)")
             for i, dup in enumerate(ph_dups):

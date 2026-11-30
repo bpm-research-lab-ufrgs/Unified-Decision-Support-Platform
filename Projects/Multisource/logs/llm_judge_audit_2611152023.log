@@ -1,0 +1,41 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — LLM-AS-A-JUDGE QUALITATIVE RUBRIC & WORD INTRUSION AUDIT
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : MOD-04C-LLM-JUDGE-AUDIT
+  Active Project        : Multisource (Projects/Multisource/)
+  Timestamp (ISO-8601)  : 2026-11-15 20:23:36
+  Wall-Clock Latency    : 50.52 seconds (50.521 s)
+  Corpus Transformation : 11 in -> 11 out (Delta: +0 records)
+  Global Focus Mode     : Inactive (Full Dataset)
+  No-Author Filter      : Active (Hidden: 18,041 no-author records)
+  Git Commit Hash       : f16fb36
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB total (0.6 GB avail)
+  Core Dependencies     : pandas==2.2.2, numpy==2.0.1, streamlit==1.64.0, scikit-learn==1.7.1, bertopic==0.17.4, sentence-transformers==5.7.0
+  Deterministic Model   : all-MiniLM-L6-v2 (384-dim dense semantic embeddings)
+  Labeler Provider      : Groq (LLaMA 3)
+  Judge Provider        : Gemini
+  Cross-Provider Blind Mode: True
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  Labeler Provider                : Groq (LLaMA 3)
+  Audit Judge Provider            : Gemini
+  Rubric Dimensions               : Intra-Topic Cohesion, Label Fidelity, Taxonomic Distinctiveness, Boundary Purity (1-5 Likert)
+  Word Intrusion Seed             : random_state = 42 (5 native high-weight + 1 orthogonal intruder)
+----------------------------------------------------------------------------------------
+[3. PER-TOPIC QUALITATIVE & WORD INTRUSION RESULTS]
+  Topic 00 (Clinical AI): Coh=5.0, Fid=5.0, Dist=5.0, Bnd=4.0 | Mean=4.75 | Intruder=dental vs Exp=dental (PASS)
+  Topic 01 (Educational AI): Coh=5.0, Fid=5.0, Dist=4.0, Bnd=4.0 | Mean=4.50 | Intruder=dental vs Exp=dental (PASS)
+  Topic 02 (Business AI): Coh=5.0, Fid=5.0, Dist=4.0, Bnd=4.0 | Mean=4.50 | Intruder=dental vs Exp=dental (PASS)
+  Topic 03 (Scholarly Publishing): Coh=4.0, Fid=4.0, Dist=4.0, Bnd=3.0 | Mean=3.75 | Intruder=dental vs Exp=dental (PASS)
+  Topic 04 (Dental AI): Coh=5.0, Fid=5.0, Dist=5.0, Bnd=4.0 | Mean=4.75 | Intruder=clinical vs Exp=clinical (PASS)
+  Topic 05 (Energy AI): Coh=5.0, Fid=5.0, Dist=4.0, Bnd=4.0 | Mean=4.50 | Intruder=dental vs Exp=dental (PASS)
+  Topic 06 (Agricultural AI): Coh=5.0, Fid=5.0, Dist=5.0, Bnd=4.0 | Mean=4.75 | Intruder=clinical vs Exp=clinical (PASS)
+  Topic 07 (Multimodal AI): Coh=4.0, Fid=4.0, Dist=4.0, Bnd=4.0 | Mean=4.00 | Intruder=dental vs Exp=dental (PASS)
+  Topic 08 (AI Cybersecurity): Coh=5.0, Fid=5.0, Dist=5.0, Bnd=4.0 | Mean=4.75 | Intruder=clinical vs Exp=clinical (PASS)
+  Topic 09 (Sports AI): Coh=5.0, Fid=5.0, Dist=5.0, Bnd=4.0 | Mean=4.75 | Intruder=clinical vs Exp=clinical (PASS)
+  Topic 10 (Edge AI): Coh=5.0, Fid=5.0, Dist=4.0, Bnd=4.0 | Mean=4.50 | Intruder=clinical vs Exp=clinical (PASS)
+========================================================================================
+END OF AUDIT LOG [MOD-04C-LLM-JUDGE-AUDIT] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

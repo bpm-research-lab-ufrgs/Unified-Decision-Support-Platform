@@ -1,0 +1,251 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — 5-TIER CASCADED BIBLIOMETRIC METADATA ENRICHMENT
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : MOD-02-CASCADED-ENRICHMENT
+  Active Project        : Multisource (Projects/Multisource/)
+  Timestamp (ISO-8601)  : 2026-11-14 01:04:13
+  Wall-Clock Latency    : 1 hour 12 minutes 18 seconds (4338.003 s)
+  Corpus Transformation : 56,592 in -> 56,592 out (Delta: +0 records)
+  Global Focus Mode     : Inactive (Full Dataset)
+  Git Commit Hash       : f16fb36
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB total (0.9 GB avail)
+  Core Dependencies     : pandas==2.2.2, numpy==2.0.1, streamlit==1.64.0, scikit-learn==1.7.1, bertopic==0.17.4, sentence-transformers==5.7.0
+  Deterministic Model   : all-MiniLM-L6-v2 (384-dim dense semantic embeddings)
+  Execution Window      : 2026-11-13 23:51:55 -> 2026-11-14 01:04:13
+  Records Evaluated     : 56,592 / 56,592
+  Effective Throughput  : 13.05 records/s (76.7 ms/record)
+  Overall Hit Rate      : 42,364 / 56,592 (74.9%)
+  Post-Enrich Dedup     : 514 duplicate records consolidated
+  Execution Status      : DEGRADED / PARTIAL (OpenAlex Quota Exhausted; Fallbacks Preserved)
+  Quota Warnings        : Phase 0 DOI Discovery (OpenAlex): [OpenAlex] All keys in pool exhausted daily budget: New accounts spend their first $1 at up to $0.10 every 5 minutes, so a new key can't be emptied in a minute. Your daily budget is unchanged: retry in 3 seconds. Once the account has spent its first $1, this limit no longer applies. https://help.openalex.org/api/authentication/#new-accounts (HTTP 429) | Tier 1 Batch (OpenAlex): [OpenAlex] All keys in pool exhausted daily budget or inactive (HTTP 429) | Author Prefetch (OpenAlex): [OpenAlex] All keys in pool exhausted daily budget or inactive (HTTP 429)
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  Fuzzy Record-Linkage Acceptance : composite title+author+year confidence >= 0.82 (or >= 0.78 with author overlap and title_sim >= 0.76); Ratcliff-Obershelp title similarity (Christen, 2012; Visser et al., 2021)
+  Phase 0 Discovery Workers       : 8 concurrent threads (PMID Batch [OpenAlex+PubMed] -> Crossref -> OpenAlex -> PubMed -> S2)
+  Tier 1 OpenAlex Batch Size      : 50 DOIs per single HTTP filter request (4 concurrent batches)
+  Tier 3 PubMed eFetch Batch      : 100 PMIDs per XML request
+  Tier 4 Semantic Scholar Batch   : 500 DOIs per batch request
+  Ultimate Author Resolution      : True
+  Requested Target Fields         : 22 fields (Title, Author, Publication Year, Times Cited, Publisher, Journal, Article References, Affiliations, Country, Address, Location, Abstract, Keywords, Concepts, Document Type, Language, Open Access, Funding, DOI, PMID, OpenAlex ID, ISSN)
+  Source Files in Cluster         : 18 files ({'scopus10k2_part2.bib': 4828, 'scopus10k2_part1.bib': 4814, 'ebsco_records_part2.csv': 5000, 'ebsco_records_part1.csv': 5000, 'doaj10k.csv': 10000, 'scopus10k3.csv': 10, 'scopus10k1.ris': 10, 'acm233k.bib': 998, 'pubmed10k.csv': 10000, 'scielo2k.ris': 2086, 'IEEEXplore1K.csv': 998, 'PsycNET_Export675.ris': 675, 'ERIC2026-11-08_17.45.54.nbib': 200, 'ERIC2026-11-08_17.45.47.nbib': 200, 'ERIC2026-11-08_17.45.41.nbib': 200, 'ERIC2026-11-08_17.45.35.nbib': 200, 'ERIC2026-11-08_17.45.26.nbib': 200, 'doaj13k.csv': 13584})
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  3.1. DOI Identification & Multi-Engine Discovery Summary:
+    - DOIs Present at Ingestion            :  30,461 / 56,592 (53.8%)
+    - Missing DOI Records Investigated     :  26,131
+    - DOIs Discovered in Phase 0           :  12,447 (47.6% hit rate)
+        * via Crossref Works Search        :  11,499
+        * via OpenAlex BM25 Search         :     853
+        * via PubMed eSearch/eFetch        :      33
+        * via Semantic Scholar Match       :      28
+        * via PubMed PMID Batch            :      34
+    - DOIs Discovered in Tiers 1.5 / 5     :       0
+    - FINAL DOIS INDEXED POST-ENRICHMENT   :  42,908 / 56,592 (75.8% coverage)
+
+  3.2. Tier-by-Tier Waterfall Resolution & Field Population:
+    - Fully Enriched (100% target fields)  :       0 (0.0%)
+    - Partially Enriched (+ >=1 field)     :  42,364 (74.9%)
+    - Unresolved (0 new fields found)      :  14,228 (25.1%)
+    - TIER 1 (OpenAlex Batch API)          :     247 / 42,398 resolved | 3,756 field values -> {'OpenAlex ID': 247, 'Title': 246, 'Location': 238, 'Concepts': 243, 'Publication Year': 245, 'Times Cited': 247, 'Publisher': 211, 'Journal': 238, 'ISSN': 109, 'Document Type': 247, 'Language': 246, 'Open Access': 247, 'Abstract': 157, 'Author': 185, 'Keywords': 203, 'PMID': 8, 'Affiliations': 118, 'Country': 118, 'Address': 136, 'Article References': 67}
+    - TIER 2 (Crossref REST API)           :  41,989 / 42,908 resolved | 207,726 field values -> {'Journal': 4553, 'Publication Year': 11585, 'Author': 12734, 'Document Type': 24220, 'Language': 11834, 'Open Access': 27237, 'Times Cited': 41983, 'Article References': 27279, 'Affiliations': 8648, 'Abstract': 4923, 'Funding': 7891, 'Country': 4844, 'Publisher': 10856, 'ISSN': 9139}
+    - TIER 3 (PubMed Entrez API)           :   9,039 / 12,137 resolved | 10,737 field values -> {'Concepts': 8140, 'Abstract': 2597}
+    - TIER 4 (Semantic Scholar API)        :     222 / 35,953 resolved | 224 field values -> {'Abstract': 219, 'Author': 5}
+    - TIER 5 (OpenAlex Fuzzy Title Search) :       0 / 0 resolved | 0 field values -> {}
+    - Post-Enrichment Heuristic Deductions : Affiliations=18, Country=4, Language=4,646
+
+  3.2.1. Cascaded Architectural Timing & Tier Latency Profiling:
+    - Phase 0 (Concurrent Multi-Engine DOI Discovery) : 3980.28 s ( 91.8%)
+    - Tier 1  (OpenAlex Batch API - 50 DOIs/chunk)    :   12.08 s (  0.3%)
+    - Tier 2  (Crossref REST Fallback API)            :  127.16 s (  2.9%)
+    - Tier 3  (PubMed Entrez XML Batch Engine)        :   42.67 s (  1.0%)
+    - Tier 4  (Semantic Scholar Graph API)            :   34.90 s (  0.8%)
+    - Tier 5  (Residual OpenAlex Fuzzy Title Search)  :    0.06 s (  0.0%)
+    - Post-Enrichment (Heuristics & Deduplication)    :   57.57 s (  1.3%)
+    - Pipeline Overhead & Data Marshalling            :   83.29 s (  1.9%)
+    - Total Cascaded Pipeline Execution Time          : 4338.00 s (100.0%)
+
+  3.3. Canonical 25-Column Completeness Matrix (Before vs. After Enrichment):
+    # | Canonical Column           |      Before (N, %) |       After (N, %) | Net Gain (Records) |  Delta (%)
+  -------------------------------------------------------------------------------------------------------
+    1 | Author                     |    32,811 ( 58.0%) |    36,383 ( 64.3%) |             +3,572 |      +6.3%
+    2 | Title                      |    56,592 (100.0%) |    56,078 ( 99.1%) |               -514 |      -0.9%
+    3 | OpenAlex ID                |         0 (  0.0%) |       239 (  0.4%) |               +239 |      +0.4%
+    4 | Abstract                   |    24,113 ( 42.6%) |    31,948 ( 56.5%) |             +7,835 |     +13.8%
+    5 | Article References         |        10 (  0.0%) |    27,329 ( 48.3%) |            +27,319 |     +48.3%
+    6 | Times Cited                |        10 (  0.0%) |    41,733 ( 73.7%) |            +41,723 |     +73.7%
+    7 | Publication Year           |    33,124 ( 58.5%) |    44,335 ( 78.3%) |            +11,211 |     +19.8%
+    8 | DOI                        |    30,461 ( 53.8%) |    42,397 ( 74.9%) |            +11,936 |     +21.1%
+    9 | PMID                       |    12,215 ( 21.6%) |    12,223 ( 21.6%) |                 +8 |      +0.0%
+   10 | Publisher                  |    45,062 ( 79.6%) |    55,509 ( 98.1%) |            +10,447 |     +18.5%
+   11 | Keywords                   |    47,367 ( 83.7%) |    46,969 ( 83.0%) |               -398 |      -0.7%
+   12 | Affiliations               |    12,094 ( 21.4%) |    20,855 ( 36.9%) |             +8,761 |     +15.5%
+   13 | Country                    |    33,205 ( 58.7%) |    37,652 ( 66.5%) |             +4,447 |      +7.9%
+   14 | Document Type              |    19,890 ( 35.1%) |    43,844 ( 77.5%) |            +23,954 |     +42.3%
+   15 | Language                   |    21,739 ( 38.4%) |    38,300 ( 67.7%) |            +16,561 |     +29.3%
+   16 | Open Access                |         9 (  0.0%) |    27,436 ( 48.5%) |            +27,427 |     +48.5%
+   17 | Funding                    |        32 (  0.1%) |     7,912 ( 14.0%) |             +7,880 |     +13.9%
+   18 | Concepts                   |         7 (  0.0%) |     8,382 ( 14.8%) |             +8,375 |     +14.8%
+   19 | Journal                    |    32,969 ( 58.3%) |    37,516 ( 66.3%) |             +4,547 |      +8.0%
+   20 | Location                   |     1,539 (  2.7%) |     1,769 (  3.1%) |               +230 |      +0.4%
+   21 | Address                    |    10,849 ( 19.2%) |    10,983 ( 19.4%) |               +134 |      +0.2%
+   22 | Volume                     |    20,394 ( 36.0%) |    20,384 ( 36.0%) |                -10 |      -0.0%
+   23 | Issue                      |    13,296 ( 23.5%) |    13,287 ( 23.5%) |                 -9 |      -0.0%
+   24 | Pages                      |    17,048 ( 30.1%) |    17,033 ( 30.1%) |                -15 |      -0.0%
+   25 | ISSN                       |    43,721 ( 77.3%) |    52,372 ( 92.5%) |             +8,651 |     +15.3%
+----------------------------------------------------------------------------------------
+[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]
+  4.1. Unresolved / Partially Missing Target Fields (56,592 / 56,592 records):
+  (Showing stratified sample of 50 out of 56,592 records with remaining missing fields)
+    - [Row 0] (doaj10k.csv) DOI: 10.3393/ac.2020.02.10 | Enriched: +7 fields | Missing (9): ['Article References', 'Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'Funding', 'PMID', 'OpenAlex ID'] | Title: "Annals of Coloproctology"
+    - [Row 1] (doaj10k.csv) DOI: 10.1177/2514183x17725631 | Enriched: +10 fields | Missing (6): ['Address', 'Location', 'Concepts', 'Funding', 'PMID', 'OpenAlex ID'] | Title: "Clinical and Translational Neuroscience"
+    - [Row 2] (doaj10k.csv) DOI: 10.22543/7674.41.p0013 | Enriched: +6 fields | Missing (10): ['Article References', 'Affiliations', 'Address', 'Location', 'Concepts', 'Language', 'Open Access', 'Funding', 'PMID', 'OpenAlex ID'] | Title: "Journal of Mind and Medical Sciences"
+    - [Row 3] (doaj10k.csv) DOI: 10.1016/s1360-1385(96)80306-2 | Enriched: +7 fields | Missing (9): ['Article References', 'Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'Funding', 'PMID', 'OpenAlex ID'] | Title: "Molecular Plant-Microbe Interactions"
+    - [Row 4] (doaj10k.csv) DOI: 10.4103/2231-4040.82947 | Enriched: +6 fields | Missing (10): ['Article References', 'Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'Open Access', 'Funding', 'PMID', 'OpenAlex ID'] | Title: "Journal of Advanced Pharmaceutical Technology & Researc"
+    - [Row 5] (doaj10k.csv) DOI: 10.7861/clinmedicine.7-5-442 | Enriched: +8 fields | Missing (8): ['Article References', 'Affiliations', 'Address', 'Location', 'Concepts', 'Funding', 'PMID', 'OpenAlex ID'] | Title: "Advances in Respiratory Medicine"
+    - [Row 6] (doaj13k.csv) DOI: 10.2176/nmc.50.e3 | Enriched: +7 fields | Missing (9): ['Article References', 'Address', 'Location', 'Abstract', 'Concepts', 'Open Access', 'Funding', 'PMID', 'OpenAlex ID'] | Title: "Neurologia Medico-Chirurgica"
+    - [Row 7] (doaj13k.csv) DOI: No DOI | Enriched: +0 fields | Missing (17): ['Author', 'Publication Year', 'Times Cited', 'Journal', 'Article References', 'Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'Document Type', 'Language', 'Open Access', 'Funding', 'DOI', 'PMID', 'OpenAlex ID'] | Title: "Frontiers of Architectural Research"
+    - [Row 8] (doaj13k.csv) DOI: 10.1080/00051144.2016.11964058 | Enriched: +7 fields | Missing (9): ['Article References', 'Address', 'Location', 'Abstract', 'Concepts', 'Open Access', 'Funding', 'PMID', 'OpenAlex ID'] | Title: "Automatika"
+    - [Row 9] (doaj13k.csv) DOI: 10.1038/41522.2055-5008 | Enriched: +4 fields | Missing (12): ['Author', 'Journal', 'Article References', 'Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'Open Access', 'Funding', 'PMID', 'OpenAlex ID'] | Title: "npj Biofilms and Microbiomes"
+    - [Row 10] (doaj13k.csv) DOI: 10.1093/med/9780199398348.003.0019 | Enriched: +6 fields | Missing (10): ['Article References', 'Affiliations', 'Address', 'Location', 'Concepts', 'Language', 'Open Access', 'Funding', 'PMID', 'OpenAlex ID'] | Title: "Burns & Trauma"
+    - [Row 11] (doaj13k.csv) DOI: 10.1088/issn.1367-2630 | Enriched: +4 fields | Missing (12): ['Author', 'Journal', 'Article References', 'Affiliations', 'Address', 'Location', 'Concepts', 'Language', 'Open Access', 'Funding', 'PMID', 'OpenAlex ID'] | Title: "New Journal of Physics"
+    - [Row 12] (doaj13k.csv) DOI: 10.1088/issn.1748-9326 | Enriched: +3 fields | Missing (13): ['Author', 'Journal', 'Article References', 'Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'Language', 'Open Access', 'Funding', 'PMID', 'OpenAlex ID'] | Title: "Environmental Research Letters"
+    - [Row 13] (doaj13k.csv) DOI: No DOI | Enriched: +0 fields | Missing (17): ['Author', 'Publication Year', 'Times Cited', 'Journal', 'Article References', 'Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'Document Type', 'Language', 'Open Access', 'Funding', 'DOI', 'PMID', 'OpenAlex ID'] | Title: "Journal of Microbiology, Immunology and Infection"
+    - [Row 14] (doaj13k.csv) DOI: 10.1007/s12210-016-0580-0 | Enriched: +9 fields | Missing (7): ['Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'PMID', 'OpenAlex ID'] | Title: "Vegetation Ecology and Diversity"
+    - [Row 15] (doaj13k.csv) DOI: 10.17061/phrp | Enriched: +3 fields | Missing (13): ['Author', 'Journal', 'Article References', 'Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'Language', 'Open Access', 'Funding', 'PMID', 'OpenAlex ID'] | Title: "Public Health Research & Practice"
+    - [Row 16] (doaj13k.csv) DOI: No DOI | Enriched: +0 fields | Missing (17): ['Author', 'Publication Year', 'Times Cited', 'Journal', 'Article References', 'Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'Document Type', 'Language', 'Open Access', 'Funding', 'DOI', 'PMID', 'OpenAlex ID'] | Title: "Мелиорация и гидротехника"
+    - [Row 17] (doaj13k.csv) DOI: 10.21536/jep | Enriched: +1 fields | Missing (15): ['Author', 'Publication Year', 'Times Cited', 'Journal', 'Article References', 'Affiliations', 'Address', 'Location', 'Concepts', 'Document Type', 'Language', 'Open Access', 'Funding', 'PMID', 'OpenAlex ID'] | Title: "Journal of Physical Education"
+    - [Row 18] (doaj10k.csv) DOI: 10.34306/att | Enriched: +3 fields | Missing (13): ['Author', 'Journal', 'Article References', 'Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'Language', 'Open Access', 'Funding', 'PMID', 'OpenAlex ID'] | Title: "Aptisi Transactions on Technopreneurship"
+    - [Row 19] (doaj10k.csv) DOI: 10.59350/nqbwt-cft92 | Enriched: +5 fields | Missing (11): ['Author', 'Journal', 'Article References', 'Affiliations', 'Address', 'Location', 'Concepts', 'Language', 'Funding', 'PMID', 'OpenAlex ID'] | Title: "Journal of Hymenoptera Research"
+    - [Row 20] (doaj10k.csv) DOI: 10.23865/up | Enriched: +4 fields | Missing (12): ['Author', 'Journal', 'Article References', 'Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'Open Access', 'Funding', 'PMID', 'OpenAlex ID'] | Title: "Nordisk tidsskrift for utdanning og praksis"
+    - [Row 21] (doaj10k.csv) DOI: 10.3402/ejpt.v2i0.15546 | Enriched: +10 fields | Missing (6): ['Address', 'Location', 'Concepts', 'Funding', 'PMID', 'OpenAlex ID'] | Title: "European Journal of Psychotraumatology"
+    - [Row 22] (doaj13k.csv) DOI: 10.1038/41537.2334-265x | Enriched: +4 fields | Missing (12): ['Author', 'Journal', 'Article References', 'Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'Open Access', 'Funding', 'PMID', 'OpenAlex ID'] | Title: "npj Schizophrenia"
+    - [Row 23] (doaj13k.csv) DOI: 10.1080/24740527.2021.1896325 | Enriched: +0 fields | Missing (16): ['Author', 'Publication Year', 'Times Cited', 'Journal', 'Article References', 'Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'Document Type', 'Language', 'Open Access', 'Funding', 'PMID', 'OpenAlex ID'] | Title: "Canadian Journal of Pain"
+    - [Row 24] (doaj10k.csv) DOI: No DOI | Enriched: +0 fields | Missing (17): ['Author', 'Publication Year', 'Times Cited', 'Journal', 'Article References', 'Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'Document Type', 'Language', 'Open Access', 'Funding', 'DOI', 'PMID', 'OpenAlex ID'] | Title: "Nation State"
+    - [Row 25] (doaj10k.csv) DOI: 10.1080/15230430.2017.1420851 | Enriched: +9 fields | Missing (7): ['Article References', 'Address', 'Location', 'Concepts', 'Funding', 'PMID', 'OpenAlex ID'] | Title: "Arctic, Antarctic, and Alpine Research"
+    - [Row 26] (doaj10k.csv) DOI: 10.1186/s40348-014-0004-0 | Enriched: +8 fields | Missing (8): ['Article References', 'Affiliations', 'Address', 'Location', 'Concepts', 'Funding', 'PMID', 'OpenAlex ID'] | Title: "Molecular and Cellular Pediatrics"
+    - [Row 27] (doaj10k.csv) DOI: No DOI | Enriched: +0 fields | Missing (17): ['Author', 'Publication Year', 'Times Cited', 'Journal', 'Article References', 'Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'Document Type', 'Language', 'Open Access', 'Funding', 'DOI', 'PMID', 'OpenAlex ID'] | Title: "Journal of Safety Science and Resilience"
+    - [Row 28] (doaj10k.csv) DOI: No DOI | Enriched: +0 fields | Missing (17): ['Author', 'Publication Year', 'Times Cited', 'Journal', 'Article References', 'Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'Document Type', 'Language', 'Open Access', 'Funding', 'DOI', 'PMID', 'OpenAlex ID'] | Title: "EJNMMI Reports"
+    - [Row 29] (doaj10k.csv) DOI: No DOI | Enriched: +0 fields | Missing (17): ['Author', 'Publication Year', 'Times Cited', 'Journal', 'Article References', 'Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'Document Type', 'Language', 'Open Access', 'Funding', 'DOI', 'PMID', 'OpenAlex ID'] | Title: "Journal of Materials Science: Materials in Engineering"
+    - [Row 30] (doaj10k.csv) DOI: No DOI | Enriched: +0 fields | Missing (17): ['Author', 'Publication Year', 'Times Cited', 'Journal', 'Article References', 'Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'Document Type', 'Language', 'Open Access', 'Funding', 'DOI', 'PMID', 'OpenAlex ID'] | Title: "Emerging Microbes and Infections"
+    - [Row 31] (doaj10k.csv) DOI: 10.1159/000329711 | Enriched: +5 fields | Missing (11): ['Author', 'Article References', 'Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'Open Access', 'Funding', 'PMID', 'OpenAlex ID'] | Title: "Policy & Society"
+    - [Row 32] (doaj10k.csv) DOI: No DOI | Enriched: +0 fields | Missing (17): ['Author', 'Publication Year', 'Times Cited', 'Journal', 'Article References', 'Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'Document Type', 'Language', 'Open Access', 'Funding', 'DOI', 'PMID', 'OpenAlex ID'] | Title: "Journal of Advanced Research"
+    - [Row 33] (doaj10k.csv) DOI: No DOI | Enriched: +0 fields | Missing (17): ['Author', 'Publication Year', 'Times Cited', 'Journal', 'Article References', 'Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'Document Type', 'Language', 'Open Access', 'Funding', 'DOI', 'PMID', 'OpenAlex ID'] | Title: "Jurnal Respirasi"
+    - [Row 34] (doaj10k.csv) DOI: 10.5774/43 | Enriched: +3 fields | Missing (13): ['Author', 'Journal', 'Article References', 'Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'Language', 'Open Access', 'Funding', 'PMID', 'OpenAlex ID'] | Title: "Stellenbosch Papers in Linguistics"
+    - [Row 35] (doaj10k.csv) DOI: 10.1159/issn.2296-9705 | Enriched: +4 fields | Missing (12): ['Author', 'Journal', 'Article References', 'Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'Open Access', 'Funding', 'PMID', 'OpenAlex ID'] | Title: "Case Reports in Nephrology and Dialysis"
+    - [Row 36] (doaj10k.csv) DOI: 10.1515/9781400827213 | Enriched: +4 fields | Missing (12): ['Journal', 'Article References', 'Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'Language', 'Open Access', 'Funding', 'PMID', 'OpenAlex ID'] | Title: "Politics and Religion"
+    - [Row 37] (doaj10k.csv) DOI: No DOI | Enriched: +0 fields | Missing (17): ['Author', 'Publication Year', 'Times Cited', 'Journal', 'Article References', 'Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'Document Type', 'Language', 'Open Access', 'Funding', 'DOI', 'PMID', 'OpenAlex ID'] | Title: "China Journal of Accounting Studies"
+    - [Row 38] (doaj10k.csv) DOI: No DOI | Enriched: +0 fields | Missing (17): ['Author', 'Publication Year', 'Times Cited', 'Journal', 'Article References', 'Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'Document Type', 'Language', 'Open Access', 'Funding', 'DOI', 'PMID', 'OpenAlex ID'] | Title: "تحقیقات کاربردی علوم جغرافیایی"
+    - [Row 39] (doaj10k.csv) DOI: No DOI | Enriched: +0 fields | Missing (17): ['Author', 'Publication Year', 'Times Cited', 'Journal', 'Article References', 'Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'Document Type', 'Language', 'Open Access', 'Funding', 'DOI', 'PMID', 'OpenAlex ID'] | Title: "Optical Materials Express"
+    - [Row 40] (doaj10k.csv) DOI: 10.15420/icr | Enriched: +4 fields | Missing (12): ['Author', 'Journal', 'Article References', 'Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'Open Access', 'Funding', 'PMID', 'OpenAlex ID'] | Title: "Interventional Cardiology: Reviews, Research, Resources"
+    - [Row 41] (doaj10k.csv) DOI: 10.48017/diversitas_journal | Enriched: +3 fields | Missing (13): ['Author', 'Journal', 'Article References', 'Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'Language', 'Open Access', 'Funding', 'PMID', 'OpenAlex ID'] | Title: "Diversitas Journal"
+    - [Row 42] (doaj10k.csv) DOI: No DOI | Enriched: +0 fields | Missing (17): ['Author', 'Publication Year', 'Times Cited', 'Journal', 'Article References', 'Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'Document Type', 'Language', 'Open Access', 'Funding', 'DOI', 'PMID', 'OpenAlex ID'] | Title: "Journal of MMIJ"
+    - [Row 43] (doaj10k.csv) DOI: 10.1080/07038992.1988.10855119 | Enriched: +5 fields | Missing (11): ['Author', 'Article References', 'Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'Open Access', 'Funding', 'PMID', 'OpenAlex ID'] | Title: "Canadian Journal of Remote Sensing"
+    - [Row 44] (doaj10k.csv) DOI: No DOI | Enriched: +0 fields | Missing (17): ['Author', 'Publication Year', 'Times Cited', 'Journal', 'Article References', 'Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'Document Type', 'Language', 'Open Access', 'Funding', 'DOI', 'PMID', 'OpenAlex ID'] | Title: "China Journal of Accounting Research"
+    - [Row 45] (doaj10k.csv) DOI: 10.15420/aer | Enriched: +4 fields | Missing (12): ['Author', 'Journal', 'Article References', 'Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'Open Access', 'Funding', 'PMID', 'OpenAlex ID'] | Title: "Arrhythmia & Electrophysiology Review"
+    - [Row 46] (doaj13k.csv) DOI: No DOI | Enriched: +0 fields | Missing (17): ['Author', 'Publication Year', 'Times Cited', 'Journal', 'Article References', 'Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'Document Type', 'Language', 'Open Access', 'Funding', 'DOI', 'PMID', 'OpenAlex ID'] | Title: "پژوهش های علوم دامی"
+    - [Row 47] (doaj13k.csv) DOI: No DOI | Enriched: +0 fields | Missing (17): ['Author', 'Publication Year', 'Times Cited', 'Journal', 'Article References', 'Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'Document Type', 'Language', 'Open Access', 'Funding', 'DOI', 'PMID', 'OpenAlex ID'] | Title: "Health Open Research"
+    - [Row 48] (doaj13k.csv) DOI: No DOI | Enriched: +0 fields | Missing (17): ['Author', 'Publication Year', 'Times Cited', 'Journal', 'Article References', 'Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'Document Type', 'Language', 'Open Access', 'Funding', 'DOI', 'PMID', 'OpenAlex ID'] | Title: "The Journal of Reproduction and Development"
+    - [Row 49] (doaj13k.csv) DOI: No DOI | Enriched: +0 fields | Missing (17): ['Author', 'Publication Year', 'Times Cited', 'Journal', 'Article References', 'Affiliations', 'Address', 'Location', 'Abstract', 'Concepts', 'Document Type', 'Language', 'Open Access', 'Funding', 'DOI', 'PMID', 'OpenAlex ID'] | Title: "Optics Continuum"
+
+  4.2. Stratified Record-Level Identifier & Tier Provenance Sample (Showing 50 of 56,592 evaluated records):
+       (Note: Direct verification URLs: https://openalex.org/works/<ID> and https://api.crossref.org/works/<DOI>)
+    * [Row 0] (doaj10k.csv) [DOI=10.3393/ac.2020.02.10 | S2=be4bab48ffd926f32860a88971b6a717aa9f15d4] "Annals of Coloproctology"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.3393/ac.2020.02.10 | Dates: [published-print=2020-4-30, issued=2020-4-30, created=2020-5-6] | Date Resolution: issued (2020-4-30) | Populated 7 field(s): Journal, Publication Year, Author, Document Type, Language, Open Access, Times Cited
+        -> Tier 4 (Semantic Scholar): Paper ID be4bab48ffd926f32860a88971b6a717aa9f15d4 (https://www.semanticscholar.org/paper/be4bab48ffd926f32860a88971b6a717aa9f15d4) | Populated 0 field(s): None
+    * [Row 1] (doaj10k.csv) [DOI=10.1177/2514183x17725631 | S2=1543fe073f491b04d5199028dad8073dd85fddaf] "Clinical and Translational Neuroscience"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1177/2514183x17725631 | Dates: [published-online=2017-9-20, published-print=2017-6-1, issued=2017-6-1, created=2017-9-20] | Date Resolution: published-online (2017-9-20) | Populated 9 field(s): Journal, Publication Year, Author, Document Type, Language, Open Access, Article References, Times Cited, Affiliations
+        -> Tier 4 (Semantic Scholar): Paper ID 1543fe073f491b04d5199028dad8073dd85fddaf (https://www.semanticscholar.org/paper/1543fe073f491b04d5199028dad8073dd85fddaf) | Populated 1 field(s): Abstract
+    * [Row 2] (doaj10k.csv) [DOI=10.22543/7674.41.p0013 | S2=134d9669bd08799e502265adcda5e67b6487da1b] "Journal of Mind and Medical Sciences"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.22543/7674.41.p0013 | Dates: [published-online=2017-3-31, issued=2017-3-31, created=2017-4-1] | Date Resolution: published-online (2017-3-31) | Populated 5 field(s): Journal, Publication Year, Author, Document Type, Times Cited
+        -> Tier 4 (Semantic Scholar): Paper ID 134d9669bd08799e502265adcda5e67b6487da1b (https://www.semanticscholar.org/paper/134d9669bd08799e502265adcda5e67b6487da1b) | Populated 1 field(s): Abstract
+    * [Row 3] (doaj10k.csv) [DOI=10.1016/s1360-1385(96)80306-2 | S2=441f69a6b6822fbd9ee0f7cb96987320631f82c0] "Molecular Plant-Microbe Interactions"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1016/s1360-1385(96)80306-2 | Dates: [published-print=1996-11, issued=1996-11, created=2008-1-7] | Date Resolution: issued (1996-11) | Populated 7 field(s): Journal, Publication Year, Author, Document Type, Language, Open Access, Times Cited
+        -> Tier 4 (Semantic Scholar): Paper ID 441f69a6b6822fbd9ee0f7cb96987320631f82c0 (https://www.semanticscholar.org/paper/441f69a6b6822fbd9ee0f7cb96987320631f82c0) | Populated 0 field(s): None
+    * [Row 4] (doaj10k.csv) [DOI=10.4103/2231-4040.82947 | S2=ea11d3a4faec28d3c52589aeccf15ad16ab6c95c] "Journal of Advanced Pharmaceutical Technology & Research"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.4103/2231-4040.82947 | Dates: [published-print=2011, issued=2011, created=2011-7-20] | Date Resolution: issued (2011) | Populated 6 field(s): Journal, Publication Year, Author, Document Type, Language, Times Cited
+        -> Tier 4 (Semantic Scholar): Paper ID ea11d3a4faec28d3c52589aeccf15ad16ab6c95c (https://www.semanticscholar.org/paper/ea11d3a4faec28d3c52589aeccf15ad16ab6c95c) | Populated 0 field(s): None
+    * [Row 5] (doaj10k.csv) [DOI=10.7861/clinmedicine.7-5-442 | S2=6945a48f2f89e2d82a12277017cea3a52dda4cbd] "Advances in Respiratory Medicine"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.7861/clinmedicine.7-5-442 | Dates: [published-print=2007-10, issued=2007-10, created=2013-2-19] | Date Resolution: issued (2007-10) | Populated 7 field(s): Journal, Publication Year, Author, Document Type, Language, Open Access, Times Cited
+        -> Tier 4 (Semantic Scholar): Paper ID 6945a48f2f89e2d82a12277017cea3a52dda4cbd (https://www.semanticscholar.org/paper/6945a48f2f89e2d82a12277017cea3a52dda4cbd) | Populated 1 field(s): Abstract
+    * [Row 6] (doaj13k.csv) [DOI=10.2176/nmc.50.e3 | S2=2c621285607aab7bf4b55c18e3d1abcfd2b5c74e] "Neurologia Medico-Chirurgica"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.2176/nmc.50.e3 | Dates: [published-print=2010, issued=2010, created=2010-9-27] | Date Resolution: issued (2010) | Populated 7 field(s): Journal, Publication Year, Author, Document Type, Language, Times Cited, Affiliations
+        -> Tier 4 (Semantic Scholar): Paper ID 2c621285607aab7bf4b55c18e3d1abcfd2b5c74e (https://www.semanticscholar.org/paper/2c621285607aab7bf4b55c18e3d1abcfd2b5c74e) | Populated 0 field(s): None
+    * [Row 7] (doaj13k.csv) [No External ID] "Frontiers of Architectural Research"
+    * [Row 8] (doaj13k.csv) [DOI=10.1080/00051144.2016.11964058] "Automatika"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1080/00051144.2016.11964058 | Dates: [published-online=2018-1-31, published-print=2016-10, issued=2016-10, created=2018-4-26] | Date Resolution: published-online (2018-1-31) | Populated 7 field(s): Journal, Publication Year, Author, Document Type, Language, Times Cited, Affiliations
+    * [Row 9] (doaj13k.csv) [DOI=10.1038/41522.2055-5008] "npj Biofilms and Microbiomes"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1038/41522.2055-5008 | Dates: [created=2019-7-18] | Date Resolution: created (2019-7-18) | Populated 4 field(s): Publication Year, Document Type, Language, Times Cited
+    * [Row 10] (doaj13k.csv) [DOI=10.1093/med/9780199398348.003.0019] "Burns & Trauma"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1093/med/9780199398348.003.0019 | Dates: [published-print=2015-10, issued=2015-10, created=2015-12-15] | Date Resolution: issued (2015-10) | Populated 6 field(s): Abstract, Journal, Publication Year, Author, Document Type, Times Cited
+    * [Row 11] (doaj13k.csv) [DOI=10.1088/issn.1367-2630 | S2=8b2382b5dddf0a3dc119982560b89836c609d708] "New Journal of Physics"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1088/issn.1367-2630 | Dates: [created=2020-12-30] | Date Resolution: created (2020-12-30) | Populated 3 field(s): Publication Year, Document Type, Times Cited
+        -> Tier 4 (Semantic Scholar): Paper ID 8b2382b5dddf0a3dc119982560b89836c609d708 (https://www.semanticscholar.org/paper/8b2382b5dddf0a3dc119982560b89836c609d708) | Populated 1 field(s): Abstract
+    * [Row 12] (doaj13k.csv) [DOI=10.1088/issn.1748-9326] "Environmental Research Letters"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1088/issn.1748-9326 | Dates: [created=2020-12-30] | Date Resolution: created (2020-12-30) | Populated 3 field(s): Publication Year, Document Type, Times Cited
+    * [Row 13] (doaj13k.csv) [No External ID] "Journal of Microbiology, Immunology and Infection"
+    * [Row 14] (doaj13k.csv) [DOI=10.1007/s12210-016-0580-0 | S2=c117c12f62afceb146f9a2dc004fe1ad405db437] "Vegetation Ecology and Diversity"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1007/s12210-016-0580-0 | Dates: [published-online=2016-11-16, published-print=2017-3, issued=2016-11-16, created=2016-11-17] | Date Resolution: published-online (2016-11-16) | Populated 9 field(s): Journal, Publication Year, Author, Document Type, Language, Funding, Open Access, Article References, Times Cited
+        -> Tier 4 (Semantic Scholar): Paper ID c117c12f62afceb146f9a2dc004fe1ad405db437 (https://www.semanticscholar.org/paper/c117c12f62afceb146f9a2dc004fe1ad405db437) | Populated 0 field(s): None
+    * [Row 15] (doaj13k.csv) [DOI=10.17061/phrp] "Public Health Research & Practice"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.17061/phrp | Dates: [created=2025-1-17] | Date Resolution: created (2025-1-17) | Populated 3 field(s): Publication Year, Document Type, Times Cited
+    * [Row 16] (doaj13k.csv) [No External ID] "Мелиорация и гидротехника"
+    * [Row 17] (doaj13k.csv) [DOI=10.21536/jep | S2=d46106aebeb9603c1dc12f2484b0d71013174ae0] "Journal of Physical Education"
+        -> Tier 4 (Semantic Scholar): Paper ID d46106aebeb9603c1dc12f2484b0d71013174ae0 (https://www.semanticscholar.org/paper/d46106aebeb9603c1dc12f2484b0d71013174ae0) | Populated 1 field(s): Abstract
+    * [Row 18] (doaj10k.csv) [DOI=10.34306/att] "Aptisi Transactions on Technopreneurship"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.34306/att | Dates: [created=2021-7-12] | Date Resolution: created (2021-7-12) | Populated 3 field(s): Publication Year, Document Type, Times Cited
+    * [Row 19] (doaj10k.csv) [DOI=10.59350/nqbwt-cft92] "Journal of Hymenoptera Research"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.59350/nqbwt-cft92 | Dates: [issued=2011-2-11, created=2026-9-16] | Date Resolution: issued (2011-2-11) | Populated 5 field(s): Abstract, Publication Year, Document Type, Open Access, Times Cited
+    * [Row 20] (doaj10k.csv) [DOI=10.23865/up] "Nordisk tidsskrift for utdanning og praksis"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.23865/up | Dates: [created=2019-10-23] | Date Resolution: created (2019-10-23) | Populated 4 field(s): Publication Year, Document Type, Language, Times Cited
+    * [Row 21] (doaj10k.csv) [DOI=10.3402/ejpt.v2i0.15546 | S2=3968e898a5e6258aee14edce9abd0bd19416fca2] "European Journal of Psychotraumatology"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.3402/ejpt.v2i0.15546 | Dates: [published-online=2011-12-23, published-print=2011-1-1, issued=2011-1-1, created=2012-9-11] | Date Resolution: published-online (2011-12-23) | Populated 9 field(s): Journal, Publication Year, Author, Document Type, Language, Open Access, Article References, Times Cited, Affiliations
+        -> Tier 4 (Semantic Scholar): Paper ID 3968e898a5e6258aee14edce9abd0bd19416fca2 (https://www.semanticscholar.org/paper/3968e898a5e6258aee14edce9abd0bd19416fca2) | Populated 1 field(s): Abstract
+    * [Row 22] (doaj13k.csv) [DOI=10.1038/41537.2334-265x] "npj Schizophrenia"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1038/41537.2334-265x | Dates: [created=2019-7-18] | Date Resolution: created (2019-7-18) | Populated 4 field(s): Publication Year, Document Type, Language, Times Cited
+    * [Row 23] (doaj13k.csv) [DOI=10.1080/24740527.2021.1896325 | S2=4abff2d1cd02df1343c6dd78d631fdb8bd282d15] "Canadian Journal of Pain"
+        -> Tier 4 (Semantic Scholar): Paper ID 4abff2d1cd02df1343c6dd78d631fdb8bd282d15 (https://www.semanticscholar.org/paper/4abff2d1cd02df1343c6dd78d631fdb8bd282d15) | Populated 0 field(s): None
+    * [Row 24] (doaj10k.csv) [No External ID] "Nation State"
+    * [Row 25] (doaj10k.csv) [DOI=10.1080/15230430.2017.1420851 | S2=da4af8d653982e4322fe5436953ead649a740f2c] "Arctic, Antarctic, and Alpine Research"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1080/15230430.2017.1420851 | Dates: [published-online=2018-1-3, published-print=2018-1-1, issued=2018-1-1, created=2018-7-17] | Date Resolution: published-online (2018-1-3) | Populated 8 field(s): Journal, Publication Year, Author, Document Type, Language, Open Access, Times Cited, Affiliations
+        -> Tier 4 (Semantic Scholar): Paper ID da4af8d653982e4322fe5436953ead649a740f2c (https://www.semanticscholar.org/paper/da4af8d653982e4322fe5436953ead649a740f2c) | Populated 1 field(s): Abstract
+    * [Row 26] (doaj10k.csv) [DOI=10.1186/s40348-014-0004-0 | S2=96d79ef74561b3dc5955911da61325191d87fa7c] "Molecular and Cellular Pediatrics"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1186/s40348-014-0004-0 | Dates: [published-online=2014-9-4, published-print=2014-12, issued=2014-9-4, created=2014-8-27] | Date Resolution: published-online (2014-9-4) | Populated 7 field(s): Journal, Publication Year, Author, Document Type, Language, Open Access, Times Cited
+        -> Tier 4 (Semantic Scholar): Paper ID 96d79ef74561b3dc5955911da61325191d87fa7c (https://www.semanticscholar.org/paper/96d79ef74561b3dc5955911da61325191d87fa7c) | Populated 1 field(s): Abstract
+    * [Row 27] (doaj10k.csv) [No External ID] "Journal of Safety Science and Resilience"
+    * [Row 28] (doaj10k.csv) [No External ID] "EJNMMI Reports"
+    * [Row 29] (doaj10k.csv) [No External ID] "Journal of Materials Science: Materials in Engineering"
+    * [Row 30] (doaj10k.csv) [No External ID] "Emerging Microbes and Infections"
+    * [Row 31] (doaj10k.csv) [DOI=10.1159/000329711 | S2=0940234d199c7c5ff4eb79c1185e8c7a010ec32f] "Policy & Society"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1159/000329711 | Dates: [published-print=2011, issued=2011, created=2011-8-29] | Date Resolution: issued (2011) | Populated 5 field(s): Journal, Publication Year, Document Type, Language, Times Cited
+        -> Tier 4 (Semantic Scholar): Paper ID 0940234d199c7c5ff4eb79c1185e8c7a010ec32f (https://www.semanticscholar.org/paper/0940234d199c7c5ff4eb79c1185e8c7a010ec32f) | Populated 0 field(s): None
+    * [Row 32] (doaj10k.csv) [No External ID] "Journal of Advanced Research"
+    * [Row 33] (doaj10k.csv) [No External ID] "Jurnal Respirasi"
+    * [Row 34] (doaj10k.csv) [DOI=10.5774/43] "Stellenbosch Papers in Linguistics"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.5774/43 | Dates: [created=2015-5-11] | Date Resolution: created (2015-5-11) | Populated 3 field(s): Publication Year, Document Type, Times Cited
+    * [Row 35] (doaj10k.csv) [DOI=10.1159/issn.2296-9705] "Case Reports in Nephrology and Dialysis"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1159/issn.2296-9705 | Dates: [created=2015-3-23] | Date Resolution: created (2015-3-23) | Populated 4 field(s): Publication Year, Document Type, Language, Times Cited
+    * [Row 36] (doaj10k.csv) [DOI=10.1515/9781400827213] "Politics and Religion"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1515/9781400827213 | Dates: [published-online=2021-2-2, published-print=2006-12-31, issued=2006-12-31, created=2021-2-10] | Date Resolution: published-online (2021-2-2) | Populated 4 field(s): Publication Year, Author, Document Type, Times Cited
+    * [Row 37] (doaj10k.csv) [No External ID] "China Journal of Accounting Studies"
+    * [Row 38] (doaj10k.csv) [No External ID] "تحقیقات کاربردی علوم جغرافیایی"
+    * [Row 39] (doaj10k.csv) [No External ID] "Optical Materials Express"
+    * [Row 40] (doaj10k.csv) [DOI=10.15420/icr | S2=95db8569c38fb14a0420539046afea4f141c1f12] "Interventional Cardiology: Reviews, Research, Resources"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.15420/icr | Dates: [created=2019-10-4] | Date Resolution: created (2019-10-4) | Populated 4 field(s): Publication Year, Document Type, Language, Times Cited
+        -> Tier 4 (Semantic Scholar): Paper ID 95db8569c38fb14a0420539046afea4f141c1f12 (https://www.semanticscholar.org/paper/95db8569c38fb14a0420539046afea4f141c1f12) | Populated 0 field(s): None
+    * [Row 41] (doaj10k.csv) [DOI=10.48017/diversitas_journal] "Diversitas Journal"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.48017/diversitas_journal | Dates: [created=2021-6-14] | Date Resolution: created (2021-6-14) | Populated 3 field(s): Publication Year, Document Type, Times Cited
+    * [Row 42] (doaj10k.csv) [No External ID] "Journal of MMIJ"
+    * [Row 43] (doaj10k.csv) [DOI=10.1080/07038992.1988.10855119] "Canadian Journal of Remote Sensing"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.1080/07038992.1988.10855119 | Dates: [published-online=2014-8, published-print=1988-5, issued=1988-5, created=2014-8-1] | Date Resolution: published-online (2014-8) | Populated 5 field(s): Journal, Publication Year, Document Type, Language, Times Cited
+    * [Row 44] (doaj10k.csv) [No External ID] "China Journal of Accounting Research"
+    * [Row 45] (doaj10k.csv) [DOI=10.15420/aer] "Arrhythmia & Electrophysiology Review"
+        -> Tier 2 (Crossref): API endpoint https://api.crossref.org/works/10.15420/aer | Dates: [created=2020-9-14] | Date Resolution: created (2020-9-14) | Populated 4 field(s): Publication Year, Document Type, Language, Times Cited
+    * [Row 46] (doaj13k.csv) [No External ID] "پژوهش های علوم دامی"
+    * [Row 47] (doaj13k.csv) [No External ID] "Health Open Research"
+    * [Row 48] (doaj13k.csv) [No External ID] "The Journal of Reproduction and Development"
+    * [Row 49] (doaj13k.csv) [No External ID] "Optics Continuum"
+========================================================================================
+END OF AUDIT LOG [MOD-02-CASCADED-ENRICHMENT] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

@@ -80,20 +80,27 @@ def format_timestamped_filename(base_name: str) -> str:
     else:
         return f"{base_name}_{ts}"
 
-def save_project_file(subfolder: str, filename: str, data, mode: str = "w", project_name: str = None) -> str:
+def save_project_file(subfolder: str, filename: str, data=None, mode: str = "w", project_name: str = None, **kwargs) -> str:
     """
     Saves a file into the project's subfolder (e.g. 'logs', 'exports', 'sessions').
+    Supports both `data` and `content` keyword arguments, and optional `add_timestamp=True`.
     Returns the absolute or relative path of the saved file.
     """
+    if data is None and "content" in kwargs:
+        data = kwargs["content"]
+
+    if kwargs.get("add_timestamp", False):
+        filename = format_timestamped_filename(filename)
+
     target_dir = get_project_dir(subfolder, project_name)
     target_path = os.path.join(target_dir, filename)
     
     if isinstance(data, bytes) or "b" in mode:
         with open(target_path, "wb") as f:
-            f.write(data if isinstance(data, bytes) else data.encode("utf-8"))
+            f.write(data if isinstance(data, bytes) else (data or "").encode("utf-8"))
     else:
         with open(target_path, "w", encoding="utf-8") as f:
-            f.write(str(data))
+            f.write(str(data if data is not None else ""))
             
     return target_path
 
@@ -131,14 +138,31 @@ def open_project_folder(subfolder: str = "", project_name: str = None) -> bool:
         print(f"Error opening folder: {e}")
         return False
 
+def _find_project_master_file(project_root: str) -> str:
+    """Finds the project's primary master dataset (.csv or .csv.gz) without mistaking auxiliary exports."""
+    for fname in ("master_dataset.csv", "master_dataset.csv.gz"):
+        candidate = os.path.join(project_root, fname)
+        if os.path.exists(candidate):
+            return candidate
+    exp_dir = os.path.join(project_root, "exports")
+    if os.path.exists(exp_dir):
+        for f in sorted(os.listdir(exp_dir), reverse=True):
+            if f.startswith("exported_data_") and (f.endswith(".csv") or f.endswith(".csv.gz")):
+                return os.path.join(exp_dir, f)
+    return ""
+
 def save_master_dataset(df: pd.DataFrame, project_name: str = None) -> str:
     """
-    Saves the master DataFrame as master_dataset.csv directly in the project's root folder.
+    Saves the master DataFrame as master_dataset.csv (or .csv.gz for large/compressed projects)
+    directly in the project's root folder.
     """
     if df is None or not isinstance(df, pd.DataFrame) or df.empty:
         return ""
     root = get_project_root(project_name)
-    out_path = os.path.join(root, "master_dataset.csv")
+    gz_path = os.path.join(root, "master_dataset.csv.gz")
+    csv_path = os.path.join(root, "master_dataset.csv")
+    use_gzip = (os.path.exists(gz_path) and not os.path.exists(csv_path)) or len(df) > 45000
+    out_path = gz_path if use_gzip else csv_path
     try:
         save_df = df.copy()
         from utils.formatters import clean_year_series, clean_pages_series, clean_metadata_series
@@ -149,7 +173,12 @@ def save_master_dataset(df: pd.DataFrame, project_name: str = None) -> str:
         for meta_c in ["Volume", "Issue", "PMID", "ISSN"]:
             if meta_c in save_df.columns:
                 save_df[meta_c] = clean_metadata_series(save_df[meta_c])
-        save_df.to_csv(out_path, index=False, encoding="utf-8-sig")
+        save_df.to_csv(
+            out_path,
+            index=False,
+            encoding="utf-8-sig",
+            **({"compression": "gzip"} if use_gzip else {}),
+        )
         clear_project_list_cache()
         return out_path
     except Exception as e:
@@ -158,20 +187,12 @@ def save_master_dataset(df: pd.DataFrame, project_name: str = None) -> str:
 
 def load_master_dataset(project_name: str) -> pd.DataFrame:
     """
-    Loads master_dataset.csv from the specified project's folder.
+    Loads master_dataset.csv (or .csv.gz) from the specified project's folder.
     """
     root = os.path.join(PROJECTS_ROOT, project_name)
-    target_csv = os.path.join(root, "master_dataset.csv")
-    if not os.path.exists(target_csv):
-        # Check if there is an exported csv in exports
-        exp_dir = os.path.join(root, "exports")
-        if os.path.exists(exp_dir):
-            for f in sorted(os.listdir(exp_dir), reverse=True):
-                if f.startswith("exported_data_") and f.endswith(".csv"):
-                    target_csv = os.path.join(exp_dir, f)
-                    break
+    target_csv = _find_project_master_file(root)
 
-    if os.path.exists(target_csv):
+    if target_csv and os.path.exists(target_csv):
         try:
             loaded_df = pd.read_csv(target_csv, low_memory=False)
             if loaded_df is not None:
@@ -225,18 +246,23 @@ def migrate_project_data(from_proj: str, to_proj: str):
         print(f"Project migration notice: {e}")
 
 def _count_csv_rows_fast(filepath: str) -> int:
-    """Fast line counter using 1MB binary chunk buffer instead of line iteration."""
+    """Counts dataset records reliably across plain .csv and gzip-compressed .csv.gz files."""
     try:
-        with open(filepath, 'rb') as f:
-            count = 0
-            buf_size = 1024 * 1024
-            buf = f.read(buf_size)
-            while buf:
-                count += buf.count(b'\n')
-                buf = f.read(buf_size)
-            return max(0, count - 1)
+        return len(pd.read_csv(filepath, usecols=[0], low_memory=False))
     except Exception:
-        return 0
+        try:
+            import gzip
+            opener = gzip.open if filepath.endswith(".gz") else open
+            with opener(filepath, 'rb') as f:
+                count = 0
+                buf_size = 1024 * 1024
+                buf = f.read(buf_size)
+                while buf:
+                    count += buf.count(b'\n')
+                    buf = f.read(buf_size)
+                return max(0, count - 1)
+        except Exception:
+            return 0
 
 def clear_project_list_cache():
     """Invalidates the cached list of saved projects."""
@@ -260,32 +286,18 @@ def list_saved_projects() -> list[dict]:
         if not os.path.isdir(full_path):
             continue
         
-        # Check for dataset
-        master_csv = os.path.join(full_path, "master_dataset.csv")
-        has_dataset = os.path.exists(master_csv)
+        # Check for dataset (.csv or .csv.gz)
+        target_file = _find_project_master_file(full_path)
+        has_dataset = bool(target_file and os.path.exists(target_file))
         row_count = 0
         file_size_mb = 0.0
-        
+
         if has_dataset:
             try:
-                file_size_mb = os.path.getsize(master_csv) / (1024 * 1024)
-                row_count = _count_csv_rows_fast(master_csv)
+                file_size_mb = os.path.getsize(target_file) / (1024 * 1024)
+                row_count = _count_csv_rows_fast(target_file)
             except Exception:
                 pass
-        else:
-            # Check exports folder for exported_data_*.csv
-            exp_dir = os.path.join(full_path, "exports")
-            if os.path.exists(exp_dir):
-                csv_candidates = [f for f in os.listdir(exp_dir) if f.endswith(".csv")]
-                if csv_candidates:
-                    has_dataset = True
-                    best_csv = sorted(csv_candidates, reverse=True)[0]
-                    target_file = os.path.join(exp_dir, best_csv)
-                    try:
-                        file_size_mb = os.path.getsize(target_file) / (1024 * 1024)
-                        row_count = _count_csv_rows_fast(target_file)
-                    except Exception:
-                        pass
                         
         mtime = os.path.getmtime(full_path)
         modified_dt = datetime.datetime.fromtimestamp(mtime)
@@ -347,6 +359,23 @@ def set_author_standardization_dismissed(dismissed: bool = True, project_name: s
     """Sets the author standardization dismissal state both in session state and project_metadata.json."""
     st.session_state["author_standardization_dismissed"] = dismissed
     save_project_metadata("author_standardization_dismissed", dismissed, project_name)
+
+
+def is_hide_no_authors_enabled(project_name: str = None) -> bool:
+    """Checks whether articles without authors are hidden across all tools (defaults to True)."""
+    if "hide_no_author_articles" in st.session_state and st.session_state["hide_no_author_articles"] is not None:
+        return bool(st.session_state["hide_no_author_articles"])
+    meta = get_project_metadata(project_name)
+    hide = bool(meta.get("hide_no_author_articles", True))
+    st.session_state["hide_no_author_articles"] = hide
+    return hide
+
+
+def set_hide_no_authors_enabled(hide: bool = True, project_name: str = None) -> None:
+    """Persists whether articles without authors should be hidden across all tools."""
+    hide_flag = bool(hide)
+    st.session_state["hide_no_author_articles"] = hide_flag
+    save_project_metadata("hide_no_author_articles", hide_flag, project_name)
 
 _OVERRIDES_CACHE = {}
 _OVERRIDES_MTIME = {}

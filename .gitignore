@@ -1,0 +1,15 @@
+# Local API keys & secrets (never commit)
+openalex_keys.txt
+.env
+*.key
+
+# Python cache & temporary files
+__pycache__/
+*.py[cod]
+*$py.class
+utils/cache/
+*gender_cache*.json
+translation_cache.json
+*.tmp.*
+~$*
+.DS_Store

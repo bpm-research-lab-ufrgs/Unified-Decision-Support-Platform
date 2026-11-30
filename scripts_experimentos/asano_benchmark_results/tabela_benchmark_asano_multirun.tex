@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\caption{Auditoria Experimental do Prot\'otipo Precursor (Asano et al., 2026): Escalabilidade em Lotes Disjuntos com Triplicata de Teste.}
+\label{tab:asano_benchmark_multirun}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Batch / Size} & \textbf{Run 1 (s)} & \textbf{Run 2 (s)} & \textbf{Run 3 (s)} & \textbf{Mean $\pm$ Std (s)} & \textbf{CV (\%)} & \textbf{Throughput (rec/h)} \\
+\midrule
+\textbf{Batch 01} ($N=100$) & 334.7 & 334.7 & 336.2 & 335.2 $\pm$ 0.8 & 0.3\% & 1,074.0 \\
+\textbf{Batch 02} ($N=250$) & 2067.8 & - & - & 2067.8 $\pm$ 0.0 & 0.0\% & 435.3 \\
+\textbf{Batch 03} ($N=500$) & 2250.1 & 2378.6 & 3079.7 & 2569.4 $\pm$ 446.5 & 17.4\% & 713.8 \\
+\textbf{Batch 04} ($N=1,000$) & 7235.4 & - & - & 7235.4 $\pm$ 0.0 & 0.0\% & 497.6 \\
+\textbf{Batch 06} ($N=10,000$, Total) & 145675.0 & - & - & 145675.0 $\pm$ 0.0 & 0.0\% & 247.1 \\
+\bottomrule
+\end{tabular}
+\end{table}

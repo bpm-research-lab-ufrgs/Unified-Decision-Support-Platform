@@ -1,0 +1,57 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — GENERATIVE AI ZERO-SHOT SEMANTIC TOPIC LABELING
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : MOD-04B-GENAI-LABELING
+  Active Project        : Multisource (Projects/Multisource/)
+  Timestamp (ISO-8601)  : 2026-11-15 20:16:51
+  Wall-Clock Latency    : 2.73 seconds (2.731 s)
+  Corpus Transformation : 11 in -> 11 out (Delta: +0 records)
+  Global Focus Mode     : Inactive (Full Dataset)
+  No-Author Filter      : Active (Hidden: 18,041 no-author records)
+  Git Commit Hash       : f16fb36
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB total (0.6 GB avail)
+  Core Dependencies     : pandas==2.2.2, numpy==2.0.1, streamlit==1.64.0, scikit-learn==1.7.1, bertopic==0.17.4, sentence-transformers==5.7.0
+  Deterministic Model   : all-MiniLM-L6-v2 (384-dim dense semantic embeddings)
+  LLM Provider          : Groq (LLaMA 3)
+  Failed Topics         : 0
+  Global Theme Framing  : None
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  LLM Provider                    : Groq (LLaMA 3)
+  Sampling Temperature            : T = 0.0 (Greedy decoding; Pham et al., 2024; Khandelwal, 2025)
+  Prompt Evidence Grounding       : Top-25 Weighted BERTopic (c-TF-IDF) + Top-25 Weighted GSDMM (Relevance) + Top-5 Consensus Medoid Titles
+  Global Theme Anchor             : Disabled
+  Batch Execution Mode            : Single-pass JSON batch (11 topics)
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  Topic ID   | Generated Academic Label                   | Top Weighted Input Keywords
+  ----------------------------------------------------------------------------------------------------
+  Topic 00   | Clinical AI                                | clinical, medicine, cancer, artificial, artificial intelligence, care
+  Topic 01   | Educational AI                             | education, students, ai, educational, learning, psychology
+  Topic 02   | Business AI                                | financial, business, management, ai, intelligence, marketing
+  Topic 03   | Scholarly Publishing                       | journal, history, science, political, publishing, philosophy
+  Topic 04   | Dental AI                                  | dental, dentistry, oral, orthodontics, implant, caries
+  Topic 05   | Energy AI                                  | energy, power, water, forecasting, climate, grid
+  Topic 06   | Agricultural AI                            | food, agriculture, crop, agricultural, plant, animal
+  Topic 07   | Multimodal AI                              | retrieval, semantic, language, software, feature, reasoning
+  Topic 08   | AI Cybersecurity                           | security, cybersecurity, attacks, intrusion, detection, intrusion detection
+  Topic 09   | Sports AI                                  | sports, rehabilitation, physical, wearable, physical education, motion
+  Topic 10   | Edge AI                                    | scheduling, edge, optimization, computing, network, algorithm
+----------------------------------------------------------------------------------------
+[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]
+  * Topic 00 — "Clinical AI": Application of artificial intelligence techniques to clinical diagnostics, patient care, and medical imaging within healthcare.
+  * Topic 01 — "Educational AI": Use of AI-driven tools and generative models to support learning, teaching, and assessment in higher and secondary education.
+  * Topic 02 — "Business AI": Integration of artificial intelligence for management, marketing, supply‑chain, and innovation across enterprises and industries.
+  * Topic 03 — "Scholarly Publishing": Study of journals, open access, and editorial practices within the history and philosophy of science and humanities.
+  * Topic 04 — "Dental AI": Artificial intelligence applications for diagnosis, treatment planning, and education in dentistry and oral health.
+  * Topic 05 — "Energy AI": AI methods for forecasting, optimization, and management of power, water, and renewable energy systems.
+  * Topic 06 — "Agricultural AI": Artificial intelligence for precision farming, crop monitoring, food safety, and sustainable agricultural production.
+  * Topic 07 — "Multimodal AI": AI models that combine text, image, and other modalities for retrieval, reasoning, and visual‑question answering tasks.
+  * Topic 08 — "AI Cybersecurity": Artificial intelligence techniques for threat detection, intrusion prevention, and defense in computer and network security.
+  * Topic 09 — "Sports AI": AI-driven analysis of biomechanics, wearable data, and rehabilitation to enhance athletic performance and injury prevention.
+  * Topic 10 — "Edge AI": Artificial intelligence algorithms for resource allocation, scheduling, and optimization in edge and distributed computing environments.
+========================================================================================
+END OF AUDIT LOG [MOD-04B-GENAI-LABELING] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

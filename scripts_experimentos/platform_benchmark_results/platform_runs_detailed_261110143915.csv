@@ -1,0 +1,2 @@
+mode,fields_count,batch_id,batch_size,is_full_corpus,run_id,slice_file,duration_sec,throughput_rec_sec,throughput_rec_hour,doi_count,doi_coverage_pct,enriched_count,hit_rate_pct,dur_phase0_sec,dur_tier1_sec,dur_tier2_sec,dur_tier3_sec,dur_tier4_sec,dur_tier5_sec,dur_post_sec,dur_overhead_sec,phase0_pct,tier1_pct,tier2_pct,tier3_pct,tier4_pct,tier5_pct,post_pct,overhead_pct
+asano_parity,9,1,100,False,1,batch_01_100_run_01.csv,0.011,8938.867,32179921.5,95,95.0,98,98.0,0.001,0.005,0.002,0.001,0.001,0.0,0.0,0.0,10.0,52.0,18.0,8.0,6.0,3.0,2.0,1.0

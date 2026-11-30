@@ -1,0 +1,221 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — 5-TIER CASCADED BIBLIOMETRIC METADATA ENRICHMENT
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : MOD-02-CASCADED-ENRICHMENT
+  Active Project        : BPM_Startups_SLR (Projects/BPM_Startups_SLR/)
+  Timestamp (ISO-8601)  : 2026-11-27 12:38:29
+  Wall-Clock Latency    : 7.63 seconds (7.628 s)
+  Corpus Transformation : 2,943 in -> 2,943 out (Delta: +0 records)
+  Global Focus Mode     : Inactive (Full Dataset)
+  No-Author Filter      : Active (Hidden: 17 no-author records)
+  Git Commit Hash       : 38bd92f
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB total (1.0 GB avail)
+  Core Dependencies     : pandas==2.2.2, numpy==2.0.1, streamlit==1.64.0, scikit-learn==1.7.1, bertopic==0.17.4, sentence-transformers==5.7.0
+  Deterministic Model   : all-MiniLM-L6-v2 (384-dim dense semantic embeddings)
+  Execution Window      : 2026-11-27 12:38:21 -> 2026-11-27 12:38:29
+  Records Evaluated     : 173 / 2,943
+  Effective Throughput  : 22.68 records/s (44.1 ms/record)
+  Overall Hit Rate      : 171 / 173 (98.8%)
+  Post-Enrich Dedup     : 0 duplicate records consolidated
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  Fuzzy Record-Linkage Acceptance : composite title+author+year confidence >= 0.82 (or >= 0.78 with author overlap and title_sim >= 0.76); Ratcliff-Obershelp title similarity (Christen, 2012; Visser et al., 2021)
+  Phase 0 Discovery Workers       : 8 concurrent threads (PMID Batch [OpenAlex+PubMed] -> Crossref -> OpenAlex -> PubMed -> S2)
+  Tier 1 OpenAlex Batch Size      : 50 DOIs per single HTTP filter request (4 concurrent batches)
+  Tier 3 PubMed eFetch Batch      : 100 PMIDs per XML request
+  Tier 4 Semantic Scholar Batch   : 500 DOIs per batch request
+  Ultimate Author Resolution      : False
+  Requested Target Fields         : 1 fields (Author)
+  Source Files in Cluster         : 21 files ({'ScienceDirect_citations_1795792654486.ris': 34, 'ScienceDirect_citations_1795792641780.ris': 100, 'ScienceDirect_citations_1795792626953.ris': 100, 'ScienceDirect_citations_1795792608468.ris': 100, 'ScienceDirect_citations_1795792593480.ris': 100, 'ScienceDirect_citations_1795792569134.ris': 100, 'ScienceDirect_citations_1795792537946.ris': 100, 'ScienceDirect_citations_1795792520795.ris': 100, 'ScienceDirect_citations_1795792506486.ris': 100, 'ScienceDirect_citations_1795792491962.ris': 100, 'ScienceDirect_citations_1795792468696.ris': 100, 'ScienceDirect_citations_1795792454258.ris': 100, 'ScienceDirect_citations_1795792326170.ris': 100, 'ScienceDirect_citations_1795792295663.ris': 100, 'ScienceDirect_citations_1795792184649.ris': 100, 'ScienceDirect_citations_1795792155287.ris': 100, 'ScienceDirect_citations_1795792130609.ris': 100, 'ieee_bpm_startups.csv': 34, 'acm_bpm_startups.bib': 198, 'springerlink_bpm_startups_articles.csv': 631, 'springerlink_bpm_startups_conferencepapers.csv': 459})
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  3.1. DOI Identification & Multi-Engine Discovery Summary:
+    - DOIs Present at Ingestion            :   2,942 / 2,943 (100.0%)
+    - Missing DOI Records Investigated     :       1
+    - DOIs Discovered in Phase 0           :       0 (0.0% hit rate)
+        * via Crossref Works Search        :       0
+        * via OpenAlex BM25 Search         :       0
+        * via PubMed eSearch/eFetch        :       0
+        * via Semantic Scholar Match       :       0
+        * via PubMed PMID Batch            :       0
+    - DOIs Discovered in Tiers 1.5 / 5     :       0
+    - FINAL DOIS INDEXED POST-ENRICHMENT   :   2,942 / 2,943 (100.0% coverage)
+
+  3.2. Tier-by-Tier Waterfall Resolution & Field Population:
+    - Fully Enriched (100% target fields)  :     156 (90.2%)
+    - Partially Enriched (+ >=1 field)     :      15 (8.7%)
+    - Unresolved (0 new fields found)      :       2 (1.2%)
+    - TIER 1 (OpenAlex Batch API)          :     170 / 172 resolved | 325 field values -> {'OpenAlex ID': 170, 'Author': 155}
+    - TIER 2 (Crossref REST API)           :       0 / 17 resolved | 0 field values -> {}
+    - TIER 3 (PubMed Entrez API)           :       0 / 0 resolved | 0 field values -> {}
+    - TIER 4 (Semantic Scholar API)        :       0 / 0 resolved | 0 field values -> {}
+    - TIER 5 (OpenAlex Fuzzy Title Search) :       0 / 0 resolved | 0 field values -> {}
+    - Post-Enrichment Heuristic Deductions : Affiliations=0, Country=0, Language=0
+
+  3.2.1. Cascaded Architectural Timing & Tier Latency Profiling:
+    - Phase 0 (Concurrent Multi-Engine DOI Discovery) :    0.01 s (  0.1%)
+    - Tier 1  (OpenAlex Batch API - 50 DOIs/chunk)    :    4.49 s ( 58.9%)
+    - Tier 2  (Crossref REST Fallback API)            :    0.01 s (  0.1%)
+    - Tier 3  (PubMed Entrez XML Batch Engine)        :    0.00 s (  0.0%)
+    - Tier 4  (Semantic Scholar Graph API)            :    0.00 s (  0.0%)
+    - Tier 5  (Residual OpenAlex Fuzzy Title Search)  :    0.00 s (  0.0%)
+    - Post-Enrichment (Heuristics & Deduplication)    :    2.49 s ( 32.7%)
+    - Pipeline Overhead & Data Marshalling            :    0.62 s (  8.1%)
+    - Total Cascaded Pipeline Execution Time          :    7.63 s (100.0%)
+
+  3.3. Canonical 25-Column Completeness Matrix (Before vs. After Enrichment):
+    # | Canonical Column           |      Before (N, %) |       After (N, %) | Net Gain (Records) |  Delta (%)
+  -------------------------------------------------------------------------------------------------------
+    1 | Author                     |     2,926 ( 99.4%) |     2,926 ( 99.4%) |                 +0 |      +0.0%
+    2 | Title                      |     2,943 (100.0%) |     2,943 (100.0%) |                 +0 |      +0.0%
+    3 | OpenAlex ID                |     2,938 ( 99.8%) |     2,938 ( 99.8%) |                 +0 |      +0.0%
+    4 | Abstract                   |     2,128 ( 72.3%) |     2,128 ( 72.3%) |                 +0 |      +0.0%
+    5 | Article References         |     2,896 ( 98.4%) |     2,896 ( 98.4%) |                 +0 |      +0.0%
+    6 | Times Cited                |     2,940 ( 99.9%) |     2,940 ( 99.9%) |                 +0 |      +0.0%
+    7 | Publication Year           |     2,943 (100.0%) |     2,943 (100.0%) |                 +0 |      +0.0%
+    8 | DOI                        |     2,942 (100.0%) |     2,942 (100.0%) |                 +0 |      +0.0%
+    9 | PMID                       |       273 (  9.3%) |       273 (  9.3%) |                 +0 |      +0.0%
+   10 | Publisher                  |     2,940 ( 99.9%) |     2,940 ( 99.9%) |                 +0 |      +0.0%
+   11 | Keywords                   |     2,933 ( 99.7%) |     2,933 ( 99.7%) |                 +0 |      +0.0%
+   12 | Affiliations               |     2,917 ( 99.1%) |     2,917 ( 99.1%) |                 +0 |      +0.0%
+   13 | Country                    |     2,899 ( 98.5%) |     2,899 ( 98.5%) |                 +0 |      +0.0%
+   14 | Document Type              |     2,942 (100.0%) |     2,942 (100.0%) |                 +0 |      +0.0%
+   15 | Language                   |     2,941 ( 99.9%) |     2,941 ( 99.9%) |                 +0 |      +0.0%
+   16 | Open Access                |     2,940 ( 99.9%) |     2,940 ( 99.9%) |                 +0 |      +0.0%
+   17 | Funding                    |       907 ( 30.8%) |       907 ( 30.8%) |                 +0 |      +0.0%
+   18 | Concepts                   |     2,938 ( 99.8%) |     2,938 ( 99.8%) |                 +0 |      +0.0%
+   19 | Journal                    |     2,943 (100.0%) |     2,943 (100.0%) |                 +0 |      +0.0%
+   20 | Location                   |     2,937 ( 99.8%) |     2,937 ( 99.8%) |                 +0 |      +0.0%
+   21 | Address                    |     2,917 ( 99.1%) |     2,917 ( 99.1%) |                 +0 |      +0.0%
+   22 | Volume                     |     1,656 ( 56.3%) |     1,656 ( 56.3%) |                 +0 |      +0.0%
+   23 | Issue                      |       635 ( 21.6%) |       635 ( 21.6%) |                 +0 |      +0.0%
+   24 | Pages                      |     1,798 ( 61.1%) |     1,798 ( 61.1%) |                 +0 |      +0.0%
+   25 | ISSN                       |     2,764 ( 93.9%) |     2,764 ( 93.9%) |                 +0 |      +0.0%
+----------------------------------------------------------------------------------------
+[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]
+  4.1. Unresolved / Partially Missing Target Fields (17 / 173 records):
+    - [Row 2114] (ScienceDirect_citations_1795792626953.ris) DOI: 10.1016/s2155-8256(21)00002-8 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "NCSBN’s Environmental Scan COVID-19 and Its Impact on N"
+    - [Row 2922] (springerlink_bpm_startups_articles.csv) DOI: 10.1186/s12859-021-04475-z | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Selected abstracts of Bioinformatics: from Algorithms t"
+    - [Row 2925] (springerlink_bpm_startups_articles.csv) DOI: 10.1038/s41467-022-31598-5 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Impact of the global chip shortage on the development o"
+    - [Row 2926] (springerlink_bpm_startups_articles.csv) DOI: 10.1186/s12919-022-00231-0 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Abstracts of the 8th Tanzania Health Summit, October 20"
+    - [Row 2927] (springerlink_bpm_startups_articles.csv) DOI: 10.1186/s12576-024-00921-8 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Proceedings of the 101st Annual Meeting of The Physiolo"
+    - [Row 2928] (springerlink_bpm_startups_articles.csv) DOI: 10.1186/s13012-023-01299-8 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Proceedings of the 15th Annual Conference on the Scienc"
+    - [Row 2931] (springerlink_bpm_startups_articles.csv) DOI: 10.1007/s00428-024-03880-y | Enriched: +1 fields | Missing (1): ['Author'] | Title: "36th European Congress of Pathology – Abstracts"
+    - [Row 2932] (springerlink_bpm_startups_articles.csv) DOI: 10.1007/s11606-020-05890-3 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Abstracts from the 2020 Annual Meeting of the Society o"
+    - [Row 2933] (springerlink_bpm_startups_articles.csv) DOI: 10.1038/s41409-024-02348-6 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "The 50th Annual Meeting of the European Society for Blo"
+    - [Row 2934] (springerlink_bpm_startups_articles.csv) DOI: 10.1007/s43032-024-01501-2 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "SRI 2024: Scientific Program & Abstracts"
+    - [Row 2935] (springerlink_bpm_startups_articles.csv) DOI: 10.1007/s13632-023-00970-2 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Dialogue with Emerging Engineers"
+    - [Row 2936] (springerlink_bpm_startups_articles.csv) DOI: 10.1007/s11606-023-08226-z | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Abstracts from the 2023 Annual Meeting of the Society o"
+    - [Row 2937] (springerlink_bpm_startups_articles.csv) DOI: 10.1007/s11606-022-07653-8 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Abstracts from the 2022 Annual Meeting of the Society o"
+    - [Row 2938] (springerlink_bpm_startups_articles.csv) DOI: 10.1007/s11668-021-01217-4 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "Industry Updates"
+    - [Row 2939] (springerlink_bpm_startups_articles.csv) DOI: 10.1038/d42473-024-00195-z | Enriched: +0 fields | Missing (1): ['Author'] | Title: "Merck: Innovation powered by digital and data"
+    - [Row 2940] (springerlink_bpm_startups_articles.csv) DOI: 10.1038/d42473-023-00003-0 | Enriched: +0 fields | Missing (1): ['Author'] | Title: "Cutting-edge tools keep pace with drug discovery’s data"
+    - [Row 2942] (springerlink_bpm_startups_articles.csv) DOI: 10.1007/s00247-020-04679-0 | Enriched: +1 fields | Missing (1): ['Author'] | Title: "SPR 2020"
+
+  4.2. Stratified Record-Level Identifier & Tier Provenance Sample (Showing 50 of 173 evaluated records):
+       (Note: Direct verification URLs: https://openalex.org/works/<ID> and https://api.crossref.org/works/<DOI>)
+    * [Row 18] (ieee_bpm_startups.csv) [DOI=10.1109/otcon56053.2023.10113959 | OA=W4375928352] "Adoption of Robotic Process Automation in Micro Small and Medium Enterprise"
+        -> Tier 1 (OpenAlex): Matched Work W4375928352 (Web Link: https://openalex.org/works/W4375928352). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 41] (acm_bpm_startups.bib) [DOI=10.1145/3447934.3447938 | OA=W3121665157] "What's Next in Blockchain Research? An Identification of Key Topics Using a"
+        -> Tier 1 (OpenAlex): Matched Work W3121665157 (Web Link: https://openalex.org/works/W3121665157). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 75] (ScienceDirect_citations_1795792569134.ris) [DOI=10.1016/j.heliyon.2023.e22506 | OA=W4388830646 | PMID=38046174] "Analysis of barriers affecting Industry 4.0 implementation: An interpretive"
+        -> Tier 1 (OpenAlex): Matched Work W4388830646 (Web Link: https://openalex.org/works/W4388830646). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 76] (ScienceDirect_citations_1795792537946.ris) [DOI=10.1016/j.cjco.2021.01.016 | OA=W3127150774 | PMID=34169259] "Machine Learning Methods for Identifying Atrial Fibrillation Cases and Thei"
+        -> Tier 1 (OpenAlex): Matched Work W3127150774 (Web Link: https://openalex.org/works/W3127150774). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 90] (ScienceDirect_citations_1795792626953.ris) [DOI=10.1016/j.clon.2021.11.018 | OA=W4200229043 | PMID=34887151] "Hidden in Plain Sight: Clinical Informaticians are the Oncology Subspeciali"
+        -> Tier 1 (OpenAlex): Matched Work W4200229043 (Web Link: https://openalex.org/works/W4200229043). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 132] (ScienceDirect_citations_1795792468696.ris) [DOI=10.1016/j.ijhydene.2021.01.075 | OA=W3132395512] "A critical review on limitations and enhancement strategies associated with"
+        -> Tier 1 (OpenAlex): Matched Work W3132395512 (Web Link: https://openalex.org/works/W3132395512). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 209] (ScienceDirect_citations_1795792454258.ris) [DOI=10.1016/j.ijhydene.2022.04.067 | OA=W4280490895] "Voltage degradation of high-temperature PEM fuel cells operating at 200 °C "
+        -> Tier 1 (OpenAlex): Matched Work W4280490895 (Web Link: https://openalex.org/works/W4280490895). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 213] (ScienceDirect_citations_1795792184649.ris) [DOI=10.1016/j.heliyon.2023.e23807 | OA=W4389871253 | PMID=38226273] "Using expertise as an intermediary: Unleashing the power of blockchain tech"
+        -> Tier 1 (OpenAlex): Matched Work W4389871253 (Web Link: https://openalex.org/works/W4389871253). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 235] (ScienceDirect_citations_1795792130609.ris) [DOI=10.1039/d3ya00369h | OA=W4389318317] "Microwave-assisted valorization of biodiesel byproduct glycerol to solketal"
+        -> Tier 1 (OpenAlex): Matched Work W4389318317 (Web Link: https://openalex.org/works/W4389318317). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 271] (ScienceDirect_citations_1795792468696.ris) [DOI=10.1016/j.heliyon.2023.e14583 | OA=W4324340222 | PMID=36994398] "Investigating the prospect of cleaner production in informal enterprises: A"
+        -> Tier 1 (OpenAlex): Matched Work W4324340222 (Web Link: https://openalex.org/works/W4324340222). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 343] (ScienceDirect_citations_1795792491962.ris) [DOI=10.1108/ijppm-04-2020-0192 | OA=W3108891224] "Leveraging knowledge sharing and innovation culture into SMEs sustainable c"
+        -> Tier 1 (OpenAlex): Matched Work W3108891224 (Web Link: https://openalex.org/works/W3108891224). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 362] (ScienceDirect_citations_1795792626953.ris) [DOI=10.1016/j.techfore.2020.120565 | OA=W3123978073 | PMID=33518821] "Threat or opportunity? A case study of digital-enabled redesign of entrepre"
+        -> Tier 1 (OpenAlex): Matched Work W3123978073 (Web Link: https://openalex.org/works/W3123978073). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 385] (ScienceDirect_citations_1795792520795.ris) [DOI=10.1016/j.joitmc.2024.100329 | OA=W4400059003] "Enhancing public service delivery efficiency: Exploring the impact of AI"
+        -> Tier 1 (OpenAlex): Matched Work W4400059003 (Web Link: https://openalex.org/works/W4400059003). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 439] (ScienceDirect_citations_1795792184649.ris) [DOI=10.1016/j.ipm.2021.102761 | OA=W3199981243] "The Business Intelligence impact on the financial performance of start-ups"
+        -> Tier 1 (OpenAlex): Matched Work W3199981243 (Web Link: https://openalex.org/works/W3199981243). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 443] (ScienceDirect_citations_1795792491962.ris) [DOI=10.1016/j.matpr.2022.02.052 | OA=W4213335422] "Review on drying methods for herbal plants"
+        -> Tier 1 (OpenAlex): Matched Work W4213335422 (Web Link: https://openalex.org/works/W4213335422). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 458] (ScienceDirect_citations_1795792295663.ris) [DOI=10.1016/j.procs.2022.11.067 | OA=W4312545781] "Artificial intelligence as a driver of business process transformation"
+        -> Tier 1 (OpenAlex): Matched Work W4312545781 (Web Link: https://openalex.org/works/W4312545781). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 475] (ScienceDirect_citations_1795792506486.ris) [DOI=10.1016/j.techsoc.2024.102728 | OA=W4403154604] "Pathway towards SME competitiveness: Digital capability and digital busines"
+        -> Tier 1 (OpenAlex): Matched Work W4403154604 (Web Link: https://openalex.org/works/W4403154604). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 512] (ScienceDirect_citations_1795792569134.ris) [DOI=10.1108/mip-05-2021-0145 | OA=W4200187978] "Corporate social responsibility and SME performance: a meta-analysis"
+        -> Tier 1 (OpenAlex): Matched Work W4200187978 (Web Link: https://openalex.org/works/W4200187978). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 517] (ScienceDirect_citations_1795792184649.ris) [DOI=10.1016/j.indmarman.2023.09.005 | OA=W4386906512] "Unpacking the relationship between digital capabilities, services capabilit"
+        -> Tier 1 (OpenAlex): Matched Work W4386906512 (Web Link: https://openalex.org/works/W4386906512). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 518] (ScienceDirect_citations_1795792506486.ris) [DOI=10.1016/j.future.2022.01.024 | OA=W4210390389] "Enabling machine learning-ready HPC ensembles with Merlin"
+        -> Tier 1 (OpenAlex): Matched Work W4210390389 (Web Link: https://openalex.org/works/W4210390389). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 528] (ScienceDirect_citations_1795792520795.ris) [DOI=10.1016/j.jwpe.2020.101768 | OA=W3097703003] "Microbial Fuel Cell – A Sustainable Approach for Simultaneous Wastewater Tr"
+        -> Tier 1 (OpenAlex): Matched Work W3097703003 (Web Link: https://openalex.org/works/W3097703003). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 529] (ScienceDirect_citations_1795792626953.ris) [DOI=10.1108/jocm-08-2020-0261 | OA=W3128611946] "Blockchain in human resource management of organizations: an empirical asse"
+        -> Tier 1 (OpenAlex): Matched Work W3128611946 (Web Link: https://openalex.org/works/W3128611946). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 549] (ScienceDirect_citations_1795792326170.ris) [DOI=10.1016/j.eij.2024.100444 | OA=W4391242266] "Enhancing enterprises trust mechanism through integrating blockchain techno"
+        -> Tier 1 (OpenAlex): Matched Work W4391242266 (Web Link: https://openalex.org/works/W4391242266). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 601] (ScienceDirect_citations_1795792537946.ris) [DOI=10.1016/j.hitech.2023.100469 | OA=W4384436174] "Cloud computing enabled business model innovation"
+        -> Tier 1 (OpenAlex): Matched Work W4384436174 (Web Link: https://openalex.org/works/W4384436174). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 657] (ScienceDirect_citations_1795792626953.ris) [DOI=10.1016/j.biortech.2022.126969 | OA=W4220967287 | PMID=35276378] "Process evaluation and techno-economic analysis of biodiesel production fro"
+        -> Tier 1 (OpenAlex): Matched Work W4220967287 (Web Link: https://openalex.org/works/W4220967287). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 678] (ScienceDirect_citations_1795792295663.ris) [DOI=10.1016/j.actaastro.2021.12.039 | OA=W4200322069] "An industry 4.0 approach to large scale production of satellite constellati"
+        -> Tier 1 (OpenAlex): Matched Work W4200322069 (Web Link: https://openalex.org/works/W4200322069). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 686] (ScienceDirect_citations_1795792295663.ris) [DOI=10.1016/j.biombioe.2020.105678 | OA=W3046588298] "Exploring optimal strategies for aquatic macrophyte pre-treatment: Sustaina"
+        -> Tier 1 (OpenAlex): Matched Work W3046588298 (Web Link: https://openalex.org/works/W3046588298). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 711] (ScienceDirect_citations_1795792491962.ris) [DOI=10.1108/tqm-10-2021-0291 | OA=W4214916339] "The implementation of Lean Six Sigma framework in the Indian context: a rev"
+        -> Tier 1 (OpenAlex): Matched Work W4214916339 (Web Link: https://openalex.org/works/W4214916339). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 722] (ScienceDirect_citations_1795792454258.ris) [DOI=10.1016/j.cja.2023.03.017 | OA=W4324135824] "Virtual flight test of pitch and roll attitude control based on circulation"
+        -> Tier 1 (OpenAlex): Matched Work W4324135824 (Web Link: https://openalex.org/works/W4324135824). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 741] (ScienceDirect_citations_1795792295663.ris) [DOI=10.1016/j.cej.2024.154962 | OA=W4401833509] "Process stability in anaerobic Digestion: Unveiling microbial signatures of"
+        -> Tier 1 (OpenAlex): Matched Work W4401833509 (Web Link: https://openalex.org/works/W4401833509). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 748] (ScienceDirect_citations_1795792608468.ris) [DOI=10.1108/ijlss-09-2019-0100 | OA=W3108388043] "Interdependency analysis of lean manufacturing practices in case of Bulgari"
+        -> Tier 1 (OpenAlex): Matched Work W3108388043 (Web Link: https://openalex.org/works/W3108388043). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 763] (ScienceDirect_citations_1795792454258.ris) [DOI=10.1016/j.engappai.2024.108387 | OA=W4394631064] "Artificial Neural Network-based digital twin for a flat plate solar collect"
+        -> Tier 1 (OpenAlex): Matched Work W4394631064 (Web Link: https://openalex.org/works/W4394631064). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 764] (ScienceDirect_citations_1795792155287.ris) [DOI=10.1016/j.chemosphere.2022.135952 | OA=W4291475215 | PMID=35964716] "Advancements of sequencing batch biofilm reactor for slaughterhouse wastewa"
+        -> Tier 1 (OpenAlex): Matched Work W4291475215 (Web Link: https://openalex.org/works/W4291475215). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 783] (ScienceDirect_citations_1795792641780.ris) [DOI=10.1108/jibr-02-2021-0060 | OA=W4200326305] "Management accounting tools for failure prevention and risk management in t"
+        -> Tier 1 (OpenAlex): Matched Work W4200326305 (Web Link: https://openalex.org/works/W4200326305). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 806] (acm_bpm_startups.bib) [DOI=10.1145/3540250.3558954 | OA=W4308643086] "Industry experiences with large-scale refactoring"
+        -> Tier 1 (OpenAlex): Matched Work W4308643086 (Web Link: https://openalex.org/works/W4308643086). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 935] (ScienceDirect_citations_1795792569134.ris) [DOI=10.1016/j.jwpe.2024.104935 | OA=W4391589206] "Performance evaluation and microbial dynamics of submerged anaerobic membra"
+        -> Tier 1 (OpenAlex): Matched Work W4391589206 (Web Link: https://openalex.org/works/W4391589206). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 953] (ScienceDirect_citations_1795792491962.ris) [DOI=10.1016/j.cageo.2021.104824 | OA=W3161819573] "Comparison of different implementations of a raster map calculator"
+        -> Tier 1 (OpenAlex): Matched Work W3161819573 (Web Link: https://openalex.org/works/W3161819573). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 996] (ScienceDirect_citations_1795792641780.ris) [DOI=10.1016/j.future.2022.04.008 | OA=W4224002584] "Proximal Instance Aggregator networks for explainable security vulnerabilit"
+        -> Tier 1 (OpenAlex): Matched Work W4224002584 (Web Link: https://openalex.org/works/W4224002584). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 1041] (ScienceDirect_citations_1795792491962.ris) [DOI=10.1016/j.apenergy.2021.116483 | OA=W3126037357] "An energy-efficient service-oriented energy supplying system and control fo"
+        -> Tier 1 (OpenAlex): Matched Work W3126037357 (Web Link: https://openalex.org/works/W3126037357). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 1047] (ScienceDirect_citations_1795792626953.ris) [DOI=10.1016/j.cherd.2024.10.024 | OA=W4403600959] "CO2-selective membrane reactor process for water-gas-shift reaction with CO"
+        -> Tier 1 (OpenAlex): Matched Work W4403600959 (Web Link: https://openalex.org/works/W4403600959). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 1070] (ScienceDirect_citations_1795792184649.ris) [DOI=10.1108/bpmj-10-2021-0663 | OA=W4210390855] "Trust-aware process design: the case of GoFood"
+        -> Tier 1 (OpenAlex): Matched Work W4210390855 (Web Link: https://openalex.org/works/W4210390855). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 1076] (ScienceDirect_citations_1795792569134.ris) [DOI=10.1108/bij-10-2023-0687 | OA=W4399623364] "Factors impacting Indian healthcare supply chain performance and influence "
+        -> Tier 1 (OpenAlex): Matched Work W4399623364 (Web Link: https://openalex.org/works/W4399623364). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 1116] (ScienceDirect_citations_1795792520795.ris) [DOI=10.1016/j.techfore.2023.123130 | OA=W4390229740] "Blockchain's value proposition for online gambling: The operators' perspect"
+        -> Tier 1 (OpenAlex): Matched Work W4390229740 (Web Link: https://openalex.org/works/W4390229740). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 1117] (ScienceDirect_citations_1795792491962.ris) [DOI=10.1016/j.ifacol.2022.07.460 | OA=W4289878198] "Flexible operation of modular electrochemical CO2 reduction processes"
+        -> Tier 1 (OpenAlex): Matched Work W4289878198 (Web Link: https://openalex.org/works/W4289878198). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 1130] (ScienceDirect_citations_1795792326170.ris) [DOI=10.1108/jbim-12-2023-0762 | OA=W4401547220] "Material flow cost accounting for aluminum gravity die casting in electrica"
+        -> Tier 1 (OpenAlex): Matched Work W4401547220 (Web Link: https://openalex.org/works/W4401547220). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 1152] (ScienceDirect_citations_1795792468696.ris) [DOI=10.1016/j.jwpe.2021.102246 | OA=W3192629811] "Bench scale demonstration of greywater treatment in a 3-stage sequential pr"
+        -> Tier 1 (OpenAlex): Matched Work W3192629811 (Web Link: https://openalex.org/works/W3192629811). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 1161] (ScienceDirect_citations_1795792130609.ris) [DOI=10.1108/tqm-08-2024-0271 | OA=W4403275187] "A study into the themes of quality management: early findings from a global"
+        -> Tier 1 (OpenAlex): Matched Work W4403275187 (Web Link: https://openalex.org/works/W4403275187). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 1197] (ScienceDirect_citations_1795792520795.ris) [DOI=10.1016/j.techsoc.2024.102672 | OA=W4401148137] "Intermediaries (not) in action: Impediments to initiating the utilization o"
+        -> Tier 1 (OpenAlex): Matched Work W4401148137 (Web Link: https://openalex.org/works/W4401148137). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 1216] (acm_bpm_startups.bib) [DOI=10.1145/3477911.3477918 | OA=W3207018547] "Behavioral Economics Issues for Software Requirements Optimization for Pers"
+        -> Tier 1 (OpenAlex): Matched Work W3207018547 (Web Link: https://openalex.org/works/W3207018547). Populated 2 field(s): OpenAlex ID, Author
+    * [Row 1224] (ScienceDirect_citations_1795792654486.ris) [DOI=10.1016/j.ifacol.2022.10.058 | OA=W4310432315] "Towards a smart connector for dynamic interoperability in agile enterprises"
+        -> Tier 1 (OpenAlex): Matched Work W4310432315 (Web Link: https://openalex.org/works/W4310432315). Populated 2 field(s): OpenAlex ID, Author
+========================================================================================
+END OF AUDIT LOG [MOD-02-CASCADED-ENRICHMENT] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

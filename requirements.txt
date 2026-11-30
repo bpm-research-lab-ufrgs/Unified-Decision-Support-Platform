@@ -16,3 +16,5 @@ requests_cache
 matplotlib
 xlsxwriter
 deep-translator
+argostranslate
+langdetect

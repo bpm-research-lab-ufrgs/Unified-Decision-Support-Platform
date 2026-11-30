@@ -78,10 +78,12 @@ def show(df):
         return
 
     # Logic to compute E_inst
+    import re
     pub_lower = publisher_inst.lower().strip()
+    pub_pattern = re.compile(r"(?<!\w)" + re.sub(r"\\\s+", r"\\s+", re.escape(pub_lower)) + r"(?!\w)", re.IGNORECASE)
     
-    # Vectorized boolean cross logic
-    df_valid['is_endogenous'] = df_valid['Affiliations'].astype(str).str.lower().apply(lambda x: pub_lower in x)
+    # Vectorized boolean cross logic with word-boundary protection
+    df_valid['is_endogenous'] = df_valid['Affiliations'].astype(str).apply(lambda x: bool(pub_pattern.search(x)))
     
     endogenous_count = df_valid['is_endogenous'].sum()
     e_inst = (endogenous_count / total_analyzed) * 100

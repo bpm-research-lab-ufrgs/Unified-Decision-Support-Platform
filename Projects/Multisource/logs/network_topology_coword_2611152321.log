@@ -1,0 +1,54 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — LEXICAL CO-OCCURRENCE NETWORK (FOCUS TERM: 'JOURNAL')
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : MOD-06C-COWORD-NETWORK
+  Active Project        : Multisource (Projects/Multisource/)
+  Timestamp (ISO-8601)  : 2026-11-15 23:21:50
+  Corpus Transformation : 38,018 in -> 2,099 out (Delta: -35,919 records)
+  Global Focus Mode     : Inactive (Full Dataset)
+  No-Author Filter      : Active (Hidden: 18,041 no-author records)
+  Git Commit Hash       : f16fb36
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB total (1.1 GB avail)
+  Core Dependencies     : pandas==2.2.2, numpy==2.0.1, streamlit==1.64.0, scikit-learn==1.7.1, bertopic==0.17.4, sentence-transformers==5.7.0
+  Deterministic Model   : all-MiniLM-L6-v2 (384-dim dense semantic embeddings)
+  Graph Nodes |V|       : 21
+  Graph Edges |E|       : 20
+  Matched Documents     : 2,099 / 38,018 (5.5%)
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  Focus Keyword                   : journal
+  Text Fields Concatenated        : ['Title', 'Keywords', 'Abstract']
+  Top-N Co-occurring Terms        : 20
+  PyVis Offline Bundle            : cdn_resources='in_line'
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  Rank | Co-occurring Term              | Co-occurrence Weight |  Doc Share (%)
+  ----------------------------------------------------------------------------
+     1 | research                       |                  945 |          45.0%
+     2 | artificial                     |                  845 |          40.3%
+     3 | intelligence                   |                  795 |          37.9%
+     4 | ai                             |                  630 |          30.0%
+     5 | study                          |                  543 |          25.9%
+     6 | published                      |                  483 |          23.0%
+     7 | new                            |                  460 |          21.9%
+     8 | review                         |                  452 |          21.5%
+     9 | using                          |                  444 |          21.2%
+    10 | data                           |                  442 |          21.1%
+    11 | analysis                       |                  439 |          20.9%
+    12 | science                        |                  433 |          20.6%
+    13 | also                           |                  431 |          20.5%
+    14 | scientific                     |                  427 |          20.3%
+    15 | articles                       |                  417 |          19.9%
+    16 | clinical                       |                  409 |          19.5%
+    17 | medical                        |                  388 |          18.5%
+    18 | editorial                      |                  386 |          18.4%
+    19 | use                            |                  386 |          18.4%
+    20 | journals                       |                  376 |          17.9%
+----------------------------------------------------------------------------------------
+[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]
+  Total unique vocabulary tokens co-occurring with 'journal': 26,042 distinct terms.
+========================================================================================
+END OF AUDIT LOG [MOD-06C-COWORD-NETWORK] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

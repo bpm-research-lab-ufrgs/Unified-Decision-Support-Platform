@@ -1,0 +1,101 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — LONGITUDINAL THEMATIC FLOW & NMF EVOLUTION DAG
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : MOD-05-THEMATIC-FLOW
+  Active Project        : Multisource (Projects/Multisource/)
+  Timestamp (ISO-8601)  : 2026-11-15 23:10:35
+  Corpus Transformation : 38,009 in -> 38,009 out (Delta: +0 records)
+  Global Focus Mode     : Inactive (Full Dataset)
+  No-Author Filter      : Active (Hidden: 18,041 no-author records)
+  Git Commit Hash       : f16fb36
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB total (1.1 GB avail)
+  Core Dependencies     : pandas==2.2.2, numpy==2.0.1, streamlit==1.64.0, scikit-learn==1.7.1, bertopic==0.17.4, sentence-transformers==5.7.0
+  Deterministic Model   : all-MiniLM-L6-v2 (384-dim dense semantic embeddings)
+  Temporal Eras Partitioned: 4 eras (1828-2023, 2024-2025, 2026, 2027)
+  Total NMF Topic Nodes : 39 nodes across 4 eras
+  Active Evolutionary Links: 41 directed transitions (Mean Sim=0.3222, Max=0.7679)
+  GenAI Node Labels Active: 0 labeled nodes
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  Sub-Topic Matrix Factorization  : NMF init=nndsvda, max_iter=200, random_state=42 (Boutsidis & Gallopoulos, 2008)
+  TF-IDF Representation           : max_df=0.95 (if N_era>5), min_df=2 (if N_era>2); (1,2) n-grams; normalized basis weights
+  Adaptive Era Topic Count K(N)   : K = max(3, min(12, floor(N_era/35)))
+  Top Lexical Descriptor Set      : Top-25 weighted NMF basis words + Top-3 medoid titles per era sub-topic
+  Longitudinal Continuity Metric  : Hybrid Weighted Jaccard + Inclusion Index >= 0.12 (Cobo et al., 2011; Greene et al., 2014; engineering threshold)
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  3.1. Temporal Era & NMF Sub-Topic Node Inventory (with Evolutionary Event Classification):
+  Node ID   | Era Window  |  Docs | Evolutionary Event         | Display Label / AI Name          | Top-5 NMF Keywords
+  ----------------------------------------------------------------------------------------------------------------------
+  E1_T1     | 1828-2023   |   987 | Foundational Era • Single  | 1828-2023: T1                    | learning, machine, machine learning, deep, deep learning
+  E1_T2     | 1828-2023   | 1,397 | Foundational Era • Single  | 1828-2023: T2                    | engineering, science, technology, management, materials
+  E1_T3     | 1828-2023   |   851 | Foundational Era • Diverge | 1828-2023: T3                    | health, care, health care, public, healthcare
+  E1_T4     | 1828-2023   | 1,169 | Foundational Era • Diverge | 1828-2023: T4                    | medicine, clinical, medical, imaging, radiology
+  E1_T5     | 1828-2023   |   703 | Foundational Era • Diverge | 1828-2023: T5                    | education, teaching, educational, students, medical education
+  E1_T6     | 1828-2023   | 1,430 | Foundational Era • Diverge | 1828-2023: T6                    | history, social, sciences, social sciences, philosophy
+  E1_T7     | 1828-2023   |   491 | Foundational Era • Single  | 1828-2023: T7                    | cancer, breast, breast cancer, screening, detection
+  E1_T8     | 1828-2023   |   260 | Foundational Era • Single  | 1828-2023: T8                    | drug, drug discovery, discovery, biology, drug development
+  E1_T9     | 1828-2023   |   383 | Foundational Era • Single  | 1828-2023: T9                    | disease, coronavirus, pandemic, outbreak, infectious
+  E1_T10    | 1828-2023   |   456 | Foundational Era • Single  | 1828-2023: T10                   | language, literature, linguistics, language literature, philology
+  E1_T11    | 1828-2023   |   487 | Foundational Era • Diverge | 1828-2023: T11                   | data, big data, big, data science, mining
+  E1_T12    | 1828-2023   |   831 | Foundational Era • Single  | 1828-2023: T12                   | journal, publishing, open, open access, access
+  E2_T1     | 2024-2025   |   698 | Convergence / Merge (2→1)  | 2024-2025: T1                    | learning, machine, machine learning, deep, deep learning
+  E2_T2     | 2024-2025   | 1,131 | Continuation • Divergence  | 2024-2025: T2                    | education, teaching, students, learning, educational
+  E2_T3     | 2024-2025   |   676 | Continuation • Dissolution | 2024-2025: T3                    | los, las, inteligencia, del, una
+  E2_T4     | 2024-2025   | 1,319 | Convergence / Merge (2→1)  | 2024-2025: T4                    | clinical, care, patient, medicine, healthcare
+  E2_T5     | 2024-2025   |   771 | Continuation               | 2024-2025: T5                    | chatgpt, language, large language, language models, large
+  E2_T6     | 2024-2025   |   506 | Continuation               | 2024-2025: T6                    | cancer, breast, breast cancer, prostate, treatment
+  E2_T7     | 2024-2025   | 2,096 | Convergence / Merge (2→1)  | 2024-2025: T7                    | management, data, research, engineering, digital
+  E2_T8     | 2024-2025   |   280 | Continuation               | 2024-2025: T8                    | drug, discovery, drug discovery, drug development, development
+  E2_T9     | 2024-2025   |   651 | Convergence / Merge (2→1)  | 2024-2025: T9                    | health, mental, care, mental health, health care
+  E2_T10    | 2024-2025   | 1,347 | Convergence / Merge (2→1)  | 2024-2025: T10                   | imaging, diagnostic, accuracy, diagnosis, studies
+  E2_T11    | 2024-2025   |   667 | Continuation • Divergence  | 2024-2025: T11                   | generative, writing, genai, grammar, generative grammar
+  E2_T12    | 2024-2025   |   242 | Continuation • Divergence  | 2024-2025: T12                   | nursing, students, nursing education, nursing students, nurses
+  E3_T1     | 2026        | 1,015 | Convergence / Merge (2→1)  | 2026: T1                         | language, large language, language models, large, models
+  E3_T2     | 2026        | 1,666 | Convergence / Merge (3→1)  | 2026: T2                         | education, students, learning, higher education, educational
+  E3_T3     | 2026        | 1,786 | Convergence / Merge (4→1)  | 2026: T3                         | clinical, decision, care, decision support, medicine
+  E3_T4     | 2026        | 2,338 | Continuation               | 2026: T4                         | management, governance, digital, data, research
+  E3_T5     | 2026        |   970 | Convergence / Merge (2→1)  | 2026: T5                         | cancer, drug, breast, breast cancer, discovery
+  E3_T6     | 2026        | 3,283 | Continuation               | 2026: T6                         | learning, neural, data, network, machine
+  E3_T7     | 2026        | 1,699 | Continuation • Dissolution | 2026: T7                         | diagnostic, imaging, accuracy, diagnostic accuracy, studies
+  E3_T8     | 2026        |   862 | Convergence / Merge (2→1)  | 2026: T8                         | health, care, public, mental, public health
+  E3_T9     | 2026        |   770 | Emergence (Born) • Dissolu | 2026: T9                         | energy, environmental, consumption, sustainable, renewable
+  E3_T10    | 2026        | 1,598 | Emergence (Born) • Dissolu | 2026: T10                        | financial, article, market, article focuses, billion
+  E3_T11    | 2026        | 1,711 | Continuation • Dissolution | 2026: T11                        | social, psychology, cognitive, perceived, generative
+  E3_T12    | 2026        |   434 | Convergence / Merge (3→1)  | 2026: T12                        | nursing, literacy, nursing students, nurses, students
+  E4_T1     | 2027        |     5 | Emergence (Born)           | 2027: T1                         | game, deception, game deception, deception subterfuge, subterfuge game
+  E4_T2     | 2027        |    37 | Convergence / Merge (4→1)  | 2027: T2                         | development, digital, genai, education, learning
+  E4_T3     | 2027        |     6 | Emergence (Born)           | 2027: T3                         | love, science, ethics, animation, emotional
+----------------------------------------------------------------------------------------
+[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]
+  Top-25 Strongest Longitudinal Thematic Lineages (by Hybrid Similarity):
+  [01] 1828-2023 (Topic 7) --> 2024-2025 (Topic 6) | Sim = 0.7679 | Weight = 3770
+  [02] 1828-2023 (Topic 8) --> 2024-2025 (Topic 8) | Sim = 0.7461 | Weight = 1939
+  [03] 2024-2025 (Topic 10) --> 2026 (Topic 7) | Sim = 0.7177 | Weight = 9666
+  [04] 2024-2025 (Topic 9) --> 2026 (Topic 8) | Sim = 0.6537 | Weight = 4255
+  [05] 2024-2025 (Topic 2) --> 2026 (Topic 2) | Sim = 0.6457 | Weight = 7303
+  [06] 2024-2025 (Topic 12) --> 2026 (Topic 12) | Sim = 0.6399 | Weight = 1548
+  [07] 1828-2023 (Topic 5) --> 2024-2025 (Topic 2) | Sim = 0.5907 | Weight = 4152
+  [08] 2024-2025 (Topic 7) --> 2026 (Topic 4) | Sim = 0.5678 | Weight = 11901
+  [09] 1828-2023 (Topic 3) --> 2024-2025 (Topic 9) | Sim = 0.5654 | Weight = 4811
+  [10] 1828-2023 (Topic 1) --> 2024-2025 (Topic 1) | Sim = 0.5484 | Weight = 5412
+  [11] 2024-2025 (Topic 1) --> 2026 (Topic 6) | Sim = 0.5286 | Weight = 3689
+  [12] 2024-2025 (Topic 4) --> 2026 (Topic 3) | Sim = 0.5268 | Weight = 6948
+  [13] 2024-2025 (Topic 6) --> 2026 (Topic 5) | Sim = 0.4915 | Weight = 2486
+  [14] 1828-2023 (Topic 2) --> 2024-2025 (Topic 7) | Sim = 0.3811 | Weight = 5323
+  [15] 1828-2023 (Topic 4) --> 2024-2025 (Topic 4) | Sim = 0.3425 | Weight = 4004
+  [16] 2024-2025 (Topic 5) --> 2026 (Topic 1) | Sim = 0.3098 | Weight = 2388
+  [17] 2024-2025 (Topic 8) --> 2026 (Topic 5) | Sim = 0.2605 | Weight = 729
+  [18] 1828-2023 (Topic 4) --> 2024-2025 (Topic 10) | Sim = 0.2570 | Weight = 3003
+  [19] 2026 (Topic 4) --> 2027 (Topic 2) | Sim = 0.2318 | Weight = 5420
+  [20] 1828-2023 (Topic 5) --> 2024-2025 (Topic 12) | Sim = 0.2036 | Weight = 1431
+  [21] 1828-2023 (Topic 11) --> 2024-2025 (Topic 7) | Sim = 0.2035 | Weight = 990
+  [22] 1828-2023 (Topic 6) --> 2024-2025 (Topic 3) | Sim = 0.1964 | Weight = 2808
+  [23] 1828-2023 (Topic 10) --> 2024-2025 (Topic 5) | Sim = 0.1919 | Weight = 874
+  [24] 2024-2025 (Topic 4) --> 2026 (Topic 8) | Sim = 0.1798 | Weight = 2370
+  [25] 2026 (Topic 2) --> 2027 (Topic 2) | Sim = 0.1742 | Weight = 2902
+========================================================================================
+END OF AUDIT LOG [MOD-05-THEMATIC-FLOW] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

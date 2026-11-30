@@ -1,0 +1,57 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — GENERATIVE AI ZERO-SHOT SEMANTIC TOPIC LABELING
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : MOD-04B-GENAI-LABELING
+  Active Project        : Multisource (Projects/Multisource/)
+  Timestamp (ISO-8601)  : 2026-11-15 18:07:25
+  Wall-Clock Latency    : 14.44 seconds (14.436 s)
+  Corpus Transformation : 11 in -> 11 out (Delta: +0 records)
+  Global Focus Mode     : Inactive (Full Dataset)
+  No-Author Filter      : Active (Hidden: 18,041 no-author records)
+  Git Commit Hash       : f16fb36
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB total (0.4 GB avail)
+  Core Dependencies     : pandas==2.2.2, numpy==2.0.1, streamlit==1.64.0, scikit-learn==1.7.1, bertopic==0.17.4, sentence-transformers==5.7.0
+  Deterministic Model   : all-MiniLM-L6-v2 (384-dim dense semantic embeddings)
+  LLM Provider          : Gemini
+  Failed Topics         : 0
+  Global Theme Framing  : None
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  LLM Provider                    : Gemini
+  Sampling Temperature            : T = 0.0 (Greedy decoding; Pham et al., 2024; Khandelwal, 2025)
+  Prompt Evidence Grounding       : Top-25 Weighted BERTopic (c-TF-IDF) + Top-25 Weighted GSDMM (Relevance) + Top-5 Consensus Medoid Titles
+  Global Theme Anchor             : Disabled
+  Batch Execution Mode            : Single-pass JSON batch (11 topics)
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  Topic ID   | Generated Academic Label                   | Top Weighted Input Keywords
+  ----------------------------------------------------------------------------------------------------
+  Topic 00   | Clinical Artificial Intelligence           | clinical, medicine, cancer, artificial, artificial intelligence, care
+  Topic 01   | Educational Artificial Intelligence        | education, students, ai, educational, learning, psychology
+  Topic 02   | Enterprise AI Adoption                     | financial, business, management, ai, intelligence, marketing
+  Topic 03   | Academic Journal Publishing                | journal, history, science, political, publishing, philosophy
+  Topic 04   | Dental Artificial Intelligence             | dental, dentistry, oral, orthodontics, implant, caries
+  Topic 05   | Sustainable Energy Systems                 | energy, power, water, forecasting, climate, grid
+  Topic 06   | Precision Agriculture AI                   | food, agriculture, crop, agricultural, plant, animal
+  Topic 07   | Multimodal Representation Learning         | retrieval, semantic, language, software, feature, reasoning
+  Topic 08   | Cybersecurity Threat Detection             | security, cybersecurity, attacks, intrusion, detection, intrusion detection
+  Topic 09   | Sports Biomechanics Rehabilitation         | sports, rehabilitation, physical, wearable, physical education, motion
+  Topic 10   | Distributed Edge Computing                 | scheduling, edge, optimization, computing, network, algorithm
+----------------------------------------------------------------------------------------
+[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]
+  * Topic 00 — "Clinical Artificial Intelligence": Focuses on the integration of artificial intelligence and machine learning models in clinical diagnostics, medical imaging, pathology, and personalized patient care.
+  * Topic 01 — "Educational Artificial Intelligence": Examines the application, ethical implications, and pedagogical impact of artificial intelligence and generative tools in higher education and student learning environments.
+  * Topic 02 — "Enterprise AI Adoption": Investigates corporate management, financial strategies, consumer marketing, and organizational adoption of artificial intelligence within commercial business ecosystems.
+  * Topic 03 — "Academic Journal Publishing": Comprises scholarly periodicals, editorial compilations, open-access publications, and interdisciplinary research across the humanities and social sciences.
+  * Topic 04 — "Dental Artificial Intelligence": Explores the integration of machine learning and diagnostic imaging tools in oral healthcare, orthodontics, panoramic radiography, and maxillofacial surgery.
+  * Topic 05 — "Sustainable Energy Systems": Applies data-driven computational models and optimization techniques to renewable energy forecasting, power grid management, climate science, and environmental engineering.
+  * Topic 06 — "Precision Agriculture AI": Focuses on smart farming practices, crop yield forecasting, plant pathology, livestock health monitoring, and food safety through artificial intelligence technologies.
+  * Topic 07 — "Multimodal Representation Learning": Pertains to advanced natural language processing, cross-modal vision-language integration, semantic visual question answering, and information retrieval.
+  * Topic 08 — "Cybersecurity Threat Detection": Studies artificial intelligence techniques for network intrusion detection, adversarial malware defense, privacy preservation, and federated security architectures.
+  * Topic 09 — "Sports Biomechanics Rehabilitation": Applies wearable sensor data and movement tracking to gait analysis, athletic performance evaluation, physical therapy, and sports injury rehabilitation.
+  * Topic 10 — "Distributed Edge Computing": Focuses on algorithmic resource allocation, task scheduling, latency reduction, and network optimization within distributed edge, cloud, and wireless systems.
+========================================================================================
+END OF AUDIT LOG [MOD-04B-GENAI-LABELING] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

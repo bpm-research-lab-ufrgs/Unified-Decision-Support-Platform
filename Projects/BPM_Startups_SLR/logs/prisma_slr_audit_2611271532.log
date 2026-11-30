@@ -1,0 +1,139 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — PRISMA 2020 & SLR METHODOLOGICAL SCREENING PROTOCOL
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : MOD-03-PRISMA-SLR
+  Active Project        : BPM_Startups_SLR (Projects/BPM_Startups_SLR/)
+  Timestamp (ISO-8601)  : 2026-11-27 15:32:57
+  Corpus Transformation : 2,956 in -> 279 out (Delta: -2,677 records)
+  Global Focus Mode     : Inactive (Full Dataset)
+  No-Author Filter      : Inactive (Showing all 0 no-author records)
+  Git Commit Hash       : 38bd92f
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB total (0.6 GB avail)
+  Core Dependencies     : pandas==2.2.2, numpy==2.0.1, streamlit==1.64.0, scikit-learn==1.7.1, bertopic==0.17.4, sentence-transformers==5.7.0
+  Deterministic Model   : all-MiniLM-L6-v2 (384-dim dense semantic embeddings)
+  Phase 1 Initial Query Hits: 19,149 records (across 4 digital libraries)
+  Phase 1 Post-IC Survival: 2,956 records
+  Phase 1 Retrieved Intake: 2,956 candidate records uploaded
+  Pre-Phase 2 Removals  : Duplicates = -13 | Missing Abstracts = -0
+  Phase 2 Screening Pool: 2,943 records
+  Live Evaluation Progress: Evaluated = 39 (Kept: 15, Excluded: -2,664, Pending: 2,904)
+  Flow Conservation Check: VERIFIED (Exact Algebraic Balance)
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  SLR Methodological Standard     : PRISMA 2020 (Page et al., 2021); Kitchenham & Charters (2007); Petersen et al. (2015)
+  Digital Libraries Mapped        : 4 (ScienceDirect, IEEE Xplore, ACM Digital Library, SpringerLink)
+  Inclusion Criteria (Phase 1)    : IC 1: Peer-Reviewed Studies; IC 2: Publication Period (2020-2024); IC 3: English Language
+  Exclusion Criteria (Phase 2)    : EC 1: Not related to BPM; EC 2: Outside Startup Context; EC 3: No Free Full-Text Access
+  Diagram Architecture            : Auditable Horizontal SLR Pipeline (By Database & Criteria Funnel)
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  3.1. Algebraic Flow Conservation Equation:
+    N_intake (2,956) - N_dup (13) - N_no_abs (0) = N_screen_in (2,943)
+    N_screen_in (2,943) - Sum(EC_1..m) (2,664) = N_final (279) == Sum(DB_final) (279)
+
+  3.2. Matrix 1 — Phase 1 Search & Inclusion Criteria Funnel by Digital Library:
+  Digital Library            | Initial Hits | Post-IC Survival | Retrieved Intake | IC Step Progression
+  ---------------------------------------------------------------------------------------------------------
+  ScienceDirect              |        8,377 |            1,634 |            1,634 | IC 1:5,382 -> IC 2:1,634 -> IC 3:1,634
+  IEEE Xplore                |          181 |               34 |               34 | IC 1:169 -> IC 2:34 -> IC 3:34
+  ACM Digital Library        |        1,944 |              198 |              198 | IC 1:764 -> IC 2:198 -> IC 3:198
+  SpringerLink               |        8,647 |            1,090 |            1,090 | IC 1:4,132 -> IC 2:1,094 -> IC 3:1,090
+
+  3.3. Matrix 2 — Phase 2 Exclusion Criteria Waterfall Evaluation:
+  Step     | Code     | Exclusion Criterion Title                  |   Excluded | Remaining Pool
+  --------------------------------------------------------------------------------------------
+  Step 1   | EC 1     | Not related to BPM                         |     -2,657 |            286
+  Step 2   | EC 2     | Outside Startup Context                    |         -7 |            279
+  Step 3   | EC 3     | No Free Full-Text Access                   |          0 |            279
+
+  3.4. Matrix 3 — Phase 3 Digital Library Final Yield & Retention Rate:
+  Digital Library            | Retrieved Intake | Total Exclusions | Final Included | Retention Rate
+  ------------------------------------------------------------------------------------------------
+  ScienceDirect              |            1,634 |           -1,480 |            154 |           9.4%
+  IEEE Xplore                |               34 |              -31 |              3 |           8.8%
+  ACM Digital Library        |              198 |             -179 |             19 |           9.6%
+  SpringerLink               |            1,090 |             -987 |            103 |           9.4%
+----------------------------------------------------------------------------------------
+[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]
+  4.1. Sample of Excluded Candidate Studies (Showing up to 30 of 24 recorded exclusions):
+    [01] Row 0    | EC 1       | DB: ieee_bpm_startups.cs | "Evaluation of Polymer Materials for MEMS Microphones" (Not related to BPM)
+    [02] Row 2    | EC 2       | DB: ieee_bpm_startups.cs | "Comprehensive Simulation and Redesign System for Business Process" (Outside Startup Context)
+    [03] Row 3    | EC 1       | DB: ieee_bpm_startups.cs | "Design and Implement Low-Cost Industry 4.0 System Using Hybrid Si" (Not related to BPM)
+    [04] Row 5    | EC 1       | DB: ieee_bpm_startups.cs | "In-Depth Study of 3D Color-Resist Coating Process for Optically U" (Not related to BPM)
+    [05] Row 6    | EC 1       | DB: ieee_bpm_startups.cs | "Statistical Process Routing Optimization in the Product Line for " (Not related to BPM)
+    [06] Row 8    | EC 1       | DB: ieee_bpm_startups.cs | "An Empirical Study Into the Limitations and Emerging Trends of Si" (Not related to BPM)
+    [07] Row 10   | EC 1       | DB: ieee_bpm_startups.cs | "LRScheduler: A Layer-aware and Resource-adaptive Container Schedu" (Not related to BPM)
+    [08] Row 13   | EC 2       | DB: ieee_bpm_startups.cs | "Methods of Digital Transformation of Management Systems" (Outside Startup Context)
+    [09] Row 16   | EC 1       | DB: ieee_bpm_startups.cs | "Model to Increase the Production Efficiency of Low-Pressure Regul" (Not related to BPM)
+    [10] Row 20   | EC 1       | DB: ieee_bpm_startups.cs | "Research and Application of Key Technologies for Development and " (Not related to BPM)
+    [11] Row 24   | EC 1       | DB: ieee_bpm_startups.cs | "Guide to teach Lean Startup methodology to software engineering s" (Not related to BPM)
+    [12] Row 25   | EC 1       | DB: ieee_bpm_startups.cs | "Purposeful Project and Operations Management Environment for the " (Not related to BPM)
+    [13] Row 26   | EC 1       | DB: acm_bpm_startups.bib | "MultiSense: Enabling Multi-person Respiration Sensing with Commod" (Not related to BPM)
+    [14] Row 27   | EC 1       | DB: acm_bpm_startups.bib | "When and How to Make Breaking Changes: Policies and Practices in " (Not related to BPM)
+    [15] Row 28   | EC 1       | DB: acm_bpm_startups.bib | "Governing Smart City IoT Interventions: A Complex Adaptive System" (Not related to BPM)
+    [16] Row 29   | EC 1       | DB: acm_bpm_startups.bib | "A Digital Collaborative Platform for the Silver Economy: Function" (Not related to BPM)
+    [17] Row 30   | EC 1       | DB: acm_bpm_startups.bib | "I Want to Know Your Hand: Authentication on Commodity Mobile Phon" (Not related to BPM)
+    [18] Row 31   | EC 2       | DB: acm_bpm_startups.bib | "Towards an Anatomy of Software Craftsmanship" (Outside Startup Context)
+    [19] Row 32   | EC 2       | DB: ieee_bpm_startups.cs | "Administrative Automatic Solutions in Telecom Services" (Outside Startup Context)
+    [20] Row 33   | EC 2       | DB: acm_bpm_startups.bib | "Who Should We Blame for Android App Crashes? An In-Depth Study at" (Outside Startup Context)
+    [21] Row 34   | EC 2       | DB: ieee_bpm_startups.cs | "A Web-based Management System for Diagnostic Laboratory with Busi" (Outside Startup Context)
+    [22] Row 36   | EC 1       | DB: ieee_bpm_startups.cs | "Charging-Constrained Microgrid Operation Enhancement Based on Unc" (Not related to BPM)
+    [23] Row 37   | EC 2       | DB: ieee_bpm_startups.cs | "Analyzing The Business Process Using Value Stream Mapping (VSM) T" (Outside Startup Context)
+    [24] Row 38   | EC 1       | DB: ieee_bpm_startups.cs | "Application of Automated Information System in Personnel Records " (Not related to BPM)
+
+  4.2. Sample of Final Included Studies Cohort (Showing up to 50 of 2,919 surviving studies):
+    [01] Row 1    | Year: 2020   | DB: ieee_bpm_startups. | DOI: 10.1109/access.2020.299011 | "Measuring and Improving Agile Processes in a Small-Size Software "
+    [02] Row 4    | Year: 2022   | DB: ieee_bpm_startups. | DOI: 10.1109/icai55857.2022.996 | "Intelligent Robotic Process Automation for Small and Medium-sized"
+    [03] Row 7    | Year: 2022   | DB: ieee_bpm_startups. | DOI: 10.1109/tem.2022.3148341   | "Understanding Agile Innovation Management Adoption for SMEs"
+    [04] Row 9    | Year: 2024   | DB: ieee_bpm_startups. | DOI: 10.1109/mcsoc64144.2024.00 | "A Comparative Study of AI and Low-Code Platforms for SMEs: Insigh"
+    [05] Row 11   | Year: 2021   | DB: ieee_bpm_startups. | DOI: 10.1109/access.2021.304990 | "Blockchain-Based Software Process Improvement (BBSPI): An Approac"
+    [06] Row 12   | Year: 2022   | DB: ieee_bpm_startups. | DOI: 10.1109/icaiss55157.2022.1 | "Comparative Analysis on Artificial Intelligence Technologies and "
+    [07] Row 14   | Year: 2021   | DB: ieee_bpm_startups. | DOI: 10.1109/icadeis52521.2021. | "Improving the Quality of Requirements Engineering Process in Soft"
+    [08] Row 15   | Year: 2022   | DB: ieee_bpm_startups. | DOI: 10.1109/ickecs56523.2022.1 | "Application of Financial Robots Based on RPA Technology in Small "
+    [09] Row 17   | Year: 2021   | DB: ieee_bpm_startups. | DOI: 10.1109/icadeis52521.2021. | "Scrum Best Practices Recommendation: a Media and Community Startu"
+    [10] Row 18   | Year: 2023   | DB: ieee_bpm_startups. | DOI: 10.1109/otcon56053.2023.10 | "Adoption of Robotic Process Automation in Micro Small and Medium "
+    [11] Row 19   | Year: 2023   | DB: ieee_bpm_startups. | DOI: 10.1109/cita58204.2023.102 | "Current Trend of Software Requirement Engineering Process in IT S"
+    [12] Row 21   | Year: 2023   | DB: ieee_bpm_startups. | DOI: 10.1109/ict4s58814.2023.00 | "Sustainable Digital Transformation for Rural Business - A Case St"
+    [13] Row 22   | Year: 2020   | DB: ieee_bpm_startups. | DOI: 10.1109/icot51877.2020.946 | "Business Process Management for Startup in Indonesia"
+    [14] Row 23   | Year: 2023   | DB: ieee_bpm_startups. | DOI: 10.1109/isemantic59612.202 | "The Role of Information Technology in Changing Business Models to"
+    [15] Row 35   | Year: 2022   | DB: ieee_bpm_startups. | DOI: 10.1109/sitis57111.2022.00 | "Case study of digital innovation process improvement, using BPMN,"
+    [16] Row 39   | Year: 2022   | DB: ieee_bpm_startups. | DOI: 10.1109/sepoc54972.2022.99 | "Development of a network of charging stations with franchising ap"
+    [17] Row 40   | Year: 2023   | DB: ieee_bpm_startups. | DOI: 10.23919/mipro57284.2023.1 | "A Preliminary Survey into the Use of Business Process Tools in Cr"
+    [18] Row 41   | Year: 2021   | DB: acm_bpm_startups.b | DOI: 10.1145/3447934.3447938    | "What's Next in Blockchain Research? An Identification of Key Topi"
+    [19] Row 42   | Year: 2020   | DB: acm_bpm_startups.b | DOI: 10.1145/3411820            | "CarOSense: Car Occupancy Sensing with the Ultra-Wideband Keyless "
+    [20] Row 43   | Year: 2024   | DB: acm_bpm_startups.b | DOI: 10.1145/3639032            | "Machine Learning Systems are Bloated and Vulnerable"
+    [21] Row 44   | Year: 2023   | DB: acm_bpm_startups.b | DOI: 10.1145/3568170            | "Enhancing IoT Project Success through Agile Best Practices"
+    [22] Row 45   | Year: 2024   | DB: acm_bpm_startups.b | DOI: 10.1109/tnet.2024.3368130  | "Asynchronous Load Balancing and Auto-Scaling: Mean-Field Limit an"
+    [23] Row 46   | Year: 2020   | DB: acm_bpm_startups.b | DOI: 10.1145/3428492            | "Global Pandemic and Rapid New Product Development of Medical Prod"
+    [24] Row 47   | Year: 2024   | DB: acm_bpm_startups.b | DOI: 10.1145/3685235.3685240    | "Facilitating Value Co-Creation Through Inter-Organizational Infor"
+    [25] Row 48   | Year: 2023   | DB: acm_bpm_startups.b | DOI: 10.1145/3610929            | "Interaction Proxy Manager: Semantic Model Generation and Run-time"
+    [26] Row 49   | Year: 2022   | DB: acm_bpm_startups.b | DOI: 10.1145/3490698            | "The dawn of crowdfarms"
+    [27] Row 50   | Year: 2021   | DB: acm_bpm_startups.b | DOI: 10.1145/3473568            | "Persistent software transactional memory in Haskell"
+    [28] Row 51   | Year: 2024   | DB: acm_bpm_startups.b | DOI: 10.14778/3704965.3704966   | "The Case for DBMS Live Patching"
+    [29] Row 52   | Year: 2022   | DB: acm_bpm_startups.b | DOI: 10.1145/3511595            | "European leadership in process management"
+    [30] Row 53   | Year: 2024   | DB: acm_bpm_startups.b | DOI: 10.1145/3639404            | "Diciclo: Flexible User-level Services for Efficient Multitenant I"
+    [31] Row 54   | Year: 2022   | DB: acm_bpm_startups.b | DOI: 10.1145/3530286            | "WasmAndroid: A Cross-Platform Runtime for Native Programming Lang"
+    [32] Row 55   | Year: 2020   | DB: acm_bpm_startups.b | DOI: 10.1145/3402127.3402135    | "Sustainable Capacity Building in Software Engineering Research in"
+    [33] Row 56   | Year: 2024   | DB: acm_bpm_startups.b | DOI: 10.1145/3631971            | "Mitigating Debugger-based Attacks to Java Applications with Self-"
+    [34] Row 57   | Year: 2020   | DB: acm_bpm_startups.b | DOI: 10.1145/3386332            | "The origins of Objective-C at PPI/Stepstone and its evolution at "
+    [35] Row 58   | Year: 2023   | DB: acm_bpm_startups.b | DOI: 10.1145/3579458            | "Articulation Work and the Management of Intersubjectivity Disjunc"
+    [36] Row 59   | Year: 2020   | DB: ScienceDirect_cita | DOI: 10.1186/s12968-020-00611-5 | "3D whole-heart isotropic sub-millimeter resolution coronary magne"
+    [37] Row 60   | Year: 2021   | DB: ScienceDirect_cita | DOI: 10.1186/s12968-021-00758-9 | "Clinical comparison of sub-mm high-resolution non-contrast corona"
+    [38] Row 61   | Year: 2020   | DB: acm_bpm_startups.b | DOI: 10.1145/3398392            | "Your wish is my CMD"
+    [39] Row 62   | Year: 2022   | DB: acm_bpm_startups.b | DOI: 10.1145/3510003.3510209    | "Collaboration challenges in building ML-enabled systems: communic"
+    [40] Row 63   | Year: 2020   | DB: ScienceDirect_cita | DOI: 10.1016/j.heliyon.2020.e03 | "Contextual factors and performance impact of e-business use in In"
+    [41] Row 64   | Year: 2022   | DB: ScienceDirect_cita | DOI: 10.1039/d2cc04190a         | "Synthesis and shaping of metal–organic frameworks: a review"
+    [42] Row 65   | Year: 2023   | DB: ScienceDirect_cita | DOI: 10.1016/j.heliyon.2023.e18 | "Global trends and research hotspots on HACCP and modern quality m"
+    [43] Row 66   | Year: 2021   | DB: acm_bpm_startups.b | DOI: 10.1109/icse43902.2021.001 | "White-Box Analysis over Machine Learning: Modeling Performance of"
+    [44] Row 67   | Year: 2023   | DB: ScienceDirect_cita | DOI: 10.1016/j.heliyon.2023.e20 | "Impact of environmental sustainability on open innovation in SMEs"
+    [45] Row 68   | Year: 2020   | DB: ScienceDirect_cita | DOI: 10.1016/j.lrp.2020.102026  | "Dynamic capabilities and high-tech entrepreneurial ventures’ perf"
+    [46] Row 69   | Year: 2024   | DB: ScienceDirect_cita | DOI: 10.1016/j.heliyon.2024.e25 | "Exploring business models for managing uncertainty in healthcare,"
+    [47] Row 70   | Year: 2023   | DB: ScienceDirect_cita | DOI: 10.1016/j.heliyon.2023.e15 | "Greening the Vietnamese supply chain: The influence of green logi"
+    [48] Row 71   | Year: 2024   | DB: ScienceDirect_cita | DOI: 10.1016/j.heliyon.2024.e28 | "Affording digital transformation: The role of industrial Internet"
+    [49] Row 72   | Year: 2021   | DB: ScienceDirect_cita | DOI: 10.1016/j.isci.2021.102514 | "Carbon neutral manufacturing via on-site CO2 recycling"
+    [50] Row 73   | Year: 2021   | DB: ScienceDirect_cita | DOI: 10.1039/d0ra10840e         | "In silico exploration of lignin peroxidase for unraveling the deg"
+========================================================================================
+END OF AUDIT LOG [MOD-03-PRISMA-SLR] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

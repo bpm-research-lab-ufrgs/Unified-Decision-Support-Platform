@@ -1,0 +1,398 @@
+2026-11-15 11:04:09,121 - [INFO] - Batch translation (Gemini) succeeded for 9/10 items (33.79 seconds).
+2026-11-15 11:04:30,218 - [INFO] - Batch translation (Gemini) succeeded for 10/10 items (20.43 seconds).
+2026-11-15 11:04:50,616 - [INFO] - Batch translation (Gemini) succeeded for 10/10 items (19.93 seconds).
+2026-11-15 11:05:13,495 - [INFO] - Batch translation (Gemini) succeeded for 10/10 items (22.41 seconds).
+2026-11-15 11:05:40,718 - [INFO] - Batch translation (Gemini) succeeded for 10/10 items (26.74 seconds).
+2026-11-15 11:05:55,522 - [INFO] - Batch translation (Gemini) succeeded for 10/10 items (14.32 seconds).
+2026-11-15 11:06:17,141 - [INFO] - Batch translation (Gemini) succeeded for 10/10 items (21.13 seconds).
+2026-11-15 11:06:37,392 - [INFO] - Batch translation (Gemini) succeeded for 10/10 items (19.74 seconds).
+2026-11-15 11:06:58,684 - [INFO] - Batch translation (Gemini) succeeded for 10/10 items (20.07 seconds).
+2026-11-15 11:07:18,483 - [INFO] - Batch translation (Gemini) succeeded for 10/10 items (19.29 seconds).
+2026-11-15 11:07:35,996 - [INFO] - Batch translation (Gemini) succeeded for 10/10 items (17 seconds).
+2026-11-15 11:07:59,918 - [INFO] - Batch translation (Gemini) succeeded for 10/10 items (23.22 seconds).
+2026-11-15 11:08:15,273 - [INFO] - Batch translation (Gemini) succeeded for 10/10 items (14.6 seconds).
+2026-11-15 11:08:30,957 - [INFO] - Batch translation (Gemini) succeeded for 10/10 items (15.14 seconds).
+2026-11-15 11:08:56,777 - [INFO] - Batch translation (Gemini) succeeded for 10/10 items (25.24 seconds).
+2026-11-15 11:09:23,484 - [INFO] - Batch translation (Gemini) succeeded for 10/10 items (26.16 seconds).
+2026-11-15 11:09:42,954 - [INFO] - Batch translation (Gemini) succeeded for 10/10 items (18.9 seconds).
+2026-11-15 11:09:43,959 - [WARNING] - Translation Gemini model 'gemini-3.6-flash' failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 17h50m16.191777329s. [links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://aistudio.google.com/docs/rate-limits"
+}
+, violations {
+  description: "Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits."
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-3.6-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 20
+}
+, retry_delay {
+  seconds: 64216
+}
+]
+2026-11-15 11:09:44,221 - [WARNING] - Translation Gemini model 'gemini-2.5-flash' failed: 404 This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).
+2026-11-15 11:09:44,884 - [WARNING] - Translation Gemini model 'gemini-2.5-flash-preview-tts' failed: 400 The requested combination of response modalities (TEXT) is not supported by the model. models/gemini-2.5-flash-preview-tts accepts the following combination of response modalities:
+* AUDIO
+
+2026-11-15 11:19:44,891 - [WARNING] - Translation Gemini model 'gemini-flash-latest' failed: 504 Deadline Exceeded
+2026-11-15 11:20:08,178 - [INFO] - Batch translation (Gemini) succeeded for 10/10 items (10 minutes 25 seconds).
+2026-11-15 11:20:32,368 - [INFO] - Batch translation (Gemini) succeeded for 10/10 items (23.64 seconds).
+2026-11-15 11:20:33,344 - [WARNING] - Translation Gemini model 'gemini-3.6-flash' failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 17h39m26.812989862s. [links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://aistudio.google.com/docs/rate-limits"
+}
+, violations {
+  description: "Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits."
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-3.6-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 20
+}
+, retry_delay {
+  seconds: 63566
+}
+]
+2026-11-15 11:20:33,933 - [WARNING] - Translation Gemini model 'gemini-2.5-flash' failed: 404 This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).
+2026-11-15 11:20:34,237 - [WARNING] - Translation Gemini model 'gemini-2.5-flash-preview-tts' failed: 400 The requested combination of response modalities (TEXT) is not supported by the model. models/gemini-2.5-flash-preview-tts accepts the following combination of response modalities:
+* AUDIO
+
+2026-11-15 11:23:51,847 - [INFO] - Batch translation (Gemini) succeeded for 10/10 items (3 minutes 19 seconds).
+2026-11-15 11:23:53,549 - [WARNING] - Translation Gemini model 'gemini-3.6-flash' failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 17h36m6.611851834s. [links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://aistudio.google.com/docs/rate-limits"
+}
+, violations {
+  description: "Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits."
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-3.6-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 20
+}
+, retry_delay {
+  seconds: 63366
+}
+]
+2026-11-15 11:23:53,836 - [WARNING] - Translation Gemini model 'gemini-2.5-flash' failed: 404 This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).
+2026-11-15 11:23:54,130 - [WARNING] - Translation Gemini model 'gemini-2.5-flash-preview-tts' failed: 400 The requested combination of response modalities (TEXT) is not supported by the model. models/gemini-2.5-flash-preview-tts accepts the following combination of response modalities:
+* AUDIO
+
+2026-11-15 11:27:07,516 - [INFO] - Batch translation (Gemini) succeeded for 10/10 items (3 minutes 15 seconds).
+2026-11-15 11:27:26,564 - [INFO] - Batch translation (Gemini) succeeded for 10/10 items (18.41 seconds).
+2026-11-15 11:27:45,027 - [WARNING] - Translation Gemini model 'gemini-3.6-flash' failed: Invalid operation: The `response.text` quick accessor requires the response to contain a valid `Part`, but none were returned. The candidate's [finish_reason](https://ai.google.dev/api/generate-content#finishreason) is 4. Meaning that the model was reciting from copyrighted material.
+2026-11-15 11:27:45,944 - [WARNING] - Translation Gemini model 'gemini-2.5-flash' failed: 404 This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).
+2026-11-15 11:27:46,291 - [WARNING] - Translation Gemini model 'gemini-2.5-flash-preview-tts' failed: 400 The requested combination of response modalities (TEXT) is not supported by the model. models/gemini-2.5-flash-preview-tts accepts the following combination of response modalities:
+* AUDIO
+
+2026-11-15 11:34:38,090 - [INFO] - Batch translation (Gemini) succeeded for 18/18 items (42.84 seconds).
+2026-11-15 11:34:39,344 - [WARNING] - Translation Gemini model 'gemini-3.6-flash' failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 17h25m20.837968056s. [links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://aistudio.google.com/docs/rate-limits"
+}
+, violations {
+  description: "Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits."
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-3.6-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 20
+}
+, retry_delay {
+  seconds: 62720
+}
+]
+2026-11-15 11:34:39,344 - [ERROR] - Batch translation (Gemini) failed after 0.57 seconds: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 17h25m20.837968056s. [links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://aistudio.google.com/docs/rate-limits"
+}
+, violations {
+  description: "Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits."
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-3.6-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 20
+}
+, retry_delay {
+  seconds: 62720
+}
+]
+2026-11-15 11:34:39,350 - [WARNING] - Translation Gemini model 'gemini-3.6-flash' failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 17h25m20.831014355s. [links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://aistudio.google.com/docs/rate-limits"
+}
+, violations {
+  description: "Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits."
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-3.6-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 20
+}
+, retry_delay {
+  seconds: 62720
+}
+]
+2026-11-15 11:34:39,351 - [ERROR] - Batch translation (Gemini) failed after 0.58 seconds: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 17h25m20.831014355s. [links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://aistudio.google.com/docs/rate-limits"
+}
+, violations {
+  description: "Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits."
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-3.6-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 20
+}
+, retry_delay {
+  seconds: 62720
+}
+]
+2026-11-15 11:34:43,911 - [WARNING] - Translation Gemini model 'gemini-3.6-flash' failed: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 17h25m16.265916932s. [links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://aistudio.google.com/docs/rate-limits"
+}
+, violations {
+  description: "Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits."
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-3.6-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 20
+}
+, retry_delay {
+  seconds: 62716
+}
+]
+2026-11-15 11:34:43,912 - [ERROR] - Batch translation (Gemini) failed after 0.56 seconds: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 17h25m16.265916932s. [links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://aistudio.google.com/docs/rate-limits"
+}
+, violations {
+  description: "Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits."
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-3.6-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 20
+}
+, retry_delay {
+  seconds: 62716
+}
+]
+2026-11-15 11:35:32,266 - [WARNING] - Translation Gemini model 'gemini-3.6-flash' failed: 504 Deadline expired before operation could complete.
+2026-11-15 11:35:32,601 - [WARNING] - Translation Gemini model 'gemini-2.5-flash' failed: 404 This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).
+2026-11-15 11:35:32,981 - [WARNING] - Translation Gemini model 'gemini-2.5-flash-preview-tts' failed: 400 The requested combination of response modalities (TEXT) is not supported by the model. models/gemini-2.5-flash-preview-tts accepts the following combination of response modalities:
+* AUDIO
+
+2026-11-15 11:36:16,204 - [WARNING] - Translation Gemini model 'gemini-flash-latest' failed: 504 Deadline expired before operation could complete.
+2026-11-15 11:36:27,235 - [INFO] - Batch translation (Gemini) succeeded for 18/18 items (1 minute 39 seconds).
+2026-11-15 11:36:37,115 - [ERROR] - Batch translation (Gemini) failed after 9.28 seconds: Expecting property name enclosed in double quotes: line 15 column 1 (char 12228)
+2026-11-15 11:37:03,640 - [INFO] - Batch translation (Gemini) succeeded for 18/18 items (35.81 seconds).
+2026-11-15 11:43:30,347 - [WARNING] - Could not query Gemini models list dynamically: Timeout of 60.0s exceeded, last exception: 503 Illegal metadata
+2026-11-15 11:46:03,964 - [WARNING] - Translation Gemini model 'gemini-2.0-flash' failed: can't create new thread at interpreter shutdown
+2026-11-15 11:46:03,967 - [WARNING] - Translation Gemini model 'gemini-1.5-flash' failed: can't create new thread at interpreter shutdown
+2026-11-15 11:46:03,970 - [WARNING] - Translation Gemini model 'gemini-1.5-flash-latest' failed: can't create new thread at interpreter shutdown
+2026-11-15 11:46:03,973 - [WARNING] - Translation Gemini model 'gemini-1.5-flash-8b' failed: can't create new thread at interpreter shutdown
+2026-11-15 11:46:03,975 - [WARNING] - Translation Gemini model 'gemini-2.0-flash-exp' failed: can't create new thread at interpreter shutdown
+2026-11-15 11:46:03,977 - [WARNING] - Translation Gemini model 'gemini-pro' failed: can't create new thread at interpreter shutdown
+2026-11-15 11:46:03,978 - [WARNING] - Translation Gemini model 'gemini-1.5-pro' failed: can't create new thread at interpreter shutdown
+2026-11-15 11:46:03,979 - [WARNING] - Translation Gemini model 'gemini-3.6-flash' failed: can't create new thread at interpreter shutdown
+2026-11-15 11:46:03,980 - [ERROR] - Batch translation (Gemini) failed after 3 minutes 31 seconds: can't create new thread at interpreter shutdown
+2026-11-15 11:59:15,589 - [WARNING] - Could not query Gemini models list dynamically: 400 GET https://generativelanguage.googleapis.com/v1beta/models?pageSize=50&%24alt=json%3Benum-encoding%3Dint: API key not valid. Please pass a valid API key. [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'API_KEY_INVALID', 'domain': 'googleapis.com', 'metadata': {'service': 'generativelanguage.googleapis.com'}}, {'@type': 'type.googleapis.com/google.rpc.LocalizedMessage', 'locale': 'en-US', 'message': 'API key not valid. Please pass a valid API key.'}]
+2026-11-15 11:59:16,336 - [WARNING] - Translation Gemini model 'gemini-2.0-flash' failed: 400 POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?%24alt=json%3Benum-encoding%3Dint: API key not valid. Please pass a valid API key. [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'API_KEY_INVALID', 'domain': 'googleapis.com', 'metadata': {'service': 'generativelanguage.googleapis.com'}}, {'@type': 'type.googleapis.com/google.rpc.LocalizedMessage', 'locale': 'en-US', 'message': 'API key not valid. Please pass a valid API key.'}]
+2026-11-15 11:59:16,337 - [ERROR] - Batch translation (Gemini) failed after 1.61 seconds: 400 POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?%24alt=json%3Benum-encoding%3Dint: API key not valid. Please pass a valid API key. [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'API_KEY_INVALID', 'domain': 'googleapis.com', 'metadata': {'service': 'generativelanguage.googleapis.com'}}, {'@type': 'type.googleapis.com/google.rpc.LocalizedMessage', 'locale': 'en-US', 'message': 'API key not valid. Please pass a valid API key.'}]
+2026-11-15 12:02:23,427 - [INFO] - Batch translation (Gemini) succeeded for 12/12 items (40.54 seconds).
+2026-11-15 12:02:52,914 - [INFO] - Batch translation (Gemini) succeeded for 12/12 items (28.84 seconds).
+2026-11-15 12:02:59,003 - [INFO] - Batch translation (Gemini) succeeded for 10/10 items (34.93 seconds).
+2026-11-15 12:03:41,792 - [INFO] - Batch translation (Gemini) succeeded for 9/9 items (42.13 seconds).
+2026-11-15 12:03:44,691 - [WARNING] - Translation Gemini model 'gemini-3.6-flash' failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=45.0)
+2026-11-15 12:03:45,324 - [WARNING] - Translation Gemini model 'gemini-3.6-flash' failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=45.0)
+2026-11-15 12:04:31,724 - [WARNING] - Translation Gemini model 'gemini-3.6-flash' failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=45.0)
+2026-11-15 12:04:32,368 - [WARNING] - Translation Gemini model 'gemini-3.6-flash' failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=45.0)
+2026-11-15 12:04:32,672 - [WARNING] - Translation Gemini model 'gemini-2.5-flash' failed: 404 POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?%24alt=json%3Benum-encoding%3Dint: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).
+2026-11-15 12:04:33,036 - [WARNING] - Translation Gemini model 'gemini-2.5-flash-preview-tts' failed: 400 POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?%24alt=json%3Benum-encoding%3Dint: The requested combination of response modalities (TEXT) is not supported by the model. models/gemini-2.5-flash-preview-tts accepts the following combination of response modalities:
+* AUDIO
+
+2026-11-15 12:04:33,168 - [WARNING] - Translation Gemini model 'gemini-2.5-flash' failed: 404 POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?%24alt=json%3Benum-encoding%3Dint: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).
+2026-11-15 12:04:33,815 - [WARNING] - Translation Gemini model 'gemini-2.5-flash-preview-tts' failed: 400 POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?%24alt=json%3Benum-encoding%3Dint: The requested combination of response modalities (TEXT) is not supported by the model. models/gemini-2.5-flash-preview-tts accepts the following combination of response modalities:
+* AUDIO
+
+2026-11-15 12:05:18,043 - [WARNING] - Translation Gemini model 'gemini-flash-latest' failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=45.0)
+2026-11-15 12:05:18,832 - [WARNING] - Translation Gemini model 'gemini-flash-latest' failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=45.0)
+2026-11-15 12:06:05,099 - [WARNING] - Translation Gemini model 'gemini-flash-latest' failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=45.0)
+2026-11-15 12:06:05,880 - [WARNING] - Translation Gemini model 'gemini-flash-latest' failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=45.0)
+2026-11-15 12:06:10,947 - [INFO] - Batch translation (Gemini) succeeded for 11/11 items (3 minutes 11 seconds).
+2026-11-15 12:06:13,459 - [INFO] - Batch translation (Gemini) succeeded for 15/15 items (3 minutes 14 seconds).
+2026-11-15 12:06:20,831 - [INFO] - Batch translation (Gemini) succeeded for 10/10 items (6.71 seconds).
+2026-11-15 12:06:26,196 - [INFO] - Batch translation (Gemini) succeeded for 12/12 items (12.08 seconds).
+2026-11-15 12:06:27,643 - [INFO] - Batch translation (Gemini) succeeded for 15/15 items (13.54 seconds).
+2026-11-15 12:06:33,754 - [INFO] - Batch translation (Gemini) succeeded for 15/15 items (5.44 seconds).
+2026-11-15 12:06:34,821 - [INFO] - Batch translation (Gemini) succeeded for 13/13 items (6.51 seconds).
+2026-11-15 12:06:47,051 - [INFO] - Batch translation (Gemini) succeeded for 11/11 items (18.75 seconds).
+2026-11-15 12:06:48,117 - [WARNING] - Translation Gemini model 'gemini-flash-lite-latest' failed: 429 POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent?%24alt=json%3Benum-encoding%3Dint: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 12.095958238s. [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.5-flash-lite', 'location': 'global'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '12s'}]
+2026-11-15 12:06:48,118 - [ERROR] - Batch translation (Gemini) failed after 0.28 seconds: 429 POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent?%24alt=json%3Benum-encoding%3Dint: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 12.095958238s. [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.5-flash-lite', 'location': 'global'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '12s'}]
+2026-11-15 12:06:54,022 - [INFO] - Batch translation (Gemini) succeeded for 12/12 items (6.19 seconds).
+2026-11-15 12:06:58,099 - [INFO] - Batch translation (Gemini) succeeded for 10/10 items (10.26 seconds).
+2026-11-15 12:07:07,446 - [INFO] - Batch translation (Gemini) succeeded for 7/7 items (4.61 seconds).
+2026-11-15 12:07:16,473 - [INFO] - Batch translation (Gemini) succeeded for 6/6 items (7.96 seconds).
+2026-11-15 12:07:20,609 - [INFO] - Batch translation (Gemini) succeeded for 7/7 items (12.09 seconds).
+2026-11-15 12:07:26,365 - [INFO] - Batch translation (Gemini) succeeded for 8/8 items (4.91 seconds).
+2026-11-15 12:07:26,560 - [WARNING] - Translation Gemini model 'gemini-flash-lite-latest' failed: Gemini returned empty parts (finish_reason=4).
+2026-11-15 12:07:27,215 - [WARNING] - Translation Gemini model 'gemini-flash-lite-latest' failed: Gemini returned empty parts (finish_reason=4).
+2026-11-15 12:07:51,302 - [WARNING] - Translation Gemini model 'gemini-3.6-flash' failed: Gemini returned empty parts (finish_reason=4).
+2026-11-15 12:07:51,597 - [WARNING] - Translation Gemini model 'gemini-2.5-flash' failed: 404 POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?%24alt=json%3Benum-encoding%3Dint: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).
+2026-11-15 12:07:52,242 - [WARNING] - Translation Gemini model 'gemini-2.5-flash-preview-tts' failed: 400 POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?%24alt=json%3Benum-encoding%3Dint: The requested combination of response modalities (TEXT) is not supported by the model. models/gemini-2.5-flash-preview-tts accepts the following combination of response modalities:
+* AUDIO
+
+2026-11-15 12:07:52,499 - [WARNING] - Translation Gemini model 'gemini-3.6-flash' failed: Gemini returned empty parts (finish_reason=4).
+2026-11-15 12:07:52,765 - [WARNING] - Translation Gemini model 'gemini-2.5-flash' failed: 404 POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?%24alt=json%3Benum-encoding%3Dint: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).
+2026-11-15 12:07:53,430 - [WARNING] - Translation Gemini model 'gemini-2.5-flash-preview-tts' failed: 400 POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?%24alt=json%3Benum-encoding%3Dint: The requested combination of response modalities (TEXT) is not supported by the model. models/gemini-2.5-flash-preview-tts accepts the following combination of response modalities:
+* AUDIO
+
+2026-11-15 12:08:37,261 - [WARNING] - Translation Gemini model 'gemini-flash-latest' failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=45.0)
+2026-11-15 12:08:38,445 - [WARNING] - Translation Gemini model 'gemini-flash-latest' failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=45.0)
+2026-11-15 12:09:23,766 - [WARNING] - Translation Gemini model 'gemini-flash-latest' failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=38.49025201797485)
+2026-11-15 12:09:24,545 - [WARNING] - Translation Gemini model 'gemini-2.5-flash-lite' failed: 404 POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?%24alt=json%3Benum-encoding%3Dint: This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).
+2026-11-15 12:09:24,959 - [WARNING] - Translation Gemini model 'gemini-flash-latest' failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=41.217957973480225)
+2026-11-15 12:09:25,153 - [WARNING] - Translation Gemini model 'gemini-2.5-flash-image' failed: 429 POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?%24alt=json%3Benum-encoding%3Dint: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-flash-preview-image, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-flash-preview-image, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.5-flash-preview-image, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 16h50m35.060848974s. [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash-preview-image'}}, {'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash-preview-image'}}, {'description': 'Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash-preview-image'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '60635s'}]
+2026-11-15 12:09:25,153 - [ERROR] - Batch translation (Gemini) failed after 2 minutes 4 seconds: 429 POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?%24alt=json%3Benum-encoding%3Dint: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-flash-preview-image, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-flash-preview-image, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.5-flash-preview-image, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 16h50m35.060848974s. [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash-preview-image'}}, {'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash-preview-image'}}, {'description': 'Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash-preview-image'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '60635s'}]
+2026-11-15 12:09:25,759 - [WARNING] - Translation Gemini model 'gemini-2.5-flash-lite' failed: 404 POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?%24alt=json%3Benum-encoding%3Dint: This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).
+2026-11-15 12:09:26,048 - [WARNING] - Translation Gemini model 'gemini-2.5-flash-image' failed: 429 POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?%24alt=json%3Benum-encoding%3Dint: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-flash-preview-image, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-flash-preview-image, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.5-flash-preview-image, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 16h50m34.167628074s. [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash-preview-image'}}, {'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash-preview-image'}}, {'description': 'Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash-preview-image'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '60634s'}]
+2026-11-15 12:09:26,048 - [ERROR] - Batch translation (Gemini) failed after 2 minutes 5 seconds: 429 POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?%24alt=json%3Benum-encoding%3Dint: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-flash-preview-image, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-flash-preview-image, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.5-flash-preview-image, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 16h50m34.167628074s. [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash-preview-image'}}, {'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash-preview-image'}}, {'description': 'Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash-preview-image'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '60634s'}]
+2026-11-15 12:09:35,263 - [WARNING] - Translation Gemini model 'gemini-flash-lite-latest' failed: Gemini returned empty parts (finish_reason=4).
+2026-11-15 12:09:58,835 - [WARNING] - Translation Gemini model 'gemini-3.6-flash' failed: Gemini returned empty parts (finish_reason=4).
+2026-11-15 12:09:59,095 - [WARNING] - Translation Gemini model 'gemini-2.5-flash' failed: 404 POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?%24alt=json%3Benum-encoding%3Dint: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).
+2026-11-15 12:09:59,745 - [WARNING] - Translation Gemini model 'gemini-2.5-flash-preview-tts' failed: 400 POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?%24alt=json%3Benum-encoding%3Dint: The requested combination of response modalities (TEXT) is not supported by the model. models/gemini-2.5-flash-preview-tts accepts the following combination of response modalities:
+* AUDIO
+
+2026-11-15 12:10:44,752 - [WARNING] - Translation Gemini model 'gemini-flash-latest' failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=45.0)
+2026-11-15 12:11:06,850 - [WARNING] - Translation Gemini model 'gemini-flash-latest' failed: 429 POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?%24alt=json%3Benum-encoding%3Dint: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 16h48m53.365813889s. [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.8-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '60533s'}]
+2026-11-15 12:11:06,851 - [ERROR] - Batch translation (Gemini) failed after 1 minute 36 seconds: 429 POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?%24alt=json%3Benum-encoding%3Dint: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 16h48m53.365813889s. [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.8-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '60533s'}]
+2026-11-15 12:11:15,658 - [WARNING] - Translation Gemini model 'gemini-flash-lite-latest' failed: Gemini returned empty parts (finish_reason=4).
+2026-11-15 12:11:39,973 - [WARNING] - Translation Gemini model 'gemini-3.6-flash' failed: Gemini returned empty parts (finish_reason=4).
+2026-11-15 12:11:40,261 - [WARNING] - Translation Gemini model 'gemini-2.5-flash' failed: 404 POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?%24alt=json%3Benum-encoding%3Dint: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).
+2026-11-15 12:11:40,895 - [WARNING] - Translation Gemini model 'gemini-2.5-flash-preview-tts' failed: 400 POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?%24alt=json%3Benum-encoding%3Dint: The requested combination of response modalities (TEXT) is not supported by the model. models/gemini-2.5-flash-preview-tts accepts the following combination of response modalities:
+* AUDIO
+
+2026-11-15 12:11:41,198 - [WARNING] - Translation Gemini model 'gemini-flash-latest' failed: 429 POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?%24alt=json%3Benum-encoding%3Dint: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 16h48m19.022689321s. [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.8-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '60499s'}]
+2026-11-15 12:11:41,199 - [ERROR] - Batch translation (Gemini) failed after 30.35 seconds: 429 POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?%24alt=json%3Benum-encoding%3Dint: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 16h48m19.022689321s. [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.8-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '60499s'}]
+2026-11-15 18:07:10,742 - [INFO] - --- New Batch Request ---
+2026-11-15 18:07:10,744 - [INFO] - Provider: Gemini (temperature=0.0)
+2026-11-15 18:07:10,744 - [INFO] - Topics to name: 11
+2026-11-15 18:07:25,177 - [INFO] - Batch chunk generation success (14.43 seconds).
+2026-11-15 18:15:54,816 - [ERROR] - Qualitative LLM audit failed: Error code: 401 - {'error': {'message': 'Incorrect API key provided: 0teLDUjC**********rkY4. You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}}
+2026-11-15 18:22:21,439 - [ERROR] - Qualitative LLM audit failed: Error code: 401 - {'error': {'message': 'Incorrect API key provided: MHQqS4px**********3Th3. You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}}
+2026-11-15 18:23:50,535 - [ERROR] - Qualitative LLM audit failed: Error code: 401 - {'error': {'message': 'Incorrect API key provided: aXlTRSdb**********0d8v. You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}}
+2026-11-15 19:54:23,724 - [ERROR] - Qualitative LLM audit failed: Error code: 400 - {'error': {'message': 'The model `llama3-8b-8192` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+2026-11-15 19:54:52,896 - [ERROR] - Qualitative LLM audit failed: Error code: 400 - {'error': {'message': 'The model `llama3-8b-8192` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+2026-11-15 20:08:11,208 - [WARNING] - Groq model 'llama-3.3-70b-versatile' failed: Error code: 404 - {'error': {'message': 'The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}
+2026-11-15 20:08:11,248 - [WARNING] - Groq model 'llama-3.1-8b-instant' failed: Error code: 404 - {'error': {'message': 'The model `llama-3.1-8b-instant` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}
+2026-11-15 20:08:11,248 - [ERROR] - Qualitative LLM audit failed: Error code: 404 - {'error': {'message': 'The model `llama-3.1-8b-instant` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}
+2026-11-15 20:16:48,517 - [INFO] - --- New Batch Request ---
+2026-11-15 20:16:48,519 - [INFO] - Provider: Groq (LLaMA 3) (temperature=0.0)
+2026-11-15 20:16:48,519 - [INFO] - Topics to name: 11
+2026-11-15 20:16:51,246 - [INFO] - Batch chunk generation success (2.73 seconds).

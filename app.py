@@ -31,6 +31,7 @@ from utils.style import apply_custom_css
 st.set_page_config(page_title="Editorial Decision Support", layout="wide", initial_sidebar_state="expanded")
 apply_custom_css()
 
+@st.cache_data(show_spinner=False)
 def get_sidebar_logo_html():
     logo_path = os.path.join("utils", "cropped-logo-300x86.png")
     logo2_path = os.path.join("utils", "Logo_UFRGS.png")
@@ -211,11 +212,35 @@ else:
             st.session_state.fullscreen_core = True
             st.rerun()
 
-    # --- FOCUS MODE DATA INTERCEPTION ---
+    # --- NO-AUTHOR ARTICLES & FOCUS MODE DATA INTERCEPTION ---
     if 'focus_topics' not in st.session_state:
         st.session_state.focus_topics = []
 
-    working_df = st.session_state.master_df
+    import importlib
+    import utils.author_utils as _au
+    if not hasattr(_au, "has_no_authors") or not hasattr(_au, "get_no_authors_mask"):
+        _au = importlib.reload(_au)
+    author_has_initials = _au.author_has_initials
+    has_no_authors = _au.has_no_authors
+    get_no_authors_mask = _au.get_no_authors_mask
+
+    import utils.project_manager as pm
+    if not hasattr(pm, "is_hide_no_authors_enabled"):
+        pm = importlib.reload(pm)
+
+    @st.cache_data(max_entries=5, show_spinner=False)
+    def _cached_no_authors_mask(df_subset: pd.DataFrame) -> pd.Series:
+        return get_no_authors_mask(df_subset)
+
+    master_df_ref = st.session_state.master_df
+    author_slice = master_df_ref[["Author"]] if "Author" in master_df_ref.columns else master_df_ref
+    no_auth_mask = _cached_no_authors_mask(author_slice)
+    st.session_state.no_authors_total_count = int(no_auth_mask.sum())
+
+    working_df = master_df_ref
+    if pm.is_hide_no_authors_enabled() and st.session_state.no_authors_total_count > 0:
+        working_df = working_df.loc[~no_auth_mask.reindex(working_df.index, fill_value=False)]
+
     is_focused = len(st.session_state.focus_topics) > 0
 
     if is_focused and 'unified_topic' in working_df.columns:
@@ -242,11 +267,6 @@ else:
 
     # --- UNSTANDARDIZED AUTHORS SIDEBAR ADVISORY ---
     if 'Author' in working_df.columns:
-        from features.gender import author_has_initials
-        import utils.project_manager as pm
-        if not hasattr(pm, 'is_author_standardization_dismissed'):
-            import importlib
-            importlib.reload(pm)
         is_author_standardization_dismissed = pm.is_author_standardization_dismissed
         set_author_standardization_dismissed = pm.set_author_standardization_dismissed
         
@@ -255,7 +275,7 @@ else:
             # Fast cached check in session state so we don't re-iterate on every rerun
             if 'has_unstandardized_authors' not in st.session_state or st.session_state.get('last_master_df_len') != len(working_df):
                 sample_series = working_df['Author'].dropna()
-                has_inits = any(author_has_initials(str(a)) for a in sample_series.head(40))
+                has_inits = any((not has_no_authors(a)) and author_has_initials(str(a)) for a in sample_series.head(40))
                 st.session_state.has_unstandardized_authors = has_inits
                 st.session_state.last_master_df_len = len(working_df)
             
@@ -270,54 +290,71 @@ else:
                     col_sb_std, col_sb_dis = st.columns([3, 2])
                     with col_sb_std:
                         if st.button("Standardize", icon=":material/person_search:", width="stretch", key="sb_btn_standardize_authors", help="Expands author initials into full names across the dataset via OpenAlex."):
-                            from core.enrichment import enrich_dataset_openalex
-                            from utils.project_manager import save_master_dataset
+                            from core.enrichment import run_enrichment_for_ui
                             with st.spinner("Standardizing author names with OpenAlex..."):
-                                proc_df = enrich_dataset_openalex(
-                                    st.session_state.master_df.copy(),
+                                proc_df, enrich_warnings, enrich_err = run_enrichment_for_ui(
+                                    st.session_state.master_df,
                                     ['Author'],
                                     st.session_state.get('execution_logs', []),
                                     file_manifest=st.session_state.get('file_manifest', {}),
-                                    is_ultimate=False
+                                    is_ultimate=False,
                                 )
-                                st.session_state.master_df = proc_df
-                                if 'raw_df_backup' in st.session_state and st.session_state.raw_df_backup is not None:
-                                    st.session_state.raw_df_backup = proc_df.copy()
-                                save_master_dataset(st.session_state.master_df)
-                                st.session_state.has_unstandardized_authors = False
-                                set_author_standardization_dismissed(True)
-                                st.toast("Author names standardized to full names!", icon="🎉")
-                                st.rerun()
+                                if enrich_err:
+                                    st.sidebar.error(f"Author standardization failed: {enrich_err}")
+                                else:
+                                    if not enrich_warnings:
+                                        st.session_state.has_unstandardized_authors = False
+                                        set_author_standardization_dismissed(True)
+                                        st.toast("Author names standardized to full names!", icon="🎉")
+                                    else:
+                                        st.toast("Partial author standardization saved (OpenAlex quota reached).", icon="⚠️")
+                                    st.rerun()
                     with col_sb_dis:
                         if st.button("Dismiss", icon=":material/close:", width="stretch", key="sb_btn_dismiss_authors", help="Dismiss this warning for this project."):
                             set_author_standardization_dismissed(True)
                             st.session_state.has_unstandardized_authors = False
                             st.rerun()
 
+    def _import_if_stale(module_name: str):
+        _mod = importlib.import_module(module_name)
+        _path = getattr(_mod, "__file__", None)
+        if _path and os.path.exists(_path):
+            _mtime = os.path.getmtime(_path)
+            if getattr(_mod, "_loaded_mtime", None) != _mtime:
+                _mod = importlib.reload(_mod)
+                _mod._loaded_mtime = _mtime
+        return _mod
+
+    def _import_fresh_topic_module(module_name: str):
+        for _sub_name in (
+            "lib.topic_modeling.ensemble",
+            "lib.topic_modeling.alignment",
+            "lib.topic_modeling.metrics",
+            "lib.topic_modeling.genai",
+            "lib.topic_modeling",
+            module_name,
+        ):
+            _mod = importlib.import_module(_sub_name)
+            importlib.reload(_mod)
+        return importlib.import_module(module_name)
+
     # --- MAIN WORKSPACE CONTENT ROUTING ---
     if page == "Articles Explorer":
-        from dashboard.articles_explorer import show as show_articles_explorer
-        show_articles_explorer(working_df)
+        _import_if_stale("dashboard.articles_explorer").show(working_df)
     elif page == "Main Dashboard":
         show_dashboard(profile)
     elif page == "Co-citation Networks":
-        from features.network_topology import show as show_net
-        show_net(working_df)
+        _import_if_stale("features.network_topology").show(working_df)
     elif page == "Thematic Stratification":
-        from features.thematic_stratification import show as show_stratification
-        show_stratification(st.session_state.master_df)
+        _import_fresh_topic_module("features.thematic_stratification").show(working_df)
     elif page == "Thematic Flow":
-        from features.thematic_flow import show as show_flow
-        show_flow(st.session_state.master_df)
+        _import_fresh_topic_module("features.thematic_flow").show(working_df)
     elif page == "PRISMA Assistant":
-        from features.prisma_assistant import show as show_prisma
-        show_prisma(st.session_state.master_df)
+        _import_if_stale("features.prisma_assistant").show(working_df)
     elif page == "Demographics":
-        from features.demographics import show as show_demographics
-        show_demographics(st.session_state.master_df)
+        _import_if_stale("features.demographics").show(working_df)
     elif page == "Gender Mapping":
-        from features.gender import show as show_gender
-        show_gender(working_df)
+        _import_if_stale("features.gender").show(working_df)
     else:
         st.info(f"🏗️ The module for **{page}** is currently under construction.")
         

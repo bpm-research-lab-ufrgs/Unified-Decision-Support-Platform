@@ -1,0 +1,57 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — GEOGRAPHIC PROVENANCE & TRANSNATIONAL COLLABORATION
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : MOD-07A-GEOGRAPHIC-PROVENANCE
+  Active Project        : EXP_SMOKE_TEST (Projects/EXP_SMOKE_TEST/)
+  Timestamp (ISO-8601)  : 2026-11-08 15:35:31
+  Corpus Transformation : 5 in -> 5 out (Delta: +0 records)
+  Global Focus Mode     : Inactive (Full Dataset)
+  Git Commit Hash       : f16fb36
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB total (1.1 GB avail)
+  Core Dependencies     : pandas==2.2.2, numpy==2.0.1, streamlit==1.64.0, scikit-learn==1.7.1, bertopic==0.17.4, sentence-transformers==5.7.0
+  Deterministic Model   : all-MiniLM-L6-v2 (384-dim dense semantic embeddings)
+  Explicit Country at Intake: 5 (100.0%)
+  Recovered via 3-Layer Regex: +0 (0.0%)
+  Total Geographic Coverage: 5 / 5 (100.0%)
+  Distinct Countries Mapped: 6 countries
+  International Co-Authorship: 4 multi-country papers (80.0%) | 4 bilateral links
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  Layer 1 Gazetteer               : Sovereign nations, ISO codes, and multilingual exonyms (Brasil, Deutschland, Espana, etc.)
+  Layer 2 Sub-National Regex      : US States, Brazilian Federative Units (UF), Canadian Provinces, European/Asian hubs
+  Layer 3 Academic Dictionary     : 500+ global universities, research institutes (CNRS, CSIC, Max Planck, Fiocruz, etc.) & TLDs
+  Conference Venue Exclusion      : Strict exclusion of 'Location' field to prevent mistaking conference venues for author origin
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  3.1. Corpus Geographic Completeness & Heuristic Recovery Waterfall:
+    - Total Publications in Corpus          :       5 (100.0%)
+    - Affiliations Metadata Present         :       5 (100.0%)
+    - Author Address Metadata Present       :       0 (  0.0%)
+    - Explicit Country Present in Raw Data  :       5 (100.0%)
+    - Country Recovered via 3-Layer Regex   :       0 (  0.0%)
+    - TOTAL GEOGRAPHIC PROVENANCE IDENTIFIED:       5 (100.0%)
+    - Unresolved Records (Missing Country)  :       0 (  0.0%)
+
+  3.2. Top-20 Most Productive Countries in Corpus:
+  Rank | Country                        | Publications | Corpus Share (%) | Heuristic Recovered
+  --------------------------------------------------------------------------------------------
+     1 | Brazil                         |            3 |            60.0% |                   0
+     2 | United States                  |            2 |            40.0% |                   0
+     3 | Germany                        |            1 |            20.0% |                   0
+     4 | Japan                          |            1 |            20.0% |                   0
+     5 | France                         |            1 |            20.0% |                   0
+     6 | United Kingdom                 |            1 |            20.0% |                   0
+
+  3.3. Top-15 Transnational Co-Authorship Bilateral Partnerships:
+    [01] Brazil                 <-> United States          :     1 joint publications
+    [02] Brazil                 <-> Germany                :     1 joint publications
+    [03] Japan                  <-> United States          :     1 joint publications
+    [04] France                 <-> United Kingdom         :     1 joint publications
+----------------------------------------------------------------------------------------
+[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]
+  Showing 0 of 0 publications recovered via 3-Layer Heuristic Deduction:
+========================================================================================
+END OF AUDIT LOG [MOD-07A-GEOGRAPHIC-PROVENANCE] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

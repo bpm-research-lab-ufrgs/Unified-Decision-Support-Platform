@@ -1,0 +1,25 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — GLOBAL NO-AUTHOR ARTICLE FILTER
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : MOD-00-NO-AUTHOR-FILTER
+  Active Project        : BPM_Startups_SLR (Projects/BPM_Startups_SLR/)
+  Timestamp (ISO-8601)  : 2026-11-27 13:22:44
+  Corpus Transformation : 2,943 in -> 2,943 out (Delta: +0 records)
+  Global Focus Mode     : Inactive (Full Dataset)
+  No-Author Filter      : Inactive (Showing all 17 no-author records)
+  Git Commit Hash       : 38bd92f
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB total (0.9 GB avail)
+  Core Dependencies     : pandas==2.2.2, numpy==2.0.1, streamlit==1.64.0, scikit-learn==1.7.1, bertopic==0.17.4, sentence-transformers==5.7.0
+  Deterministic Model   : all-MiniLM-L6-v2 (384-dim dense semantic embeddings)
+  Action                : SHOWN across all tools
+  No-Author Records     : 17
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  hide_no_author_articles         : False
+  Scope                           : Articles Explorer, Main Dashboard, Co-citation Networks, PRISMA, Thematic Stratification, Thematic Flow, Demographics, Gender Mapping
+----------------------------------------------------------------------------------------
+========================================================================================
+END OF AUDIT LOG [MOD-00-NO-AUTHOR-FILTER] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

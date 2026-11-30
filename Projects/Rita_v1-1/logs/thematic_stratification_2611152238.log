@@ -1,0 +1,109 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — HYBRID THEMATIC STRATIFICATION (BERTOPIC + GSDMM ENSEMBLE)
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : MOD-04-THEMATIC-STRATIFICATION
+  Active Project        : Rita_v1-1 (Projects/Rita_v1-1/)
+  Timestamp (ISO-8601)  : 2026-11-15 22:38:09
+  Wall-Clock Latency    : 6 minutes 43 seconds (403.361 s)
+  Corpus Transformation : 478 in -> 466 out (Delta: -12 records)
+  Global Focus Mode     : Inactive (Full Dataset)
+  No-Author Filter      : Active (Hidden: 5 no-author records)
+  Git Commit Hash       : f16fb36
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB total (1.1 GB avail)
+  Core Dependencies     : pandas==2.2.2, numpy==2.0.1, streamlit==1.64.0, scikit-learn==1.7.1, bertopic==0.17.4, sentence-transformers==5.7.0
+  Deterministic Model   : all-MiniLM-L6-v2 (384-dim dense semantic embeddings)
+  Execution Window      : 2026-11-15 22:31:26 -> 2026-11-15 22:38:09
+  Phase 1 (Prep & Translation): 1 minute 49 seconds | Mode: Selective (Non-English Only - Recommended) (Local Offline (Argos Translate + langdetect)) | 145 translated (145 unique), 0 cached, 333 English, 0 fallback
+  Phase 2 (Dual Modeling): 4 minutes 53 seconds (Initial topics: 5)
+  Phase 3 (Mega-Cluster Split): 58.27 seconds (1 mega-cluster(s) split)
+  Global Theme Prior    : Disabled (Multi-Theme Corpus)
+  Final Unified Topics (K): 7 active topics | Outliers (-1): 12 (2.5%)
+  Global Consensus Agreement: 271 / 478 docs (56.7%) | Mean Confidence: 0.846
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  Text Fields Analyzed            : ['Title', 'Abstract', 'Keywords', 'Concepts']
+  Embedding Backbone              : BERTopic sentence-transformer (all-MiniLM-L6-v2; Reimers & Gurevych, 2019)
+  UMAP Manifold Projection        : n_neighbors=15, n_components=5, min_dist=0.0, metric='cosine', random_state=42
+  HDBSCAN Density Clustering      : min_cluster_size=11, method='eom', max_cluster_cap=35%, c-TF-IDF BM25+reduce_frequent
+  GSDMM Dirichlet Multinomial     : K=5, alpha=0.10, beta=0.10, n_iters=50, seed=42, Log-Sum-Exp stabilized, TF cap=2 (Yin & Wang, 2014)
+  Alignment & Merge Threshold     : Consensus-Driven Macro Pillars (5–8 Topics - Recommended) | Min Alignment Sim theta_align=0.30 (engineering default; overlap matching per Greene et al., 2014) | Min Confidence: 0.50
+  Global Boolean Theme Prior      : None
+  Domain Stopword Filter          : >50% corpus DF (0 ubiquitous terms removed)
+  Phase 3 Mega-Cluster Trigger    : >40% corpus share & Freeze >60% cluster DF (Enabled)
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  3.1. Bipartite Alignment Mapping (BERTopic <-> GSDMM, threshold theta_align >= 0.30):
+    - Unified Topic 00: BERTopic [1]      <-> GSDMM [2]            (Hybrid Overlap/Inclusion Sim: [0.46])
+    - Unified Topic 01: BERTopic [2]      <-> GSDMM [1]            (Hybrid Overlap/Inclusion Sim: [0.37])
+    - Unified Topic 02: BERTopic [3]      <-> GSDMM [Solo-Leader]  (Hybrid Overlap/Inclusion Sim: [N/A]) | Rejected low-sim GSDMM: [3]
+    - Unified Topic 03: BERTopic [4]      <-> GSDMM [Solo-Leader]  (Hybrid Overlap/Inclusion Sim: [N/A])
+    - Unified Topic 04: BERTopic [5]      <-> GSDMM [5, 6, 7]      (Hybrid Overlap/Inclusion Sim: [0.42, 0.47, 0.68])
+    - Unified Topic 05: BERTopic [6]      <-> GSDMM [Solo-Leader]  (Hybrid Overlap/Inclusion Sim: [N/A])
+    - Unified Topic 06: BERTopic [7]      <-> GSDMM [Solo-Leader]  (Hybrid Overlap/Inclusion Sim: [N/A])
+
+  3.1b. Phase 3 Mega-Cluster Deconstruction Log:
+    - Mega-Cluster 0 (200 docs, 42.9% share) -> Split into 3 sub-topics [SUCCESS] | Frozen: artificial, computer, intelligence, results, science
+
+  3.2. Per-Cluster Statistical & Dual-Model Confidence Audit:
+  Cluster   |   Docs (Share) | Mean Conf |   Consensus (N, %) | Boundary | Top Weighted Keywords (BERTopic / GSDMM)
+  ----------------------------------------------------------------------------------------------------------------
+  Topic 00  |    142 (29.7%) |     0.807 |          65 ( 46%) |       77 | B:[process, business, language, software, business process] / G:[science, data, computer, information, systems]
+  Topic 01  |     52 (10.9%) |     0.835 |          28 ( 54%) |       24 | B:[cloud, computing, cloud computing, availability, energy] / G:[system, computer, network, distributed, computing]
+  Topic 02  |     49 (10.3%) |     0.720 |           0 (  0%) |       49 | B:[agents, problem, multiagent, fuzzy, agent] / G:[None]
+  Topic 03  |     23 ( 4.8%) |     0.721 |           0 (  0%) |       23 | B:[security, network, encryption, attacks, wireless] / G:[None]
+  Topic 04  |    190 (39.7%) |     0.979 |         178 ( 94%) |       12 | B:[artificial, computer, image, learning, images] / G:[artificial, computer, graphics, reality, interaction]
+  Topic 05  |      5 ( 1.0%) |     0.822 |           0 (  0%) |        5 | B:[artificial, computer, clustering, fuzzy, series] / G:[None]
+  Topic 06  |      5 ( 1.0%) |     0.818 |           0 (  0%) |        5 | B:[artificial, computer, financial, prediction, forecasting] / G:[None]
+
+  3.3. Callon's Strategic Matrix (Equivalence Index e_ij; Median Centrality=83.2469, Median Density=17.1204):
+  Topic ID   |     Size | Centrality (C_k) |  Density (D_k) | Strategic Quadrant (Callon et al., 1991)
+  ------------------------------------------------------------------------------------------
+  Topic 00   |      142 |          83.2469 |        16.8940 | Q4: Basic / Transversal (High C, Low D)
+  Topic 01   |       52 |          81.1613 |        40.9733 | Q2: Niche / Specialized (Low C, High D)
+  Topic 02   |       49 |          48.4508 |        27.3553 | Q2: Niche / Specialized (Low C, High D)
+  Topic 03   |       23 |          79.7170 |         8.6990 | Q3: Emerging or Declining (Low C, Low D)
+  Topic 04   |      190 |         106.6962 |        58.8325 | Q1: Motor Theme (High C, High D)
+  Topic 05   |        5 |          92.3002 |        17.1204 | Q1: Motor Theme (High C, High D)
+  Topic 06   |        5 |         106.4339 |        13.9292 | Q4: Basic / Transversal (High C, Low D)
+
+  3.4. Multi-Model Quantitative Academic Benchmark (Röder et al., 2015; Dieng et al., 2020; Webber et al., 2010):
+  Model Architecture                     |   K |  Cov % |     NPMI |  C_UMass | Div (PUW) |   1-RBO |  H_norm | MaxSh%
+  ------------------------------------------------------------------------------------------------------------
+  1. BERTopic (Isolated Semantic)        |   5 |  84.3% |   0.2061 |  -1.4729 |    1.0000 |  1.0000 |  0.8137 |  41.4%
+  2. GSDMM (Isolated Probabilistic)      |   5 | 100.0% |   0.1761 |  -1.1541 |    0.8200 |  0.9344 |  0.9242 |  34.5%
+  3. Unified Ensemble (Consensus + Pass 2) |   7 |  97.5% |   0.1813 |  -1.8239 |    0.8571 |  0.8865 |  0.7479 |  39.7%
+----------------------------------------------------------------------------------------
+[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]
+  Representative Consensus Core (BERTopic n GSDMM) vs. Boundary Papers per Cluster:
+  * Topic 00 (142 docs):
+      [CONSENSUS | conf=1.00] "On the Development and Evaluation of a Brazilian Portuguese Discourse Pa"
+      [CONSENSUS | conf=1.00] "Computação na Educação Básica no Brasil: o Estado da Arte"
+      [BOUNDARY  | conf=0.52 | alt=Topic nan] "A Gentle Introduction to Predictive Filters"
+      [BOUNDARY  | conf=0.52 | alt=Topic nan] "A Model for Predicting Music Popularity on Streaming Platforms"
+  * Topic 01 (52 docs):
+      [CONSENSUS | conf=1.00] "Models to evaluate service Provisioning over Cloud Computing Environment"
+      [CONSENSUS | conf=1.00] "A Taxonomy of container security on computational clouds: concerns and s"
+      [BOUNDARY  | conf=0.52 | alt=Topic 0.0] "O Teste de Mutação apoiado pelo Algoritmo Genético Coevolucionári"
+      [BOUNDARY  | conf=0.52 | alt=Topic nan] "A Model for the Diffusive Filling-In Algorithm Operating in Spike"
+  * Topic 02 (49 docs):
+      [BOUNDARY  | conf=0.52 | alt=Topic nan] "Planejamento de um Serious Games Voltado para Saúde Bucal em Bebê"
+      [BOUNDARY  | conf=0.52 | alt=Topic nan] "Algorithms for the power-p Steiner tree problem in the Euclidean "
+  * Topic 03 (23 docs):
+      [BOUNDARY  | conf=0.65 | alt=Topic 1.0] "Desenvolvimento e Avaliação de um Protocolo Eletrônico para Atend"
+      [BOUNDARY  | conf=0.65 | alt=Topic 1.0] "An Analysis of a Real Mobility Trace Based on Standard Mobility M"
+  * Topic 04 (190 docs):
+      [CONSENSUS | conf=1.00] "Road Surface Classification with Images Captured From Low-cost Camera - "
+      [CONSENSUS | conf=1.00] "Uma Introdução às Support Vector Machines"
+      [BOUNDARY  | conf=0.52 | alt=Topic nan] "Métodos Computacionais e Estatísticos no Estudo das Ondas de Freq"
+      [BOUNDARY  | conf=0.53 | alt=Topic nan] "Sleep Stages Classification Using Spectral Based Statistical Mome"
+  * Topic 05 (5 docs):
+      [BOUNDARY  | conf=0.80 | alt=Topic 4.0] "Common Dissimilarity Measures are Inappropriate for Time Series C"
+      [BOUNDARY  | conf=0.80 | alt=Topic 4.0] "Unsupervised Feature Selection Methodology for Clustering in High"
+  * Topic 06 (5 docs):
+      [BOUNDARY  | conf=0.76 | alt=Topic 4.0] "Comparative Study of Predictive Models Based on Moving Averages A"
+      [BOUNDARY  | conf=0.78 | alt=Topic 4.0] "Desenvolvimento de uma rede neuro-fuzzy para predição da temperat"
+========================================================================================
+END OF AUDIT LOG [MOD-04-THEMATIC-STRATIFICATION] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

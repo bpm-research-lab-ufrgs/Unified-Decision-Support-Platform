@@ -1,0 +1,136 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — HYBRID THEMATIC STRATIFICATION (BERTOPIC + GSDMM ENSEMBLE)
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : MOD-04-THEMATIC-STRATIFICATION
+  Active Project        : Multisource (Projects/Multisource/)
+  Timestamp (ISO-8601)  : 2026-11-15 18:03:13
+  Wall-Clock Latency    : 5 hours 39 minutes 24 seconds (20363.767 s)
+  Corpus Transformation : 38,018 in -> 37,053 out (Delta: -965 records)
+  Global Focus Mode     : Inactive (Full Dataset)
+  No-Author Filter      : Active (Hidden: 18,041 no-author records)
+  Git Commit Hash       : f16fb36
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB total (0.4 GB avail)
+  Core Dependencies     : pandas==2.2.2, numpy==2.0.1, streamlit==1.64.0, scikit-learn==1.7.1, bertopic==0.17.4, sentence-transformers==5.7.0
+  Deterministic Model   : all-MiniLM-L6-v2 (384-dim dense semantic embeddings)
+  Execution Window      : 2026-11-15 12:23:49 -> 2026-11-15 18:03:13
+  Phase 1 (Prep & Translation): 11 minutes 50 seconds | Mode: Selective (Non-English Only - Recommended) (Local Offline (Argos Translate + langdetect)) | 1,187 translated (1,186 unique), 915 cached, 35,915 English, 1 fallback
+  Phase 2 (Dual Modeling): 5 hours 25 minutes 34 seconds (Initial topics: 11)
+  Phase 3 (Mega-Cluster Split): 0s (No Mega-Clusters) (0 mega-cluster(s) split)
+  Global Theme Prior    : Disabled (Multi-Theme Corpus)
+  Final Unified Topics (K): 11 active topics | Outliers (-1): 965 (2.5%)
+  Global Consensus Agreement: 17,873 / 38,018 docs (47.0%) | Mean Confidence: 0.829
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  Text Fields Analyzed            : ['Title', 'Abstract', 'Keywords', 'Concepts']
+  Embedding Backbone              : BERTopic sentence-transformer (all-MiniLM-L6-v2; Reimers & Gurevych, 2019)
+  UMAP Manifold Projection        : n_neighbors=15, n_components=5, min_dist=0.0, metric='cosine', random_state=42
+  HDBSCAN Density Clustering      : min_cluster_size=190, method='eom', max_cluster_cap=35%, c-TF-IDF BM25+reduce_frequent
+  GSDMM Dirichlet Multinomial     : K=11, alpha=0.10, beta=0.10, n_iters=50, seed=42, Log-Sum-Exp stabilized, TF cap=2 (Yin & Wang, 2014)
+  Alignment & Merge Threshold     : Consensus-Driven Macro Pillars (11–14 Topics - Recommended) | Min Alignment Sim theta_align=0.30 (engineering default; overlap matching per Greene et al., 2014) | Min Confidence: 0.50
+  Global Boolean Theme Prior      : None
+  Domain Stopword Filter          : >50% corpus DF (0 ubiquitous terms removed)
+  Phase 3 Mega-Cluster Trigger    : >40% corpus share & Freeze >60% cluster DF (Enabled)
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  3.1. Bipartite Alignment Mapping (BERTopic <-> GSDMM, threshold theta_align >= 0.30):
+    - Unified Topic 00: BERTopic [0]      <-> GSDMM [8, 9, 10]     (Hybrid Overlap/Inclusion Sim: [0.42, 0.32, 0.47])
+    - Unified Topic 01: BERTopic [1]      <-> GSDMM [1]            (Hybrid Overlap/Inclusion Sim: [0.59]) | Rejected low-sim GSDMM: [7]
+    - Unified Topic 02: BERTopic [2]      <-> GSDMM [0, 4]         (Hybrid Overlap/Inclusion Sim: [0.40, 0.40])
+    - Unified Topic 03: BERTopic [3]      <-> GSDMM [6]            (Hybrid Overlap/Inclusion Sim: [0.63])
+    - Unified Topic 04: BERTopic [4]      <-> GSDMM [Solo-Leader]  (Hybrid Overlap/Inclusion Sim: [N/A])
+    - Unified Topic 05: BERTopic [5]      <-> GSDMM [2]            (Hybrid Overlap/Inclusion Sim: [0.33])
+    - Unified Topic 06: BERTopic [6]      <-> GSDMM [Solo-Leader]  (Hybrid Overlap/Inclusion Sim: [N/A])
+    - Unified Topic 07: BERTopic [7]      <-> GSDMM [5]            (Hybrid Overlap/Inclusion Sim: [0.41])
+    - Unified Topic 08: BERTopic [8]      <-> GSDMM [Solo-Leader]  (Hybrid Overlap/Inclusion Sim: [N/A])
+    - Unified Topic 09: BERTopic [9]      <-> GSDMM [Solo-Leader]  (Hybrid Overlap/Inclusion Sim: [N/A])
+    - Unified Topic 10: BERTopic [10]     <-> GSDMM [Solo-Leader]  (Hybrid Overlap/Inclusion Sim: [N/A]) | Rejected low-sim GSDMM: [3]
+
+  3.2. Per-Cluster Statistical & Dual-Model Confidence Audit:
+  Cluster   |   Docs (Share) | Mean Conf |   Consensus (N, %) | Boundary | Top Weighted Keywords (BERTopic / GSDMM)
+  ----------------------------------------------------------------------------------------------------------------
+  Topic 00  | 13,753 (36.2%) |     0.890 |       8,007 ( 58%) |    5,746 | B:[clinical, medicine, cancer, artificial, artificial intelligence] / G:[intelligence, artificial, health, care, medicine]
+  Topic 01  |  6,859 (18.0%) |     0.864 |       3,536 ( 52%) |    3,323 | B:[education, students, ai, educational, learning] / G:[education, students, intelligence, artificial, psychology]
+  Topic 02  |  5,118 (13.5%) |     0.870 |       2,882 ( 56%) |    2,236 | B:[financial, business, management, ai, intelligence] / G:[business, management, intelligence, artificial, governance]
+  Topic 03  |  4,515 (11.9%) |     0.844 |       2,722 ( 60%) |    1,793 | B:[journal, history, science, political, publishing] / G:[journal, history, science, political, philosophy]
+  Topic 04  |    985 ( 2.6%) |     0.795 |           0 (  0%) |      985 | B:[dental, dentistry, oral, orthodontics, implant] / G:[None]
+  Topic 05  |  1,544 ( 4.1%) |     0.740 |         347 ( 22%) |    1,197 | B:[energy, power, water, forecasting, climate] / G:[engineering, environmental, materials, science, energy]
+  Topic 06  |    794 ( 2.1%) |     0.735 |           0 (  0%) |      794 | B:[food, agriculture, crop, agricultural, plant] / G:[None]
+  Topic 07  |  1,653 ( 4.3%) |     0.764 |         379 ( 23%) |    1,274 | B:[retrieval, semantic, language, software, feature] / G:[computer, mining, model, learning, feature]
+  Topic 08  |    727 ( 1.9%) |     0.731 |           0 (  0%) |      727 | B:[security, cybersecurity, attacks, intrusion, detection] / G:[None]
+  Topic 09  |    574 ( 1.5%) |     0.730 |           0 (  0%) |      574 | B:[sports, rehabilitation, physical, wearable, physical education] / G:[None]
+  Topic 10  |    531 ( 1.4%) |     0.699 |           0 (  0%) |      531 | B:[scheduling, edge, optimization, computing, network] / G:[None]
+
+  3.3. Callon's Strategic Matrix (Equivalence Index e_ij; Median Centrality=67.8146, Median Density=21.6560):
+  Topic ID   |     Size | Centrality (C_k) |  Density (D_k) | Strategic Quadrant (Callon et al., 1991)
+  ------------------------------------------------------------------------------------------
+  Topic 00   |   13,753 |         282.7597 |       106.9432 | Q1: Motor Theme (High C, High D)
+  Topic 01   |    6,859 |         275.5081 |        96.5688 | Q1: Motor Theme (High C, High D)
+  Topic 02   |    5,118 |         266.2481 |        57.3260 | Q1: Motor Theme (High C, High D)
+  Topic 03   |    4,515 |          67.8146 |        13.6118 | Q4: Basic / Transversal (High C, Low D)
+  Topic 04   |      985 |          23.0656 |        21.6560 | Q2: Niche / Specialized (Low C, High D)
+  Topic 05   |    1,544 |          68.9290 |         7.6238 | Q4: Basic / Transversal (High C, Low D)
+  Topic 06   |      794 |          41.9775 |        21.0055 | Q3: Emerging or Declining (Low C, Low D)
+  Topic 07   |    1,653 |         117.5279 |        22.0584 | Q1: Motor Theme (High C, High D)
+  Topic 08   |      727 |          54.0237 |        26.4050 | Q2: Niche / Specialized (Low C, High D)
+  Topic 09   |      574 |          39.4032 |         5.0201 | Q3: Emerging or Declining (Low C, Low D)
+  Topic 10   |      531 |          64.3623 |         9.7232 | Q3: Emerging or Declining (Low C, Low D)
+
+  3.4. Multi-Model Quantitative Academic Benchmark (Röder et al., 2015; Dieng et al., 2020; Webber et al., 2010):
+  Model Architecture                     |   K |  Cov % |     NPMI |  C_UMass | Div (PUW) |   1-RBO |  H_norm | MaxSh%
+  ------------------------------------------------------------------------------------------------------------
+  1. BERTopic (Isolated Semantic)        |  11 |  74.4% |   0.2573 |  -1.9316 |    0.9455 |  0.9931 |  0.7385 |  24.2%
+  2. GSDMM (Isolated Probabilistic)      |  11 | 100.0% |   0.1882 |  -1.4150 |    0.6909 |  0.8865 |  0.9607 |  17.5%
+  3. Unified Ensemble (Consensus + Pass 2) |  11 |  97.5% |   0.2502 |  -1.9512 |    0.9182 |  0.9869 |  0.7767 |  36.2%
+----------------------------------------------------------------------------------------
+[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]
+  Representative Consensus Core (BERTopic n GSDMM) vs. Boundary Papers per Cluster:
+  * Topic 00 (13,753 docs):
+      [CONSENSUS | conf=1.00] "Cosmetics"
+      [CONSENSUS | conf=1.00] "Intelligent oncology: The convergence of artificial intelligence and onc"
+      [BOUNDARY  | conf=0.52 | alt=Topic nan] "Proteomes"
+      [BOUNDARY  | conf=0.52 | alt=Topic nan] "Caldasia"
+  * Topic 01 (6,859 docs):
+      [CONSENSUS | conf=1.00] "The Impact of the Use of Artificial Intelligence-Based Gamification on t"
+      [CONSENSUS | conf=1.00] "Artificial Intelligence in U.S. Education: A Framework for Equitable Tea"
+      [BOUNDARY  | conf=0.52 | alt=Topic nan] "Mood and Anxiety Disorders"
+      [BOUNDARY  | conf=0.52 | alt=Topic nan] "Prevention education and substance abuse treatment"
+  * Topic 02 (5,118 docs):
+      [CONSENSUS | conf=1.00] "Muamalah"
+      [CONSENSUS | conf=1.00] "High-speed railways and collaborative innovation"
+      [BOUNDARY  | conf=0.52 | alt=Topic 5.0] "International Journal of Engineering and Technology"
+      [BOUNDARY  | conf=0.52 | alt=Topic 3.0] "Professions and Professionalism"
+  * Topic 03 (4,515 docs):
+      [CONSENSUS | conf=1.00] "Viking"
+      [CONSENSUS | conf=1.00] "European Journal of Psychotraumatology: One year later…"
+      [BOUNDARY  | conf=0.52 | alt=Topic nan] "Repères"
+      [BOUNDARY  | conf=0.52 | alt=Topic 0.0] "Traditional Chinese Medicine and Clinical Pharmacology"
+  * Topic 04 (985 docs):
+      [BOUNDARY  | conf=0.53 | alt=Topic 0.0] "Cleft Lip, Palate and Craniofacial Anomalies"
+      [BOUNDARY  | conf=0.54 | alt=Topic 0.0] "Experimental justification for the use of the artificial deformit"
+  * Topic 05 (1,544 docs):
+      [CONSENSUS | conf=1.00] "Diseño de Red Neuronal Artificial para la Predicción de la Demanda Eléct"
+      [CONSENSUS | conf=1.00] "A derecho climatology (2004–2021) in the United States based on machine "
+      [BOUNDARY  | conf=0.52 | alt=Topic nan] "Surfactants as molecular architects of materials: from interfacia"
+      [BOUNDARY  | conf=0.52 | alt=Topic nan] "Handbook of Photonics for Biomedical Engineering"
+  * Topic 06 (794 docs):
+      [BOUNDARY  | conf=0.52 | alt=Topic 5.0] "Matrix-dependent flavor modulation of lipase-treated milk: Insigh"
+      [BOUNDARY  | conf=0.52 | alt=Topic 5.0] "Monitoring the Influence of Sunlight on the Oxidative Stability, "
+  * Topic 07 (1,653 docs):
+      [CONSENSUS | conf=1.00] "Editorial: Explainable AI in Natural Language Processing"
+      [CONSENSUS | conf=1.00] "ReGap: A text-preprocessing algorithm to enhance MWE‑aware neural machin"
+      [BOUNDARY  | conf=0.52 | alt=Topic nan] "QIST"
+      [BOUNDARY  | conf=0.52 | alt=Topic nan] "Electronic Communications in Probability"
+  * Topic 08 (727 docs):
+      [BOUNDARY  | conf=0.52 | alt=Topic nan] "A vacation queueing model for the performance of blockchain syste"
+      [BOUNDARY  | conf=0.52 | alt=Topic 7.0] "Robust chaos-driven thumbnail-preserving encryption for medical d"
+  * Topic 09 (574 docs):
+      [BOUNDARY  | conf=0.52 | alt=Topic 3.0] "Apunts Educación Física y Deportes"
+      [BOUNDARY  | conf=0.61 | alt=Topic nan] "The “ideal” body according to artificial intelligence: Body image"
+  * Topic 10 (531 docs):
+      [BOUNDARY  | conf=0.52 | alt=Topic 7.0] "Artificial intelligence-based beam configuration inference with r"
+      [BOUNDARY  | conf=0.52 | alt=Topic 5.0] "Performance Evaluation of Envelope-Tracking Power Amplifier for N"
+========================================================================================
+END OF AUDIT LOG [MOD-04-THEMATIC-STRATIFICATION] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

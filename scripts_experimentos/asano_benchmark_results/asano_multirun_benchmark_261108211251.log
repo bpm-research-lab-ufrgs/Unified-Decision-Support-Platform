@@ -1,0 +1,71 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — PRECURSOR REPLICATION & MULTI-RUN BENCHMARK (ASANO ET AL., 2026)
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : BENCHMARK-ASANO-MULTIRUN
+  Active Project        : Precursor_Baseline (Asano et al., 2026 / PubMed BPM Corpus)
+  Timestamp (ISO-8601)  : 2026-11-08 21:47:20
+  Wall-Clock Latency    : 2067.86 s (34.46 min / 0.57 h)
+  Corpus Transformation : 1 completed run(s) across 1 disjoint batch tiers
+  Global Focus Mode     : Inactive (Disjoint Partitioning Strategy)
+  Git Commit Hash       : Unversioned/Clean
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB
+  Total HTTP API Calls  : 1,237 requests recorded by telemetry interceptor
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  Corpus Query Keyword          : 'Business Process Management' (PubMed N = 10,000)
+  Disjoint Batch Sizes          : 100, 250, 500, 1000, 5000 (Non-overlapping row slices)
+  Replication Count (Runs)      : 1 test runs per batch tier
+  API Endpoint Backbone         : https://api.crossref.org/works/{search_term}
+  Execution Concurrency         : Synchronous Sequential (Worker Threads = 1)
+  HTTP Request Timeout          : 10.0 seconds
+  Cache Isolation Mechanism     : Zero overlap between batches; fresh memory reload per run
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  3.1. Multi-Run Scalability & Throughput Across Disjoint Batches (Mean ± Std):
+  Batch    |  Records |  Runs |  Run 1 (s) |  Run 2 (s) |  Run 3 (s) | Mean Dur (s) |  Std (s) |  CV (%) | Throughput (rec/h)
+  -----------------------------------------------------------------------------------------------------------------------
+  Batch 02 |      250 |     1 |    2067.77 |        N/A |        N/A |      2067.77 |     0.00 |    0.0% |              435.3
+
+  3.2. Column Split Timing Aggregated Across Replicate Runs:
+  Batch    | Column Name          | Crossref Field       | Mean Initial Missing |  Mean Filled | Mean Dur (s) |  Std Dur (s) |   HTTP Calls
+  -----------------------------------------------------------------------------------------------------------------------------
+  Batch 02 | Author               | author               |                  2.0 |          0.0 |         0.04 |         0.00 |            0
+  Batch 02 | Title                | title                |                  0.0 |          0.0 |         0.04 |         0.00 |            0
+  Batch 02 | Abstract             | abstract             |                250.0 |         53.0 |       197.37 |         0.00 |          113
+  Batch 02 | Language             | language             |                250.0 |        109.0 |       193.68 |         0.00 |          113
+  Batch 02 | Article References   | reference            |                250.0 |         32.0 |      1064.49 |         0.00 |          648
+  Batch 02 | Times Cited          | is-referenced-by-count |                250.0 |        113.0 |       191.77 |         0.00 |          113
+  Batch 02 | Publication Year     | created              |                  0.0 |          0.0 |         0.18 |         0.00 |            0
+  Batch 02 | DOI                  | DOI                  |                137.0 |          0.0 |       212.67 |         0.00 |          137
+  Batch 02 | Publisher            | publisher            |                250.0 |        113.0 |       206.98 |         0.00 |          113
+
+  3.3. HTTP Telemetry & Latency Distribution Across Replicates (ms):
+    - Mean HTTP Latency          : 1645.31 ms
+    - Median HTTP Latency (p50)  : 1403.90 ms
+    - 95th Percentile (p95)      : 3013.54 ms
+    - Min / Max HTTP Latency     : 895.19 ms / 13028.76 ms
+    - Successful 200 OK Rate     : 88.1%
+    - Errors / Rate Limits (429) : 147 requests
+----------------------------------------------------------------------------------------
+[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]
+  Top 15 Slowest Synchronous Network Calls:
+  [01] 13028.8 ms | Status: 0   | Batch 2 | Run 1 | Col: Article References | URL: https://api.crossref.org/works/10.1016/j.ijpe.2019.01.035
+  [02]  4827.7 ms | Status: 200 | Batch 2 | Run 1 | Col: Article References | URL: https://api.crossref.org/works/10.1046/j.1365-2834.1998.00076.x
+  [03]  4670.0 ms | Status: 200 | Batch 2 | Run 1 | Col: Publisher          | URL: https://api.crossref.org/works/10.1007/978-1-61779-052-2_25
+  [04]  4644.2 ms | Status: 200 | Batch 2 | Run 1 | Col: Abstract           | URL: https://api.crossref.org/works/10.1097/HMR.0b013e31827292fc
+  [05]  4583.4 ms | Status: 200 | Batch 2 | Run 1 | Col: Abstract           | URL: https://api.crossref.org/works/10.1108/09526869910261259
+  [06]  4570.3 ms | Status: 200 | Batch 2 | Run 1 | Col: Article References | URL: https://api.crossref.org/works/10.1037/0003-066X.47.9.1102
+  [07]  4407.5 ms | Status: 200 | Batch 2 | Run 1 | Col: Article References | URL: https://api.crossref.org/works/10.1136/bmj.320.7227.114
+  [08]  4171.5 ms | Status: 200 | Batch 2 | Run 1 | Col: Article References | URL: https://api.crossref.org/works/10.1016/j.ress.2015.03.008
+  [09]  4168.2 ms | Status: 200 | Batch 2 | Run 1 | Col: Times Cited        | URL: https://api.crossref.org/works/10.1097/00024665-200607000-00004
+  [10]  4147.4 ms | Status: 200 | Batch 2 | Run 1 | Col: Article References | URL: https://api.crossref.org/works/10.1371/journal.pone.0258661
+  [11]  3919.4 ms | Status: 200 | Batch 2 | Run 1 | Col: Article References | URL: https://api.crossref.org/works/10.1136/tc.2003.005207
+  [12]  3876.4 ms | Status: 200 | Batch 2 | Run 1 | Col: Article References | URL: https://api.crossref.org/works/10.1055/s-2005-861417
+  [13]  3863.6 ms | Status: 200 | Batch 2 | Run 1 | Col: Article References | URL: https://api.crossref.org/works/10.1016/j.ress.2010.01.011
+  [14]  3854.7 ms | Status: 200 | Batch 2 | Run 1 | Col: Article References | URL: https://api.crossref.org/works/10.1371/journal.pone.0279445
+  [15]  3832.1 ms | Status: 200 | Batch 2 | Run 1 | Col: Article References | URL: https://api.crossref.org/works/10.1016/j.ejor.2015.12.023
+========================================================================================
+END OF AUDIT LOG [BENCHMARK-ASANO-MULTIRUN] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

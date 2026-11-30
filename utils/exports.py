@@ -14,10 +14,31 @@ def _save_export_on_click(subfolder: str, file_name: str, data: bytes, mode: str
     stamped_name = format_timestamped_filename(file_name)
     try:
         saved_path = save_project_file(subfolder, stamped_name, data, mode=mode)
-        st.toast(f"Saved to Project workspace: {stamped_name}", icon="📁")
+        # Defer UI toast via session state because Streamlit forbids displaying elements directly inside fragment callbacks
+        st.session_state["_export_toast_msg"] = ("success", f"Saved to Project workspace: {stamped_name}")
         return saved_path
     except Exception as e:
-        print(f"Error auto-saving export: {e}")
+        st.session_state["_export_toast_msg"] = ("warning", f"Could not save export to project workspace: {e}")
+        return ""
+
+
+def _save_export_lazy(
+    subfolder: str,
+    file_name: str,
+    generator_fn: Callable[[pd.DataFrame], bytes],
+    df: pd.DataFrame,
+    mode: str = "wb",
+    add_timestamp: bool = True,
+):
+    """Generates export bytes on click and saves to the active project workspace."""
+    target_name = format_timestamped_filename(file_name) if add_timestamp else file_name
+    try:
+        data = generator_fn(df)
+        saved_path = save_project_file(subfolder, target_name, data, mode=mode)
+        st.session_state["_export_toast_msg"] = ("success", f"Saved to Project workspace: {target_name}")
+        return saved_path
+    except Exception as e:
+        st.session_state["_export_toast_msg"] = ("warning", f"Could not export '{target_name}': {e}")
         return ""
 
 def _download_button(df: pd.DataFrame, label: str, file_name: str, key: str = None, enable_browser_download: bool = True, disabled: bool = False):

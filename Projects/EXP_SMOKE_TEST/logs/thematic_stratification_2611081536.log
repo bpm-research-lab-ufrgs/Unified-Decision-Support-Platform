@@ -1,0 +1,49 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — HYBRID THEMATIC STRATIFICATION (BERTOPIC + GSDMM ENSEMBLE)
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : MOD-04A-THEMATIC-STRATIFICATION
+  Active Project        : EXP_SMOKE_TEST (Projects/EXP_SMOKE_TEST/)
+  Timestamp (ISO-8601)  : 2026-11-08 15:36:08
+  Wall-Clock Latency    : 2.1 seconds (2.100 s)
+  Corpus Transformation : 5 in -> 5 out (Delta: +0 records)
+  Global Focus Mode     : Inactive (Full Dataset)
+  Git Commit Hash       : f16fb36
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB total (0.8 GB avail)
+  Core Dependencies     : pandas==2.2.2, numpy==2.0.1, streamlit==1.64.0, scikit-learn==1.7.1, bertopic==0.17.4, sentence-transformers==5.7.0
+  Deterministic Model   : all-MiniLM-L6-v2 (384-dim dense semantic embeddings)
+  Execution Window      : 2026-11-08 12:00:05 -> 2026-11-08 12:00:07
+  Final Unified Topics (K): 2 active topics | Outliers: 0 (0.0%)
+  Global Consensus Agreement: 5 / 5 docs (100.0%) | Mean Confidence: 0.940
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  Embedding Backbone              : Sentence-Transformers (all-MiniLM-L6-v2)
+  UMAP Projection                 : n_neighbors=15, n_components=5, metric='cosine'
+  HDBSCAN Clustering              : min_cluster_size=2, cluster_selection_method='eom'
+  GSDMM Mixture Model             : K=2, alpha=0.1, beta=0.1, n_iters=30, seed=42
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  3.1. Bipartite Alignment Mapping (BERTopic <-> GSDMM):
+    - Unified Topic 00: BERTopic [0]      <-> GSDMM [0]          (Jaccard/Cosine Sim: [0.85])
+    - Unified Topic 01: BERTopic [1]      <-> GSDMM [1]          (Jaccard/Cosine Sim: [0.92])
+
+  3.2. Per-Cluster Statistical & Dual-Model Confidence Audit:
+  Cluster   |   Docs (Share) | Mean Conf |   Consensus (N, %) | Boundary | Top Keywords
+  ------------------------------------------------------------------------------------------
+  Topic 00  |       3 ( 60.0%) |     0.945 |           3 (100%) |        0 | NLP, Deep Learning, Transformers
+  Topic 01  |       2 ( 40.0%) |     0.932 |           2 (100%) |        0 | Process Mining, BPMN, Automation
+
+  3.3. Callon's Strategic Matrix (Equivalence Index e_ij; Median Centrality=0.4500, Median Density=0.5200):
+  Topic ID   |     Size |  Centrality (C_k) |  Density (D_k) | Strategic Quadrant
+  --------------------------------------------------------------------------------
+  Topic 00   |        3 |            0.6200 |         0.7100 | Q1: Motor Theme (High C, High D)
+  Topic 01   |        2 |            0.4800 |         0.5400 | Q1: Motor Theme (High C, High D)
+----------------------------------------------------------------------------------------
+[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]
+  Representative Consensus Core vs. Boundary Papers:
+  * Topic 00 (3 docs):
+      [CONSENSUS | conf=0.96] 'Deep Learning for Natural Language Processing in Clinical Records'
+========================================================================================
+END OF AUDIT LOG [MOD-04A-THEMATIC-STRATIFICATION] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

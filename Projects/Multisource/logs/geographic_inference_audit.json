@@ -1,0 +1,468 @@
+{
+  "project_name": "Multisource",
+  "generated_at": "2026-11-15 23:04:36",
+  "total_records": 38018,
+  "affiliations_present": 32694,
+  "affiliations_pct": 86.0,
+  "address_present": 32524,
+  "address_pct": 85.55,
+  "explicit_country_count": 34830,
+  "explicit_country_pct": 91.61,
+  "heuristic_deduced_count": 233,
+  "heuristic_deduced_pct": 0.61,
+  "total_identified_count": 34196,
+  "total_identified_pct": 89.95,
+  "missing_country_count": 3822,
+  "missing_country_pct": 10.05,
+  "top_countries": {
+    "United States": 7873,
+    "China": 6611,
+    "United Kingdom": 3163,
+    "India": 2301,
+    "Brazil": 1922,
+    "Germany": 1764,
+    "Italy": 1620,
+    "Spain": 1303,
+    "Canada": 1272,
+    "Australia": 1176,
+    "Turkey": 1117,
+    "France": 935,
+    "South Korea": 913,
+    "Japan": 817,
+    "Netherlands": 807,
+    "Switzerland": 737,
+    "Saudi Arabia": 671,
+    "Poland": 541,
+    "Iran": 514,
+    "Singapore": 434,
+    "South Africa": 433,
+    "Sweden": 427,
+    "Malaysia": 424,
+    "Colombia": 415,
+    "Portugal": 408,
+    "Mexico": 375,
+    "Indonesia": 372,
+    "Peru": 363,
+    "Taiwan": 361,
+    "Israel": 337
+  },
+  "recovered_countries_breakdown": {
+    "United States": 53,
+    "Turkey": 35,
+    "South Korea": 15,
+    "Iran": 8,
+    "Nigeria": 8,
+    "Israel": 7,
+    "Peru": 6,
+    "Ecuador": 6,
+    "Pakistan": 6,
+    "Morocco": 5,
+    "New Zealand": 5,
+    "Singapore": 5,
+    "Greece": 5,
+    "Hungary": 4,
+    "Indonesia": 4,
+    "Saudi Arabia": 4,
+    "United Kingdom": 4,
+    "Egypt": 3,
+    "Malaysia": 3,
+    "Tunisia": 3,
+    "Russia": 3,
+    "Poland": 3,
+    "Lebanon": 3,
+    "India": 3,
+    "South Africa": 3,
+    "Croatia": 2,
+    "Romania": 2,
+    "Canada": 2,
+    "Vietnam": 2,
+    "Jordan": 2,
+    "Austria": 2,
+    "Slovenia": 2,
+    "Bulgaria": 2,
+    "Taiwan": 2,
+    "Philippines": 2,
+    "Thailand": 2,
+    "Venezuela": 1,
+    "Slovakia": 1,
+    "Brazil": 1,
+    "Latvia": 1,
+    "Uruguay": 1,
+    "Kazakhstan": 1,
+    "Finland": 1,
+    "Ethiopia": 1,
+    "Sri Lanka": 1,
+    "Cyprus": 1,
+    "Kenya": 1,
+    "Qatar": 1,
+    "Belgium": 1,
+    "Costa Rica": 1,
+    "Czech Republic": 1,
+    "United Arab Emirates": 1,
+    "Luxembourg": 1,
+    "Denmark": 1
+  },
+  "deduced_records_sample": [
+    {
+      "index": 22020,
+      "title": "Intelligence Beyond Human Limits: The Evolution and Implications of Machine Cognition",
+      "affiliations": "Hrvatska elektroprivreda, Zagreb, Croatia",
+      "address": "Hrvatska elektroprivreda,Zagreb,Croatia",
+      "deduced_countries": [
+        "Croatia"
+      ]
+    },
+    {
+      "index": 22709,
+      "title": "The Language Model Revolution: LLM and SLM Analysis",
+      "affiliations": "Research & Development Center, Vakıf Participation, Istanbul, Turkey; Research & Development Center, Vakıf Participation, Istanbul, Turkey; Research & Development Center, Vakıf Participation, Istanbul, Turkey",
+      "address": "Research & Development Center, Vakıf Participation,Istanbul,Turkey",
+      "deduced_countries": [
+        "Turkey"
+      ]
+    },
+    {
+      "index": 22715,
+      "title": "Reflexiones sobre el uso de la inteligencia artificial con enfoque humanista en contextos educativos",
+      "affiliations": "Red de Investigación Koinonía, Maracaibo, Zulia, Venezuela",
+      "address": "Red de Investigación Koinonía, Maracaibo, Zulia, Venezuela",
+      "deduced_countries": [
+        "Venezuela"
+      ]
+    },
+    {
+      "index": 23195,
+      "title": "Analysis of the introduction of artificial intelligence in the control of UAV",
+      "affiliations": "Air Transport Department, University of ŽHina, Žilina, Slovakia; Air Transport Department, University of ŽHina, Žilina, Slovakia; Air Transport Department, University of ŽHina, Žilina, Slovakia; Air Transport Department, University of ŽHina, Žilina, Slovakia",
+      "address": "University of ŽHina,Air Transport Department,Žilina,Slovakia",
+      "deduced_countries": [
+        "Slovakia"
+      ]
+    },
+    {
+      "index": 23625,
+      "title": "Habits of Using Artificial Intelligence in the Lives of University Students",
+      "affiliations": "Óbuda University Keleti Károly Faculty of Business and Management, Budapest, Hungary; I. István Primary School of Homokszentgyörgy, Homokszentgyörgy, Hungary",
+      "address": "I. István Primary School of Homokszentgyörgy,Homokszentgyörgy,Hungary; Óbuda University Keleti Károly Faculty of Business and Management,Budapest,Hungary",
+      "deduced_countries": [
+        "Hungary"
+      ]
+    },
+    {
+      "index": 23945,
+      "title": "Inteligencia artificial en neumología ¿aliada clínica o desafío ético en el Perú?",
+      "affiliations": "Clínica Stella Maris, Lima, Perú",
+      "address": "Clínica Stella Maris, Lima, Perú",
+      "deduced_countries": [
+        "Peru"
+      ]
+    },
+    {
+      "index": 24375,
+      "title": "Early detection of citrus leafminer (Phyllocnistis citrella) in lemon trees (Citrus aurantifolia) using artificial intelligence",
+      "affiliations": "Departamento de Matemáticas,  Peru; Departamento de Sanidad Vegetal,  Peru; Grupo de investigación Desarrollo e Innovación de Industrias Alimentarias,  Peru",
+      "address": "Departamento de Matemáticas,  Peru; Departamento de Sanidad Vegetal,  Peru; Grupo de investigación Desarrollo e Innovación de Industrias Alimentarias,  Peru",
+      "deduced_countries": [
+        "Peru"
+      ]
+    },
+    {
+      "index": 24550,
+      "title": "Artificial intelligence as a second reader for pneumothorax detection: redirecting rather than reducing chest CT use",
+      "affiliations": "Department of Emergency Medicine, Mardin Training and Research Hospital, Artuklu, Mardin, Turkey",
+      "address": "Department of Emergency Medicine, Mardin Training and Research Hospital, Artuklu, Mardin, Türkiye; Department of Emergency Medicine, Mardin Training and Research Hospital, Artuklu, Mardin, Türkiye. fthcrl@gmail.com",
+      "deduced_countries": [
+        "Turkey"
+      ]
+    },
+    {
+      "index": 25360,
+      "title": "Agricultura 4.0: sistemas de información geográfica e inteligencia artificial para la optimización productiva",
+      "affiliations": "Centro Internacional de Investigación y Formación Avanzada, Ambato, Tungurahua, Ecuador",
+      "address": "Centro Internacional de Investigación y Formación Avanzada, Ambato, Tungurahua, Ecuador",
+      "deduced_countries": [
+        "Ecuador"
+      ]
+    },
+    {
+      "index": 25711,
+      "title": "Análisis sobre la integración de la inteligencia artificial en la lucha contra la ciberdelincuencia en el Ecuador: desafíos y perspectivas",
+      "affiliations": "Policía Nacional del Ecuador, Quito",
+      "address": "Policía Nacional del Ecuador, Quito",
+      "deduced_countries": [
+        "Ecuador"
+      ]
+    },
+    {
+      "index": 25757,
+      "title": "Ciencias jurídicas en la era digital: revisión sistemática sobre innovaciones y desafíos legales actuales",
+      "affiliations": "Corte Superior de Justicia de Lima Norte. ⁠ Lima, ⁠Perú",
+      "address": "Corte Superior de Justicia de Lima Norte. ⁠ Lima, ⁠Perú",
+      "deduced_countries": [
+        "Peru"
+      ]
+    },
+    {
+      "index": 25851,
+      "title": "AI-based recognition of facial and micro-expressions for the diagnosis of mental and neurological disorders: a systematic review",
+      "affiliations": "Department of Psychology and Counseling, ARYAN Institute of Science and Technology, Babol, Iran",
+      "address": "Department of Psychology and Counseling, ARYAN Institute of Science and Technology, Babol, Iran. saraghaffar1990@gmail.com",
+      "deduced_countries": [
+        "Iran"
+      ]
+    },
+    {
+      "index": 25852,
+      "title": "Artificial intelligence for acute appendicitis diagnosis: A systematic review of current evidence, challenges, and future directions",
+      "affiliations": "Department of General Surgery, Medicana International Hospital, Istanbul, Turkey.",
+      "address": "Department of General Surgery, Medicana International Hospital, Istanbul, Turkey",
+      "deduced_countries": [
+        "Turkey"
+      ]
+    },
+    {
+      "index": 26053,
+      "title": "Ethics in the Age of Artificial Intelligence",
+      "affiliations": "R&D and Innovation Department, KFT Bilişim Sistemleri A.Ş., Istanbul, Turkey; R&D and Innovation Department, KFT Bilişim Sistemleri A.Ş., Istanbul, Turkey; R&D and Innovation Department, KFT Bilişim Sistemleri A.Ş., Istanbul, Turkey",
+      "address": "KFT Bilişim Sistemleri A.Ş.,R&D and Innovation Department,Istanbul,Turkey",
+      "deduced_countries": [
+        "Turkey"
+      ]
+    },
+    {
+      "index": 26072,
+      "title": "Integration of artificial intelligence and traditional methods for ergonomic risk assessment",
+      "affiliations": "Anglo Latin Culture Research Center, 369 Florida, EE. UU; Carlisle Construction Materials, Carlisle, EE. UU",
+      "address": "Anglo Latin Culture Research Center, 369 Florida, EE. UU; Carlisle Construction Materials, Carlisle, EE. UU",
+      "deduced_countries": [
+        "United States"
+      ]
+    },
+    {
+      "index": 26217,
+      "title": "La securitización de la inteligencia artificial: un análisis de sus impulsores y sus consecuencias",
+      "affiliations": "Observatorio de Riesgos Catastróficos Globales, Baltimore, Estados Unidos",
+      "address": "Observatorio de Riesgos Catastróficos Globales, Baltimore, Estados Unidos",
+      "deduced_countries": [
+        "United States"
+      ]
+    },
+    {
+      "index": 26341,
+      "title": "Artificial Intelligence in Higher Education: Opportunities, Challenges, and Ethical Considerations",
+      "affiliations": "Department of Multimedia, University North Varazdin, Croatia; Department of Multimedia, University North Varazdin, Croatia; Department of Multimedia, University North Varazdin, Croatia",
+      "address": "University North Varazdin,Department of Multimedia,Croatia",
+      "deduced_countries": [
+        "Croatia"
+      ]
+    },
+    {
+      "index": 26365,
+      "title": "Personalización del aprendizaje en la transformación digital de la educación superior",
+      "affiliations": "Instituto Federal de Educação",
+      "address": "Instituto Federal de Educação",
+      "deduced_countries": [
+        "Brazil"
+      ]
+    },
+    {
+      "index": 29694,
+      "title": "Inteligencia artificial en ensayos clínicos: ¿estamos preparados para sus implicancias éticas y regulatorias?",
+      "affiliations": "Hospital Regional de Lambayeque, Chiclayo, Perú",
+      "address": "Hospital Regional de Lambayeque, Chiclayo, Perú",
+      "deduced_countries": [
+        "Peru"
+      ]
+    },
+    {
+      "index": 29739,
+      "title": "Medicina familiar e Inteligência Artificial: um toque humano",
+      "affiliations": "Sincan Education and Research Hospital, Home Health Service. Istanbul, Turkey",
+      "address": "Sincan Education and Research Hospital, Home Health Service. Istanbul, Turkey",
+      "deduced_countries": [
+        "Turkey"
+      ]
+    },
+    {
+      "index": 30454,
+      "title": "¿Humanizar o no humanizar? he ahí el dilema: Implicancias socio-jurídicas de los robots sociales destinados a la asistencia de pacientes",
+      "affiliations": "Investigador independiente, Lima, Perú",
+      "address": "Investigador independiente, Lima, Perú",
+      "deduced_countries": [
+        "Peru"
+      ]
+    },
+    {
+      "index": 30534,
+      "title": "La objeción de conciencia en el diseño de inteligencia artificial: cuando el derecho interpela al algoritmo",
+      "affiliations": "Investigador Independiente. Lima, Perú",
+      "address": "Investigador Independiente. Lima, Perú",
+      "deduced_countries": [
+        "Peru"
+      ]
+    },
+    {
+      "index": 30835,
+      "title": "Ethical engagement with artificial intelligence in faculty research education: evaluation of the New Knowledge Help (NKH) approach",
+      "affiliations": "DecodingEdu, Gojra, Pakistan; Medical Education, ABWA Medical College, Faisalabad, Pakistan; Government City Hospital, Toba Tek Singh, Pakistan",
+      "address": "DecodingEdu, Gojra, Pakistan. noorikiran@yahoo.com; Government City Hospital, Toba Tek Singh, Pakistan; Medical Education, ABWA Medical College, Faisalabad, Pakistan. noorikiran@yahoo.com",
+      "deduced_countries": [
+        "Pakistan"
+      ]
+    },
+    {
+      "index": 30962,
+      "title": "Artificial intelligence versus classical scoring systems: a comparative analysis of stone-free prediction after percutaneous nephrolithotomy",
+      "affiliations": "Kayseri Faculty of Medicine, Department of Urology, Health Sciences University, Kayseri, Turkey; Department of Urology, Kayseri City Hospital, Kayseri, Turkey",
+      "address": "Department of Urology, Kayseri City Hospital, Kayseri, Türkiye; Kayseri Faculty of Medicine, Department of Urology, Health Sciences University, Kayseri, Türkiye; Kayseri Faculty of Medicine, Department of Urology, Health Sciences University, Kayseri, Türkiye. burak.elmaagac@sbu.edu.tr",
+      "deduced_countries": [
+        "Turkey"
+      ]
+    },
+    {
+      "index": 31042,
+      "title": "Detection and prognostic stratification of left ventricular systolic dysfunction in left bundle branch block using an artificial intelligence–enabled electrocardiography",
+      "affiliations": "Division of Cardiology, Department of Internal Medicine, Incheon Sejong Hospital, Cardiovascular Center, Incheon, South Korea; Digital Healthcare Institute, Sejong Medical Research Institute, Bucheon, South Korea; Medical AI Co Ltd, Seoul, South Korea",
+      "address": "Digital Healthcare Institute, Sejong Medical Research Institute, Bucheon, Republic of Korea; Digital Healthcare Institute, Sejong Medical Research Institute, Bucheon, Republic of Korea. cardiolee@gmail.com; Division of Cardiology, Department of Internal Medicine, Incheon Sejong Hospital, Cardiovascular Center, Incheon, Republic of Korea; Division of Cardiology, Department of Internal Medicine, Incheon Sejong Hospital, Cardiovascular Center, Incheon, Republic of Korea. learnbyliving9@gmail.com; Medical AI Co Ltd, Seoul, Republic of Korea; Medical AI Co Ltd, Seoul, Republic of Korea. cardiolee@gmail.com",
+      "deduced_countries": [
+        "South Korea"
+      ]
+    },
+    {
+      "index": 31284,
+      "title": "Analysis of Factors Affecting Academic Success with Machine Learning: Data-Driven Inferences in Education",
+      "affiliations": "Samsun Science and Art Center, Turkey",
+      "address": "Samsun Science and Art Center , Turkey ,",
+      "deduced_countries": [
+        "Turkey"
+      ]
+    },
+    {
+      "index": 31300,
+      "title": "La inteligencia artificial y la transformación de las expresiones artísticas",
+      "affiliations": "Instituto Superior Tecnológico para el Desarrollo (ISPADE) (Quito, Ecuador)",
+      "address": "Instituto Superior Tecnológico para el Desarrollo (ISPADE) (Quito, Ecuador)",
+      "deduced_countries": [
+        "Ecuador"
+      ]
+    },
+    {
+      "index": 31639,
+      "title": "Caso 700 IA: Entre la protección de datos personales y el uso de la inteligencia artificial",
+      "affiliations": "Investigador independiente (Quito, Ecuador)",
+      "address": "Investigador independiente (Quito, Ecuador)",
+      "deduced_countries": [
+        "Ecuador"
+      ]
+    },
+    {
+      "index": 32005,
+      "title": "Intelligent Systems in Cognitive-Adaptive Learning: An Algorithm",
+      "affiliations": "Riga Nordic University, Riga, Latvia; Scientific Institute for Natural Neurostimulation, Riga, Latvia",
+      "address": "Riga Nordic University, Riga, Latvia; Scientific Institute for Natural Neurostimulation, Riga, Latvia",
+      "deduced_countries": [
+        "Latvia"
+      ]
+    },
+    {
+      "index": 32075,
+      "title": "From Cyber Diplomacy to Ethical AI Governance: Toward a Framework for Responsible Digital Cooperation",
+      "affiliations": "Condip Strategy Advisors, Modiin, Israel",
+      "address": "Condip Strategy Advisors, Modiin, Israel",
+      "deduced_countries": [
+        "Israel"
+      ]
+    },
+    {
+      "index": 32088,
+      "title": "Quality Verification for AI Agents’ Outputs in Automotive Software Development: A Framework for Reliable Automotive SW AI-Agents",
+      "affiliations": "Valeo, Cairo, Egypt; Capital University, Cairo, Egypt",
+      "address": "Capital University, Cairo, Egypt; Valeo, Cairo, Egypt",
+      "deduced_countries": [
+        "Egypt"
+      ]
+    },
+    {
+      "index": 32187,
+      "title": "Comparative Analysis of Classical and Large-Scale Multilingual Speech Synthesis Models for Saudi Arabic Dialect",
+      "affiliations": "Intella, Cairo, Egypt",
+      "address": "Intella, Cairo, Egypt",
+      "deduced_countries": [
+        "Egypt"
+      ]
+    },
+    {
+      "index": 32305,
+      "title": "Evaluating Free AI Grading Tools: A Multicriteria Decision Approach to Selection",
+      "affiliations": "Mathematics and Computer Science Department, Elizade University, Ilara-Mokin, Nigeria; IMIA Laboratory, T-IDMS, Department of Computer Science, Faculty of Sciences and Techniques Errachidia, Moulay Ismail University of Meknes, Meknes, Morocco; Department of Electrical and Electronics Engineering, Faculty of Engineering, University of Lagos, Akoka, Lagos, 100213, Nigeria",
+      "address": "A.L. Imoize; Department of Electrical and Electronics Engineering, Faculty of Engineering, University of Lagos, Lagos, Akoka, 100213, Nigeria; email: aimoize@unilag.edu.ng",
+      "deduced_countries": [
+        "Nigeria",
+        "Morocco"
+      ]
+    },
+    {
+      "index": 32309,
+      "title": "Next-Generation Smart Health: Harnessing the Power of LLMs and RAGs for Enhanced Healthcare",
+      "affiliations": "Faculty of Science Aïn Chock Casablanca, Research laboratory of Data Engineering and Intelligent Systems Laboratory (LIDSI), Casablanca, Morocco",
+      "address": "Faculty of Science Aïn Chock Casablanca, Research laboratory of Data Engineering and Intelligent Systems Laboratory (LIDSI), Casablanca, Morocco",
+      "deduced_countries": [
+        "Morocco"
+      ]
+    },
+    {
+      "index": 32364,
+      "title": "Formation Over Retrieval: The Living Reference as a Condition of Persistent Presence in Human–AI Systems",
+      "affiliations": "BSCT Technologies Sdn Bhd, Kuala Lumpur, Malaysia",
+      "address": "BSCT Technologies Sdn Bhd, Kuala Lumpur, Malaysia",
+      "deduced_countries": [
+        "Malaysia"
+      ]
+    },
+    {
+      "index": 32429,
+      "title": "Leveraging Artificial Intelligence and Knowledge Management for Digital Transformation: A Case Study of the ISET of Sfax",
+      "affiliations": "Higher Institute of Technological Studies of Sfax, Sfax, Tunisia; ReDCAD laboratory, 1173, 3038, Sfax, Tunisia",
+      "address": "Higher Institute of Technological Studies of Sfax, Sfax, Tunisia",
+      "deduced_countries": [
+        "Tunisia"
+      ]
+    },
+    {
+      "index": 32455,
+      "title": "Interactive NFC System: Multisensory Platform for Early Learning Based on VEX 123",
+      "affiliations": "Instituto Tecnológico Superior Vida Nueva, Quito, Ecuador",
+      "address": "Instituto Tecnológico Superior Vida Nueva, Quito, Ecuador",
+      "deduced_countries": [
+        "Ecuador"
+      ]
+    },
+    {
+      "index": 32667,
+      "title": "Automotive Systems Layered AI Assurance",
+      "affiliations": "Brightskies Technology, Cairo, Egypt; Smart Eye AB, Cairo, Egypt",
+      "address": "Brightskies Technology, Cairo, Egypt; Smart Eye AB, Cairo, Egypt",
+      "deduced_countries": [
+        "Egypt"
+      ]
+    },
+    {
+      "index": 32690,
+      "title": "Computational Thinking with LLMs and Students: Evidence from the Bebras Challenge in Uruguay",
+      "affiliations": "Ceibal, Montevideo, Uruguay",
+      "address": "Ceibal, Montevideo, Uruguay",
+      "deduced_countries": [
+        "Uruguay"
+      ]
+    },
+    {
+      "index": 32702,
+      "title": "User emotional mechanisms and consumption conversion in AI-generated trend toy blind boxes",
+      "affiliations": "Department of System Design, Russian State University A.H. Kosygin (Technology. Design. Art), Moscow, 115035, Russian Federation; Department of Sociology and Advertising Communications, Russian State University A.H. Kosygin (Technology. Design. Art), Moscow, 119071, Russian Federation; Department of Graphic Design and Visual Communications, Russian State University A.H. Kosygin (Technology. Design. Art), Moscow, 119071, Russian Federation",
+      "address": "Department of Graphic Design and Visual Communications, Russian State University A.H. Kosygin (Technology. Design. Art), Moscow, 119071, Russia; Department of Sociology and Advertising Communications, Russian State University A.H. Kosygin (Technology. Design. Art), Moscow, 119071, Russia; Department of System Design, Russian State University A.H. Kosygin (Technology. Design. Art), Moscow, 115035, Russia; Department of System Design, Russian State University A.H. Kosygin (Technology. Design. Art), Moscow, 115035, Russia. kazakova-nu@rguk.ru",
+      "deduced_countries": [
+        "Russia"
+      ]
+    }
+  ]
+}

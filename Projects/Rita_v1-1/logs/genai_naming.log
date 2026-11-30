@@ -1,0 +1,12 @@
+2026-11-15 22:39:39,081 - [INFO] - --- New Batch Request ---
+2026-11-15 22:39:39,082 - [INFO] - Provider: Gemini (temperature=0.0)
+2026-11-15 22:39:39,083 - [INFO] - Topics to name: 7
+2026-11-15 22:41:13,342 - [WARNING] - Batch Gemini model 'gemini-3.8-flash' failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=45)
+2026-11-15 22:41:16,135 - [INFO] - Batch chunk generation success (1 minute 37 seconds).
+2026-11-15 23:11:14,848 - [INFO] - --- New Batch Request ---
+2026-11-15 23:11:14,851 - [INFO] - Provider: Gemini (temperature=0.0)
+2026-11-15 23:11:14,852 - [INFO] - Topics to name: 39
+2026-11-15 23:12:00,719 - [WARNING] - Batch Gemini model 'gemini-3.8-flash' failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=45.0)
+2026-11-15 23:12:05,618 - [INFO] - Batch chunk generation success (50.76 seconds).
+2026-11-15 23:12:50,636 - [WARNING] - Batch Gemini model 'gemini-3.8-flash' failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=45.0)
+2026-11-15 23:12:54,132 - [INFO] - Batch chunk generation success (48.51 seconds).

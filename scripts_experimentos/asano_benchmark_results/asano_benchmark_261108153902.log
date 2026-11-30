@@ -1,0 +1,73 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — BASELINE PRECURSOR BENCHMARK (ASANO ET AL., 2026)
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : BENCHMARK-ASANO-BASELINE
+  Active Project        : Precursor_Comparison (Asano et al., 2026 / UFRGS)
+  Timestamp (ISO-8601)  : 2026-11-08 15:39:05
+  Wall-Clock Latency    : 2.96 s (0.00 h)
+  Corpus Transformation : 20 evaluated records across 4 batches
+  Global Focus Mode     : Inactive (Sequential Baseline Run)
+  Git Commit Hash       : Unversioned/Clean
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB
+  Total HTTP API Calls  : 140 synchronous requests to Crossref
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  API Endpoint Backbone         : https://api.crossref.org/works/{search_term}
+  Execution Concurrency         : Synchronous Sequential (Worker Threads = 1)
+  HTTP Request Timeout          : 10.0 seconds (requests.get hardcoded timeout)
+  HTTP Retry & Backoff Engine   : None (Immediate exception on network drop)
+  Batch Partitioning Strategy   : 4 Discrete Sequential Chunks
+  Reference Sub-Query Bottleneck: Synchronous individual title lookup per cited DOI (N+1 HTTP calls)
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  3.1. Batch-Level Progression & Latency Scaling Summary:
+  Batch    |  Records |   Duration (s) |   Throughput (rec/s) |   Throughput (rec/h) |   HTTP Calls
+  ------------------------------------------------------------------------------------------
+  Batch 01 |        5 |           0.75 |                6.711 |              24159.4 |           35
+  Batch 02 |        5 |           0.74 |                6.777 |              24396.0 |           35
+  Batch 03 |        5 |           0.74 |                6.782 |              24414.8 |           35
+  Batch 04 |        5 |           0.74 |                6.759 |              24332.7 |           35
+
+  3.2. Granular Column-Level Split Timing & Fill Rate Across Batches:
+  Column Name          | Crossref Field         |  Initial Missing |   Filled |  Fill Rate (%) |   Duration (s) |   HTTP Calls
+  -------------------------------------------------------------------------------------------------------------------
+  Author               | author                 |               20 |        0 |           0.0% |           0.42 |           20
+  Title                | title                  |                0 |        0 |           0.0% |           0.01 |            0
+  Abstract             | abstract               |               20 |        0 |           0.0% |           0.42 |           20
+  Language             | language               |               20 |        0 |           0.0% |           0.42 |           20
+  Article References   | reference              |               20 |        0 |           0.0% |           0.42 |           20
+  Times Cited          | is-referenced-by-count |               20 |       20 |         100.0% |           0.43 |           20
+  Publication Year     | created                |               20 |       20 |         100.0% |           0.42 |           20
+  DOI                  | DOI                    |                0 |        0 |           0.0% |           0.01 |            0
+  Publisher            | publisher              |               20 |        0 |           0.0% |           0.42 |           20
+
+  3.3. HTTP Request Latency Distribution (ms):
+    - Mean Request Latency       : 20.26 ms
+    - Median Request Latency (p50): 20.21 ms
+    - 95th Percentile (p95)      : 20.54 ms
+    - Min / Max Latency          : 20.05 ms / 20.64 ms
+    - HTTP 200 OK Status Rate    : 100.0%
+    - HTTP Errors / Timeouts     : 0 calls
+----------------------------------------------------------------------------------------
+[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]
+  Sample of Top 15 Slowest Synchronous Crossref Calls:
+  [01]    20.6 ms | Status: 200 | Batch 1 | Col: Language           | URL: https://api.crossref.org/works/10.1000/4
+  [02]    20.6 ms | Status: 200 | Batch 2 | Col: Author             | URL: https://api.crossref.org/works/10.1000/9
+  [03]    20.6 ms | Status: 200 | Batch 2 | Col: Author             | URL: https://api.crossref.org/works/10.1000/5
+  [04]    20.6 ms | Status: 200 | Batch 3 | Col: Abstract           | URL: https://api.crossref.org/works/10.1000/14
+  [05]    20.6 ms | Status: 200 | Batch 1 | Col: Author             | URL: https://api.crossref.org/works/10.1000/4
+  [06]    20.6 ms | Status: 200 | Batch 4 | Col: Times Cited        | URL: https://api.crossref.org/works/10.1000/19
+  [07]    20.6 ms | Status: 200 | Batch 2 | Col: Publication Year   | URL: https://api.crossref.org/works/10.1000/6
+  [08]    20.5 ms | Status: 200 | Batch 1 | Col: Article References | URL: https://api.crossref.org/works/10.1000/2
+  [09]    20.5 ms | Status: 200 | Batch 4 | Col: Abstract           | URL: https://api.crossref.org/works/10.1000/18
+  [10]    20.5 ms | Status: 200 | Batch 4 | Col: Language           | URL: https://api.crossref.org/works/10.1000/19
+  [11]    20.5 ms | Status: 200 | Batch 1 | Col: Abstract           | URL: https://api.crossref.org/works/10.1000/4
+  [12]    20.5 ms | Status: 200 | Batch 1 | Col: Author             | URL: https://api.crossref.org/works/10.1000/0
+  [13]    20.5 ms | Status: 200 | Batch 3 | Col: Abstract           | URL: https://api.crossref.org/works/10.1000/11
+  [14]    20.5 ms | Status: 200 | Batch 2 | Col: Article References | URL: https://api.crossref.org/works/10.1000/8
+  [15]    20.5 ms | Status: 200 | Batch 3 | Col: Publisher          | URL: https://api.crossref.org/works/10.1000/12
+========================================================================================
+END OF AUDIT LOG [BENCHMARK-ASANO-BASELINE] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

@@ -1,0 +1,4 @@
+batch_id,batch_size,run_id,duration_sec,throughput_rec_sec,throughput_rec_hour,http_calls
+1,100,1,334.719,0.299,1075.5,418
+1,100,2,334.677,0.299,1075.7,418
+1,100,3,336.168,0.297,1070.9,418

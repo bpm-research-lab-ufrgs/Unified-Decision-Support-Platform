@@ -1,0 +1,71 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — PRECURSOR REPLICATION & MULTI-RUN BENCHMARK (ASANO ET AL., 2026)
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : BENCHMARK-ASANO-MULTIRUN
+  Active Project        : Precursor_Baseline (Asano et al., 2026 / PubMed BPM Corpus)
+  Timestamp (ISO-8601)  : 2026-11-08 21:12:09
+  Wall-Clock Latency    : 7708.50 s (128.48 min / 2.14 h)
+  Corpus Transformation : 3 completed run(s) across 1 disjoint batch tiers
+  Global Focus Mode     : Inactive (Disjoint Partitioning Strategy)
+  Git Commit Hash       : Unversioned/Clean
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB
+  Total HTTP API Calls  : 7,851 requests recorded by telemetry interceptor
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  Corpus Query Keyword          : 'Business Process Management' (PubMed N = 10,000)
+  Disjoint Batch Sizes          : 100, 250, 500, 1000, 5000 (Non-overlapping row slices)
+  Replication Count (Runs)      : 3 test runs per batch tier
+  API Endpoint Backbone         : https://api.crossref.org/works/{search_term}
+  Execution Concurrency         : Synchronous Sequential (Worker Threads = 1)
+  HTTP Request Timeout          : 10.0 seconds
+  Cache Isolation Mechanism     : Zero overlap between batches; fresh memory reload per run
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  3.1. Multi-Run Scalability & Throughput Across Disjoint Batches (Mean ± Std):
+  Batch    |  Records |  Runs |  Run 1 (s) |  Run 2 (s) |  Run 3 (s) | Mean Dur (s) |  Std (s) |  CV (%) | Throughput (rec/h)
+  -----------------------------------------------------------------------------------------------------------------------
+  Batch 03 |      500 |     3 |    2250.06 |    2378.58 |    3079.65 |      2569.43 |   446.51 |   17.4% |              713.8
+
+  3.2. Column Split Timing Aggregated Across Replicate Runs:
+  Batch    | Column Name          | Crossref Field       | Mean Initial Missing |  Mean Filled | Mean Dur (s) |  Std Dur (s) |   HTTP Calls
+  -----------------------------------------------------------------------------------------------------------------------------
+  Batch 03 | Author               | author               |                  8.0 |          1.0 |         0.89 |         0.03 |            1
+  Batch 03 | Title                | title                |                  0.0 |          0.0 |         0.04 |         0.02 |            0
+  Batch 03 | Abstract             | abstract             |                500.0 |         73.0 |       191.00 |        10.12 |          217
+  Batch 03 | Language             | language             |                500.0 |        203.0 |       207.97 |        32.73 |          217
+  Batch 03 | Article References   | reference            |                500.0 |         64.0 |      1337.83 |       106.28 |         1465
+  Batch 03 | Times Cited          | is-referenced-by-count |                500.0 |        216.0 |       233.31 |        57.03 |          217
+  Batch 03 | Publication Year     | created              |                  0.0 |          0.0 |         0.07 |         0.05 |            0
+  Batch 03 | DOI                  | DOI                  |                283.0 |          0.0 |       322.28 |       113.87 |          283
+  Batch 03 | Publisher            | publisher            |                500.0 |        216.0 |       276.01 |       134.72 |          217
+
+  3.3. HTTP Telemetry & Latency Distribution Across Replicates (ms):
+    - Mean HTTP Latency          : 977.44 ms
+    - Median HTTP Latency (p50)  : 882.36 ms
+    - 95th Percentile (p95)      : 1408.22 ms
+    - Min / Max HTTP Latency     : 783.15 ms / 5331.02 ms
+    - Successful 200 OK Rate     : 88.5%
+    - Errors / Rate Limits (429) : 906 requests
+----------------------------------------------------------------------------------------
+[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]
+  Top 15 Slowest Synchronous Network Calls:
+  [01]  5331.0 ms | Status: 200 | Batch 3 | Run 3 | Col: Publisher          | URL: https://api.crossref.org/works/10.1016/j.profnurs.2014.09.004
+  [02]  4608.5 ms | Status: 200 | Batch 3 | Run 3 | Col: Publisher          | URL: https://api.crossref.org/works/10.1186/s12889-017-4489-z
+  [03]  4411.3 ms | Status: 200 | Batch 3 | Run 3 | Col: Publisher          | URL: https://api.crossref.org/works/10.1186/s12889-021-11045-8
+  [04]  4178.5 ms | Status: 404 | Batch 3 | Run 3 | Col: DOI                | URL: https://api.crossref.org/works/One for you and two for me: revenue sharing arrangements in charitable healthcare organiz
+  [05]  3943.8 ms | Status: 404 | Batch 3 | Run 3 | Col: DOI                | URL: https://api.crossref.org/works/I-Power: a continuous improvement process that will blow your mind!
+  [06]  3784.6 ms | Status: 200 | Batch 3 | Run 3 | Col: Article References | URL: https://api.crossref.org/works/10.1093/ajhp/61.14.1430
+  [07]  3778.3 ms | Status: 200 | Batch 3 | Run 3 | Col: Publisher          | URL: https://api.crossref.org/works/10.3851/IMP2903
+  [08]  3706.1 ms | Status: 200 | Batch 3 | Run 3 | Col: Publisher          | URL: https://api.crossref.org/works/10.1093/heapol/czz110
+  [09]  3523.1 ms | Status: 404 | Batch 3 | Run 3 | Col: DOI                | URL: https://api.crossref.org/works/Hospital marketing orientation and managed care processes: are they coordinated?
+  [10]  3521.2 ms | Status: 200 | Batch 3 | Run 3 | Col: Publisher          | URL: https://api.crossref.org/works/10.20506/rst.30.1.2024
+  [11]  3491.1 ms | Status: 200 | Batch 3 | Run 3 | Col: Publisher          | URL: https://api.crossref.org/works/10.1186/s12992-020-00638-4
+  [12]  3398.2 ms | Status: 200 | Batch 3 | Run 3 | Col: Publisher          | URL: https://api.crossref.org/works/10.1300/J043v04n01_12
+  [13]  3385.4 ms | Status: 404 | Batch 3 | Run 3 | Col: DOI                | URL: https://api.crossref.org/works/Making things work (successfully) in hospital-based dialysis
+  [14]  3359.3 ms | Status: 200 | Batch 3 | Run 3 | Col: Publisher          | URL: https://api.crossref.org/works/10.1108/09526860810868210
+  [15]  3351.5 ms | Status: 200 | Batch 3 | Run 3 | Col: Publisher          | URL: https://api.crossref.org/works/10.1080/07359683.2015.1033937
+========================================================================================
+END OF AUDIT LOG [BENCHMARK-ASANO-MULTIRUN] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

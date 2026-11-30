@@ -1,0 +1,83 @@
+2026-11-15 11:49:46,757 - [WARNING] - Translation Gemini model 'gemini-2.0-flash' failed: 503 Service Unavailable
+2026-11-15 11:49:48,266 - [WARNING] - Translation Gemini model 'gemini-2.0-flash' failed: Gemini returned no candidates (SAFETY/block_reason=SAFETY).
+2026-11-15 11:49:48,266 - [WARNING] - Gemini blocked batch of 2 items (Gemini returned no candidates (SAFETY/block_reason=SAFETY).); bisecting.
+2026-11-15 11:49:48,266 - [INFO] - Batch translation (Gemini) succeeded for 1/1 items (0 seconds).
+2026-11-15 11:49:48,266 - [WARNING] - Translation Gemini model 'gemini-2.0-flash' failed: Gemini returned no candidates (SAFETY/block_reason=SAFETY).
+2026-11-15 11:49:48,275 - [WARNING] - Skipping single safety-blocked document without halting corpus: Gemini returned no candidates (SAFETY/block_reason=SAFETY).
+2026-11-15 11:55:55,615 - [WARNING] - Translation Gemini model 'gemini-2.0-flash' failed: 503 Service Unavailable
+2026-11-15 11:55:57,117 - [WARNING] - Translation Gemini model 'gemini-2.0-flash' failed: Gemini returned no candidates (SAFETY/block_reason=SAFETY).
+2026-11-15 11:55:57,117 - [WARNING] - Gemini blocked batch of 2 items (Gemini returned no candidates (SAFETY/block_reason=SAFETY).); bisecting.
+2026-11-15 11:55:57,117 - [INFO] - Batch translation (Gemini) succeeded for 1/1 items (0 seconds).
+2026-11-15 11:55:57,117 - [WARNING] - Translation Gemini model 'gemini-2.0-flash' failed: Gemini returned no candidates (SAFETY/block_reason=SAFETY).
+2026-11-15 11:55:57,117 - [WARNING] - Skipping single safety-blocked document without halting corpus: Gemini returned no candidates (SAFETY/block_reason=SAFETY).
+2026-11-15 11:56:51,898 - [WARNING] - Translation Gemini model 'gemini-2.0-flash' failed: 503 Service Unavailable
+2026-11-15 11:56:53,400 - [WARNING] - Translation Gemini model 'gemini-2.0-flash' failed: Gemini returned no candidates (SAFETY/block_reason=SAFETY).
+2026-11-15 11:56:53,400 - [WARNING] - Gemini blocked batch of 2 items (Gemini returned no candidates (SAFETY/block_reason=SAFETY).); bisecting.
+2026-11-15 11:56:53,400 - [INFO] - Batch translation (Gemini) succeeded for 1/1 items (0 seconds).
+2026-11-15 11:56:53,401 - [WARNING] - Translation Gemini model 'gemini-2.0-flash' failed: Gemini returned no candidates (SAFETY/block_reason=SAFETY).
+2026-11-15 11:56:53,401 - [WARNING] - Skipping single safety-blocked document without halting corpus: Gemini returned no candidates (SAFETY/block_reason=SAFETY).
+2026-11-15 12:21:10,667 - [WARNING] - Translation Gemini model 'gemini-2.0-flash' failed: 503 Service Unavailable
+2026-11-15 12:21:12,168 - [WARNING] - Translation Gemini model 'gemini-2.0-flash' failed: Gemini returned no candidates (SAFETY/block_reason=SAFETY).
+2026-11-15 12:21:12,168 - [WARNING] - Gemini blocked batch of 2 items (Gemini returned no candidates (SAFETY/block_reason=SAFETY).); bisecting.
+2026-11-15 12:21:12,169 - [INFO] - Batch translation (Gemini) succeeded for 1/1 items (0 seconds).
+2026-11-15 12:21:12,169 - [WARNING] - Translation Gemini model 'gemini-2.0-flash' failed: Gemini returned no candidates (SAFETY/block_reason=SAFETY).
+2026-11-15 12:21:12,169 - [WARNING] - Skipping single safety-blocked document without halting corpus: Gemini returned no candidates (SAFETY/block_reason=SAFETY).
+2026-11-15 18:45:37,189 - [WARNING] - Translation Gemini model 'gemini-2.0-flash' failed: 503 Service Unavailable
+2026-11-15 18:45:38,691 - [WARNING] - Translation Gemini model 'gemini-2.0-flash' failed: Gemini returned no candidates (SAFETY/block_reason=SAFETY).
+2026-11-15 18:45:38,691 - [WARNING] - Gemini blocked batch of 2 items (Gemini returned no candidates (SAFETY/block_reason=SAFETY).); bisecting.
+2026-11-15 18:45:38,691 - [INFO] - Batch translation (Gemini) succeeded for 1/1 items (0 seconds).
+2026-11-15 18:45:38,691 - [WARNING] - Translation Gemini model 'gemini-2.0-flash' failed: Gemini returned no candidates (SAFETY/block_reason=SAFETY).
+2026-11-15 18:45:38,692 - [WARNING] - Skipping single safety-blocked document without halting corpus: Gemini returned no candidates (SAFETY/block_reason=SAFETY).
+2026-11-15 19:06:17,659 - [WARNING] - Translation Gemini model 'gemini-2.0-flash' failed: 503 Service Unavailable
+2026-11-15 19:06:19,160 - [WARNING] - Translation Gemini model 'gemini-2.0-flash' failed: Gemini returned no candidates (SAFETY/block_reason=SAFETY).
+2026-11-15 19:06:19,160 - [WARNING] - Gemini blocked batch of 2 items (Gemini returned no candidates (SAFETY/block_reason=SAFETY).); bisecting.
+2026-11-15 19:06:19,160 - [INFO] - Batch translation (Gemini) succeeded for 1/1 items (0 seconds).
+2026-11-15 19:06:19,160 - [WARNING] - Translation Gemini model 'gemini-2.0-flash' failed: Gemini returned no candidates (SAFETY/block_reason=SAFETY).
+2026-11-15 19:06:19,160 - [WARNING] - Skipping single safety-blocked document without halting corpus: Gemini returned no candidates (SAFETY/block_reason=SAFETY).
+2026-11-15 20:02:59,468 - [INFO] - --- New Single Topic Naming Request ---
+2026-11-15 20:02:59,469 - [INFO] - Provider: OpenAI (temperature=0.0)
+2026-11-15 20:02:59,470 - [INFO] - Success (0 seconds). Raw LLM Response: {"name": "Test Topic", "description": "Desc."}
+2026-11-15 20:02:59,470 - [INFO] - --- New Batch Request ---
+2026-11-15 20:02:59,470 - [INFO] - Provider: OpenAI (temperature=0.0)
+2026-11-15 20:02:59,471 - [INFO] - Topics to name: 1
+2026-11-15 20:02:59,471 - [INFO] - Batch chunk generation success (0 seconds).
+2026-11-15 20:03:25,230 - [INFO] - --- New Single Topic Naming Request ---
+2026-11-15 20:03:25,230 - [INFO] - Provider: OpenAI (temperature=0.0)
+2026-11-15 20:03:25,231 - [INFO] - Success (0 seconds). Raw LLM Response: {"name": "Test Topic", "description": "Desc."}
+2026-11-15 20:03:25,231 - [INFO] - --- New Batch Request ---
+2026-11-15 20:03:25,231 - [INFO] - Provider: OpenAI (temperature=0.0)
+2026-11-15 20:03:25,231 - [INFO] - Topics to name: 1
+2026-11-15 20:03:25,231 - [INFO] - Batch chunk generation success (0 seconds).
+2026-11-15 20:03:50,189 - [INFO] - --- New Single Topic Naming Request ---
+2026-11-15 20:03:50,189 - [INFO] - Provider: OpenAI (temperature=0.0)
+2026-11-15 20:03:50,189 - [INFO] - Success (0 seconds). Raw LLM Response: {"name": "Test Topic", "description": "Desc."}
+2026-11-15 20:03:50,190 - [INFO] - --- New Batch Request ---
+2026-11-15 20:03:50,190 - [INFO] - Provider: OpenAI (temperature=0.0)
+2026-11-15 20:03:50,190 - [INFO] - Topics to name: 1
+2026-11-15 20:03:50,190 - [INFO] - Batch chunk generation success (0 seconds).
+2026-11-15 20:03:50,190 - [INFO] - Batch translation (Groq (LLaMA 3)) succeeded for 1/1 items (0 seconds).
+2026-11-15 20:04:14,659 - [INFO] - --- New Single Topic Naming Request ---
+2026-11-15 20:04:14,660 - [INFO] - Provider: OpenAI (temperature=0.0)
+2026-11-15 20:04:14,661 - [INFO] - Success (0 seconds). Raw LLM Response: {"name": "Test Topic", "description": "Desc."}
+2026-11-15 20:04:14,661 - [INFO] - --- New Batch Request ---
+2026-11-15 20:04:14,661 - [INFO] - Provider: OpenAI (temperature=0.0)
+2026-11-15 20:04:14,661 - [INFO] - Topics to name: 1
+2026-11-15 20:04:14,661 - [INFO] - Batch chunk generation success (0 seconds).
+2026-11-15 20:04:14,662 - [INFO] - Batch translation (Groq (LLaMA 3)) succeeded for 1/1 items (0 seconds).
+2026-11-15 20:04:14,662 - [INFO] - --- New Single Topic Naming Request ---
+2026-11-15 20:04:14,662 - [INFO] - Provider: Groq (LLaMA 3) (temperature=0.0)
+2026-11-15 20:04:14,662 - [WARNING] - Groq model 'llama-3.3-70b-versatile' failed: 429 rate limit
+2026-11-15 20:04:14,662 - [INFO] - Success (0 seconds). Raw LLM Response: {"name": "Groq Fallback", "description": "Desc."}
+2026-11-15 20:04:14,663 - [INFO] - --- New Single Topic Naming Request ---
+2026-11-15 20:04:14,663 - [INFO] - Provider: Anthropic (Claude) (temperature=0.0)
+2026-11-15 20:04:14,663 - [WARNING] - Anthropic model 'claude-haiku-5-5' failed: model unavailable
+2026-11-15 20:04:14,663 - [INFO] - Success (0 seconds). Raw LLM Response: {"name": "Claude Topic", "description": "Ok."}
+2026-11-15 20:14:53,283 - [INFO] - --- New Single Topic Naming Request ---
+2026-11-15 20:14:53,284 - [INFO] - Provider: Groq (LLaMA 3) (temperature=0.0)
+2026-11-15 20:14:53,284 - [INFO] - Success (0 seconds). Raw LLM Response: {"name": "OSS Label", "description": "Desc."}
+2026-11-15 20:14:53,285 - [INFO] - Batch translation (Groq (LLaMA 3)) succeeded for 1/1 items (0 seconds).
+2026-11-15 20:14:53,285 - [INFO] - --- New Single Topic Naming Request ---
+2026-11-15 20:14:53,285 - [INFO] - Provider: Groq (LLaMA 3) (temperature=0.0)
+2026-11-15 20:14:53,286 - [WARNING] - Could not query Groq models list dynamically: list failed
+2026-11-15 20:14:53,286 - [WARNING] - Groq model 'openai/gpt-oss-120b' failed: 429 rate limit
+2026-11-15 20:14:53,286 - [INFO] - Success (0 seconds). Raw LLM Response: {"name": "Fallback 20B", "description": "Desc."}

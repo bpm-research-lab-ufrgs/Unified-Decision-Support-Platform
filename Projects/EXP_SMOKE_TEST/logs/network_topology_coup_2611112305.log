@@ -1,0 +1,42 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — BIBLIOGRAPHIC COUPLING NETWORK
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : MOD-06B-BIB-COUPLING
+  Active Project        : EXP_SMOKE_TEST (Projects/EXP_SMOKE_TEST/)
+  Timestamp (ISO-8601)  : 2026-11-11 23:05:30
+  Corpus Transformation : 5 in -> 3 out (Delta: -2 records)
+  Global Focus Mode     : Inactive (Full Dataset)
+  Git Commit Hash       : f16fb36
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB total (1.4 GB avail)
+  Core Dependencies     : pandas==2.2.2, numpy==2.0.1, streamlit==1.64.0, scikit-learn==1.7.1, bertopic==0.17.4, sentence-transformers==5.7.0
+  Deterministic Model   : all-MiniLM-L6-v2 (384-dim dense semantic embeddings)
+  Graph Order & Size    : |V| = 3 nodes | |E| = 2 edges
+  Topological Density   : 0.66667 | Mean Degree: 1.33 | Connected Components: 1
+  Detected Communities  : 2 communities (via Louvain)
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  Network Modality                : Bibliographic Coupling Network (A A^T (Kessler, 1963))
+  Community Detection             : Louvain (Blondel et al., 2008 / Clauset et al., 2004 / Raghavan et al., 2007)
+  Active Sizing Centrality        : Degree
+  Mega-Reference Pruning Cap      : d_r <= 500 citations per shared reference (prevents O(N^2) hairballs)
+  PyVis Offline Bundle            : cdn_resources='in_line'
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  3.1. Community Partition Distribution:
+  Cluster ID   |  Nodes |V_c| |    Share (%)
+  ------------------------------------------
+  Cluster 0    |            2 |        66.7%
+  Cluster 1    |            1 |        33.3%
+----------------------------------------------------------------------------------------
+[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]
+  Top-20 Most Central Nodes Ranked by Degree (with all 5 Scientometric Centralities):
+  Rank | Cluster | Degree | Betweenness | Closeness | Eigenvector | PageRank | Reference / Paper Label
+  --------------------------------------------------------------------------------------------------------------------
+     1 | C-0     |      2 |      1.0000 |    1.0000 |      0.7000 |   0.5000 | Study B
+     2 | C-0     |      1 |      0.0000 |    0.6700 |      0.5000 |   0.2500 | Study A
+     3 | C-1     |      1 |      0.0000 |    0.6700 |      0.5000 |   0.2500 | Study C
+========================================================================================
+END OF AUDIT LOG [MOD-06B-BIB-COUPLING] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

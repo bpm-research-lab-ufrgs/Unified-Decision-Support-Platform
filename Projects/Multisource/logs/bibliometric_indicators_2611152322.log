@@ -1,0 +1,70 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — DESCRIPTIVE SCIENTOMETRIC PERFORMANCE & IMPACT LAWS
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : MOD-09-BIBLIOMETRIC-KPIS
+  Active Project        : Multisource (Projects/Multisource/)
+  Timestamp (ISO-8601)  : 2026-11-15 23:22:13
+  Corpus Transformation : 38,018 in -> 38,018 out (Delta: +0 records)
+  Global Focus Mode     : Inactive (Full Dataset)
+  No-Author Filter      : Active (Hidden: 18,041 no-author records)
+  Git Commit Hash       : f16fb36
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB total (1.1 GB avail)
+  Core Dependencies     : pandas==2.2.2, numpy==2.0.1, streamlit==1.64.0, scikit-learn==1.7.1, bertopic==0.17.4, sentence-transformers==5.7.0
+  Deterministic Model   : all-MiniLM-L6-v2 (384-dim dense semantic embeddings)
+  Publication Span      : 1537 - 2027
+  Unique Disambiguated Authors: 129,731 authors
+  Total Corpus Citations: 785,849 (Mean: 20.67, Median: 1.0, Max: 18,568)
+  Global Corpus Indices : h-index = 337 | g-index = 655
+  Gini Concentration Index: G_authors = 0.8975 | G_articles = 0.9002
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  Hirsch h-index Estimator        : h = max{i : c_(i) >= i} (Hirsch, 2005)
+  Egghe g-index Estimator         : g = max{i : sum_{k<=i} c_(k) >= i^2} (Egghe, 2006)
+  Lorenz-Gini Concentration       : G = (n + 1 - 2 * sum(cum_c) / tot_c) / n
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  3.1. Macroscopic Scientometric Impact Summary:
+    - Total Evaluated Publications (N)      :   38,018
+    - Unique Authors Identified             :  129,731
+    - Total Cumulative Citations            :  785,849
+    - Mean / Median Citations per Article   :    20.67 / 1.0
+    - Global Corpus h-index / g-index       : h = 337  / g = 655 
+    - Author Citation Gini Coefficient      :   0.8975
+    - Article Citation Gini Coefficient     :   0.9002
+
+  3.2. Top-10 Authors by Scientometric Impact (Sorted by Total Citations):
+  Rank | Author                           | Articles |  Citations |  Avg Cit | h-index | g-index
+  --------------------------------------------------------------------------------------------
+     1 | Ahmedin Jemal                    |        1 |     18,568 | 18568.00 |       1 |       1
+     2 | Hannah E. Fuchs                  |        1 |     18,568 | 18568.00 |       1 |       1
+     3 | Kimberly D. Miller               |        1 |     18,568 | 18568.00 |       1 |       1
+     4 | Rebecca L. Siegel                |        1 |     18,568 | 18568.00 |       1 |       1
+     5 | Demis Hassabis                   |        3 |     11,569 |  3856.33 |       3 |       3
+     6 | Mark E. J. Newman                |        1 |     10,917 | 10917.00 |       1 |       1
+     7 | Dharshan Kumaran                 |        2 |     10,557 |  5278.50 |       2 |       2
+     8 | Frank H. Clarke                  |        1 |     10,438 | 10438.00 |       1 |       1
+     9 | Andrei A. Rusu                   |        2 |      9,380 |  4690.00 |       2 |       2
+    10 | Raia T. Hadsell                  |        2 |      9,380 |  4690.00 |       2 |       2
+----------------------------------------------------------------------------------------
+[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]
+  Top-15 Most Cited Landmark Publications in Corpus:
+  [01] Citations: 18,568 | Year: 2022   | DOI: 10.3322/caac.21708       | "Cancer statistics, 2022"
+  [02] Citations: 10,917 | Year: 2010   | DOI: 10.1093/acprof:oso/97801 | "Networks"
+  [03] Citations: 10,438 | Year: 1990   | DOI: 10.1137/1.9781611971309  | "Optimization and Nonsmooth Analysis"
+  [04] Citations:  8,862 | Year: 2017   | DOI: 10.1073/pnas.1611835114  | "Overcoming catastrophic forgetting in neural networks"
+  [05] Citations:  5,645 | Year: 1995   | DOI: 10.1037/0033-295x.102.3. | "Why there are complementary learning systems in the hippocampu"
+  [06] Citations:  5,571 | Year: 2011   | DOI: 10.1002/(issn)1938-5463a | "Wildlife Society Bulletin"
+  [07] Citations:  5,551 | Year: 2017   | DOI: 10.1136/svn-2017-000101  | "Artificial intelligence in healthcare: past, present and futur"
+  [08] Citations:  5,492 | Year: 1998   | DOI: 10.1073/pnas.95.23.13363 | "Prions"
+  [09] Citations:  4,409 | Year: 2019   | DOI: 10.7861/futurehosp.6-2-9 | "The potential for artificial intelligence in healthcare"
+  [10] Citations:  4,215 | Year: 2026   | DOI: 10.5897/ajbm             | "African Journal of Business Management"
+  [11] Citations:  3,703 | Year: 1996   | DOI: 10.1037/0033-295x.103.4. | "Reasoning the fast and frugal way: Models of bounded rationali"
+  [12] Citations:  3,702 | Year: 2019   | DOI: 10.1186/s12916-019-1426- | "Key challenges for delivering clinical impact with artificial "
+  [13] Citations:  3,664 | Year: 1955   | DOI: 10.2307/587237           | "Bulletin of the World Health Organization"
+  [14] Citations:  3,649 | Year: 2009   | DOI: 10.1002/wics.10          | "Journal of Statistical Software"
+  [15] Citations:  3,401 | Year: 1994   | DOI: 10.3217/jucs-000-00-0109 | "Journal of Universal Computer Science"
+========================================================================================
+END OF AUDIT LOG [MOD-09-BIBLIOMETRIC-KPIS] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

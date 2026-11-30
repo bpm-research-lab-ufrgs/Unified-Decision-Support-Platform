@@ -248,10 +248,13 @@ def show(df: pd.DataFrame = None):
 
     # Fetch from session state if df not directly passed
     if df is None:
-        if 'master_df' not in st.session_state or st.session_state.master_df is None:
+        if 'working_df' in st.session_state and st.session_state.working_df is not None:
+            df = st.session_state.working_df.copy()
+        elif 'master_df' in st.session_state and st.session_state.master_df is not None:
+            df = st.session_state.master_df.copy()
+        else:
             st.warning("Please upload or process a dataset in the 'Data Prep & Upload' tab first.")
             return
-        df = st.session_state.master_df.copy()
     else:
         df = df.copy()
 
@@ -350,20 +353,23 @@ def clean_refs(refs) -> list:
         st.warning(f"Could not process references: {exc}")
         return []
 
+@st.cache_data(max_entries=10, show_spinner=False)
+def _compute_reference_summary(refs_series: pd.Series) -> tuple:
+    total_refs = sum(len(clean_refs(r)) for r in refs_series.dropna())
+    articles_with_refs = int(refs_series.notna().sum())
+    articles_missing_refs = int(refs_series.isna().sum())
+    total_articles = len(refs_series)
+    return total_refs, articles_with_refs, articles_missing_refs, total_articles
+
+
 def display_reference_summary(df):
     if "Article References" not in df.columns:
         st.warning("Column 'Article References' is missing – skipping summary.")
         return
     st.subheader("Reference Summary")
-    cache_key = f"_ref_summary_{len(df)}_{id(df)}"
-    if cache_key in st.session_state:
-        total_refs, articles_with_refs, articles_missing_refs, total_articles = st.session_state[cache_key]
-    else:
-        total_refs = sum(len(clean_refs(r)) for r in df["Article References"].dropna())
-        articles_with_refs = int(df["Article References"].notna().sum())
-        articles_missing_refs = int(df["Article References"].isna().sum())
-        total_articles = len(df)
-        st.session_state[cache_key] = (total_refs, articles_with_refs, articles_missing_refs, total_articles)
+    total_refs, articles_with_refs, articles_missing_refs, total_articles = _compute_reference_summary(
+        df["Article References"]
+    )
 
     cols = st.columns(4)
     cols[0].metric("Total References", total_refs)
@@ -371,13 +377,11 @@ def display_reference_summary(df):
     cols[2].metric("Articles without References", articles_missing_refs)
     cols[3].metric("% Articles without References", f"{articles_missing_refs/total_articles*100:.2f}%" if total_articles else "0%")
 
-def get_cached_cocitation_counts(df: pd.DataFrame) -> pd.DataFrame:
-    cache_key = f"_cocitation_counts_{len(df)}_{id(df)}"
-    if cache_key in st.session_state:
-        return st.session_state[cache_key]
 
+@st.cache_data(max_entries=10, show_spinner=False)
+def _compute_cocitation_counts_cached(refs_series: pd.Series) -> pd.DataFrame:
     counter = Counter()
-    for refs in df["Article References"].dropna():
+    for refs in refs_series.dropna():
         rlist = sorted(list(set(clean_refs(refs))))
         if len(rlist) > 100:
             rlist = rlist[:100]
@@ -385,14 +389,16 @@ def get_cached_cocitation_counts(df: pd.DataFrame) -> pd.DataFrame:
             counter[combo] += 1
 
     if not counter:
-        counts_df = pd.DataFrame(columns=["Ref1", "Ref2", "Count"])
-    else:
-        top_pairs = counter.most_common(2000)
-        counts_df = pd.DataFrame([{"Ref1": p[0], "Ref2": p[1], "Count": c} for p, c in top_pairs])
+        return pd.DataFrame(columns=["Ref1", "Ref2", "Count"])
+    top_pairs = counter.most_common(2000)
+    return pd.DataFrame([{"Ref1": p[0], "Ref2": p[1], "Count": c} for p, c in top_pairs])
 
-    st.session_state[cache_key] = counts_df
-    return counts_df
 
+def get_cached_cocitation_counts(df: pd.DataFrame) -> pd.DataFrame:
+    return _compute_cocitation_counts_cached(df["Article References"])
+
+
+@st.fragment
 def display_cocitation_analysis(df):
     if df["Article References"].dropna().empty:
         st.info("No reference data – co-citation analysis skipped.")
@@ -455,22 +461,16 @@ def display_top_20_cocitation_pairs_table(co_citation_counts, df=None):
 
     st.dataframe(display_df, width="stretch", height=240, hide_index=True)
 
-def get_cached_bc_pairs(df: pd.DataFrame) -> pd.DataFrame:
-    cache_key = f"_bc_pairs_{len(df)}_{id(df)}"
-    if cache_key in st.session_state:
-        return st.session_state[cache_key]
-
-    refs_series = df["Article References"].dropna()
+@st.cache_data(max_entries=10, show_spinner=False)
+def _compute_bc_pairs_cached(refs_and_titles: pd.DataFrame) -> pd.DataFrame:
+    refs_series = refs_and_titles["Article References"].dropna()
     if refs_series.empty:
-        empty_df = pd.DataFrame(columns=["Article1", "Article2", "Shared_Refs"])
-        st.session_state[cache_key] = empty_df
-        return empty_df
+        return pd.DataFrame(columns=["Article1", "Article2", "Shared_Refs"])
 
-    titles_series = df.loc[refs_series.index, "Title"].fillna("Untitled")
+    titles_series = refs_and_titles.loc[refs_series.index, "Title"].fillna("Untitled")
     titles = titles_series.tolist()
     cleaned = [set(clean_refs(r)) for r in refs_series]
 
-    # Inverted index: reference -> list of article indices
     ref_to_articles = defaultdict(list)
     for art_idx, rset in enumerate(cleaned):
         for r in rset:
@@ -488,20 +488,22 @@ def get_cached_bc_pairs(df: pd.DataFrame) -> pd.DataFrame:
                 pair_counts[pair] += 1
 
     if not pair_counts:
-        bc_df = pd.DataFrame(columns=["Article1", "Article2", "Shared_Refs"])
-    else:
-        top_bc = sorted(pair_counts.items(), key=lambda x: x[1], reverse=True)[:1000]
-        bc_df = pd.DataFrame([
-            {"Article1": titles[p[0]], "Article2": titles[p[1]], "Shared_Refs": c}
-            for p, c in top_bc
-        ])
+        return pd.DataFrame(columns=["Article1", "Article2", "Shared_Refs"])
+    top_bc = sorted(pair_counts.items(), key=lambda x: x[1], reverse=True)[:1000]
+    return pd.DataFrame([
+        {"Article1": titles[p[0]], "Article2": titles[p[1]], "Shared_Refs": c}
+        for p, c in top_bc
+    ])
 
-    st.session_state[cache_key] = bc_df
-    return bc_df
+
+def get_cached_bc_pairs(df: pd.DataFrame) -> pd.DataFrame:
+    cols = [c for c in ["Article References", "Title"] if c in df.columns]
+    return _compute_bc_pairs_cached(df[cols])
 
 def bibliographic_coupling_pairs(df):
     return get_cached_bc_pairs(df)
 
+@st.fragment
 def display_bibliographic_coupling_analysis(df):
     if df["Article References"].dropna().empty:
         st.info("No reference data – bibliographic coupling skipped.")
@@ -554,6 +556,7 @@ def display_top_20_bc_pairs_table(bc_df):
 
     st.dataframe(display_df, width="stretch", height=240, hide_index=True)
 
+@st.fragment
 def display_coword_analysis(df):
     st.subheader("Co-Word Analysis (Focus Word Network)")
     display_metrics_summary(df)
@@ -637,7 +640,7 @@ def display_coword_graph(focus_word, fields, df, top_n):
     stroke_color = "#F3F4F6" if theme_choice == "Light Mode" else "#181E29"
     edge_color = "rgba(71, 85, 105, 0.45)" if theme_choice == "Light Mode" else "rgba(203, 213, 225, 0.45)"
 
-    G_vis = Network(height="600px", width="100%", bgcolor=bg_color, font_color=font_color, cdn_resources="remote")
+    G_vis = Network(height="600px", width="100%", bgcolor=bg_color, font_color=font_color, cdn_resources="in_line")
     for node in G.nodes():
         node_bg = "#1D4ED8" if node == focus_word else "#0284C7"
         node_border = "#0F172A" if theme_choice == "Light Mode" else "#FFFFFF"
@@ -667,6 +670,7 @@ def display_coword_graph(focus_word, fields, df, top_n):
 
     render_html_graph(html, height=600, html_path=html_path)
     safe_download(st.download_button, "Download Co-word Graph (HTML)", html, "co_word_graph.html", "text/html", key="coword_download", icon=":material/download:")
+    _write_coword_audit_log(focus_word, fields, df, subset, G, top_words, co_counter, top_n)
 
 def cluster_and_metric_selection(G, key_prefix=""):
     col_a, col_m, col_t = st.columns([1, 1, 1])
@@ -681,42 +685,73 @@ def cluster_and_metric_selection(G, key_prefix=""):
     cluster_dict = {i + 1: list(c) for i, c in enumerate(clusters)}
     return cluster_dict, metric_choice, theme_choice
 
+def _graph_cache_signature(G):
+    nodes = tuple(sorted(G.nodes()))
+    edges = tuple(sorted((min(u, v), max(u, v), float(d.get("weight", 1.0))) for u, v, d in G.edges(data=True)))
+    return nodes, edges
+
+
+@st.cache_data(max_entries=15, show_spinner=False)
+def _run_clustering_cached(nodes: tuple, edges: tuple, algo: str) -> tuple[list, bool]:
+    G = nx.Graph()
+    G.add_nodes_from(nodes)
+    for u, v, w in edges:
+        G.add_edge(u, v, weight=w)
+    if algo == "Louvain":
+        try:
+            return [set(c) for c in community.louvain_communities(G, weight="weight", seed=42)], False
+        except AttributeError:
+            try:
+                import community as community_louvain
+                partition = community_louvain.best_partition(G, weight="weight", random_state=42)
+                clusters = {}
+                for node, cid in partition.items():
+                    clusters.setdefault(cid, []).append(node)
+                return [set(c) for c in clusters.values()], False
+            except ImportError:
+                return list(community.greedy_modularity_communities(G, weight="weight")), True
+    if algo == "Greedy":
+        return list(community.greedy_modularity_communities(G, weight="weight")), False
+    if algo == "Label Propagation":
+        return list(community.asyn_lpa_communities(G, weight="weight", seed=42)), False
+    return list(community.greedy_modularity_communities(G, weight="weight")), False
+
+
 def run_clustering(G, algo="Louvain"):
     if G.number_of_nodes() == 0:
         return []
-    if algo == "Louvain":
-        try:
-            import community as community_louvain
-            partition = community_louvain.best_partition(G)
-            clusters = {}
-            for node, cid in partition.items():
-                clusters.setdefault(cid, []).append(node)
-            return [set(c) for c in clusters.values()]
-        except ImportError:
-            st.info("Falling back to Greedy modularity clustering (python-louvain package recommended).")
-            return community.greedy_modularity_communities(G)
-    if algo == "Greedy":
-        return community.greedy_modularity_communities(G)
-    if algo == "Label Propagation":
-        return community.asyn_lpa_communities(G)
-    return community.greedy_modularity_communities(G)
+    nodes, edges = _graph_cache_signature(G)
+    clusters, used_louvain_fallback = _run_clustering_cached(nodes, edges, algo)
+    if used_louvain_fallback:
+        st.info("Falling back to Greedy modularity clustering (python-louvain package recommended).")
+    return clusters
+
+
+@st.cache_data(max_entries=15, show_spinner=False)
+def _calculate_all_metrics_cached(nodes: tuple, edges: tuple) -> tuple[dict, bool]:
+    G = nx.Graph()
+    G.add_nodes_from(nodes)
+    for u, v, w in edges:
+        G.add_edge(u, v, weight=w)
+    converged = True
+    degree = dict(G.degree())
+    betweenness = nx.betweenness_centrality(G, weight="weight", normalized=True)
+    closeness = nx.closeness_centrality(G)
+    pagerank = nx.pagerank(G, weight="weight")
+    try:
+        eigenvector = nx.eigenvector_centrality(G, weight="weight", max_iter=1000)
+    except PowerIterationFailedConvergence:
+        converged = False
+        eigenvector = {n: 0 for n in G.nodes()}
+    return {"Degree": degree, "Betweenness": betweenness, "Eigenvector": eigenvector, "Closeness": closeness, "PageRank": pagerank}, converged
+
 
 def calculate_all_metrics(G):
-    with st.spinner("Calculating centrality metrics…"):
-        try:
-            degree = dict(G.degree())
-            betweenness = nx.betweenness_centrality(G, weight="weight", normalized=True)
-            eigenvector = nx.eigenvector_centrality(G, weight="weight", max_iter=1000)
-            closeness = nx.closeness_centrality(G)
-            pagerank = nx.pagerank(G, weight="weight")
-        except PowerIterationFailedConvergence:
-            st.warning("Eigenvector calculation did not converge. Set to 0.")
-            eigenvector = {n: 0 for n in G.nodes()}
-            pagerank = nx.pagerank(G, weight="weight")
-            degree = dict(G.degree())
-            betweenness = nx.betweenness_centrality(G, weight="weight", normalized=True)
-            closeness = nx.closeness_centrality(G)
-    return {"Degree": degree, "Betweenness": betweenness, "Eigenvector": eigenvector, "Closeness": closeness, "PageRank": pagerank}
+    nodes, edges = _graph_cache_signature(G)
+    metrics, converged = _calculate_all_metrics_cached(nodes, edges)
+    if not converged:
+        st.warning("Eigenvector calculation did not converge. Set to 0.")
+    return metrics
 
 def select_cluster_option(cluster_dict, key_prefix=""):
     options = ["All"] + [f"Cluster {i}" for i in cluster_dict.keys()]
@@ -731,7 +766,7 @@ def display_selected_cluster(selected_cluster, cluster_dict, G, metric_choice="D
     stroke_color = "#F3F4F6" if theme_choice == "Light Mode" else "#181E29"
     edge_color = "rgba(71, 85, 105, 0.45)" if theme_choice == "Light Mode" else "rgba(203, 213, 225, 0.45)"
 
-    G_vis = Network(height="600px", width="100%", notebook=False, bgcolor=bg_color, font_color=font_color, cdn_resources="remote")
+    G_vis = Network(height="600px", width="100%", notebook=False, bgcolor=bg_color, font_color=font_color, cdn_resources="in_line")
     nodes_to_show = G.nodes() if selected_cluster == "All" else cluster_dict[int(selected_cluster.split()[1])]
     
     # Pre-resolve OpenAlex IDs for all displayed nodes
@@ -783,6 +818,7 @@ def display_selected_cluster(selected_cluster, cluster_dict, G, metric_choice="D
 
     render_html_graph(html, height=600, html_path=html_path)
     display_cluster_table(legend_data, key_prefix=key_prefix)
+    _write_network_cluster_audit_log(G, cluster_dict, metrics, metric_choice, legend_data, df, key_prefix)
     return html
 
 def display_cluster_table(legend_data, key_prefix: str = ""):
@@ -797,4 +833,146 @@ def display_cluster_table(legend_data, key_prefix: str = ""):
             safe_download(st.download_button, "Download Legend CSV", df_legend.to_csv(index=False).encode("utf-8-sig"), fn, "text/csv", key=btn_key)
 
     st.dataframe(df_legend, width="stretch", height=240, hide_index=True)
-
+
+
+def _write_coword_audit_log(focus_word, fields, df, subset, G, top_words, co_counter, top_n):
+    """Generate and persist PUAC audit log for Co-word Network Topology."""
+    from utils.audit_logger import build_audit_header, build_parameter_ledger, build_audit_footer, save_audit_log
+
+    cw_lines = build_audit_header(
+        module_title=f"Lexical Co-Occurrence Network (Focus Term: '{focus_word}')",
+        module_code="MOD-06C-COWORD-NETWORK",
+        input_rows=len(df) if df is not None else 0,
+        output_rows=len(subset),
+        extra_meta={
+            "Graph Nodes |V|": G.number_of_nodes(),
+            "Graph Edges |E|": G.number_of_edges(),
+            "Matched Documents": f"{len(subset):,} / {len(df):,} ({len(subset)/max(1, len(df))*100:.1f}%)",
+        },
+    )
+    cw_lines.extend(
+        build_parameter_ledger(
+            {
+                "Focus Keyword": focus_word,
+                "Text Fields Concatenated": str(fields),
+                "Top-N Co-occurring Terms": top_n,
+                "PyVis Offline Bundle": "cdn_resources='in_line'",
+            }
+        )
+    )
+    cw_lines.append("[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]")
+    cw_lines.append(f"  {'Rank':>4} | {'Co-occurring Term':<30} | {'Co-occurrence Weight':>20} | {'Doc Share (%)':>14}")
+    cw_lines.append("  " + "-" * 76)
+    for idx_w, (w_term, w_cnt) in enumerate(top_words.items(), start=1):
+        w_pct = (w_cnt / max(1, len(subset))) * 100.0
+        cw_lines.append(f"  {idx_w:>4} | {w_term[:30]:<30} | {w_cnt:>20,} | {w_pct:>13.1f}%")
+    cw_lines.append("-" * 88)
+    cw_lines.append("[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]")
+    cw_lines.append(f"  Total unique vocabulary tokens co-occurring with '{focus_word}': {len(co_counter):,} distinct terms.")
+    cw_lines.extend(build_audit_footer("MOD-06C-COWORD-NETWORK"))
+    cw_sig = f"coword_{focus_word}_{top_n}_{len(subset)}_{len(fields)}"
+    _, cw_report_txt = save_audit_log("network_topology_coword", cw_lines, dedup_signature=cw_sig)
+    safe_download(
+        st.download_button,
+        "Download Co-word Audit Log (.log)",
+        cw_report_txt.encode("utf-8"),
+        "network_topology_coword.log",
+        "text/plain",
+        key="coword_log_dl",
+    )
+
+
+def _write_network_cluster_audit_log(G, cluster_dict, metrics, metric_choice, legend_data, df, key_prefix=""):
+    """Generate and persist PUAC audit log for Co-citation & Bibliographic Coupling Networks."""
+    from utils.audit_logger import build_audit_header, build_parameter_ledger, build_audit_footer, save_audit_log
+
+    is_bc = any(k in str(key_prefix).lower() for k in ("bc", "coup", "coupling"))
+    net_type = "Bibliographic Coupling Network" if is_bc else "Co-Citation Network"
+    mod_code = "MOD-06B-BIB-COUPLING" if is_bc else "MOD-06A-COCITATION"
+    n_nodes = G.number_of_nodes()
+    n_edges = G.number_of_edges()
+    density = nx.density(G) if n_nodes > 1 else 0.0
+    avg_deg = (2.0 * n_edges / n_nodes) if n_nodes > 0 else 0.0
+    n_comp = nx.number_connected_components(G) if n_nodes > 0 else 0
+    algo_used = st.session_state.get(f"{key_prefix}_algo", "Louvain")
+    try:
+        mod_q = community.modularity(G, [set(v) for v in cluster_dict.values()], weight="weight") if n_edges > 0 and cluster_dict else 0.0
+    except Exception:
+        mod_q = 0.0
+
+    net_lines = build_audit_header(
+        module_title=net_type,
+        module_code=mod_code,
+        input_rows=len(df) if df is not None else 0,
+        output_rows=n_nodes,
+        extra_meta={
+            "Graph Order & Size": f"|V| = {n_nodes:,} nodes | |E| = {n_edges:,} edges",
+            "Topological Density": f"{density:.5f} | Mean Degree: {avg_deg:.2f} | Connected Components: {n_comp}",
+            "Detected Communities": f"{len(cluster_dict)} communities (via {algo_used}, Q = {mod_q:.4f})",
+        },
+    )
+    net_lines.extend(
+        build_parameter_ledger(
+            {
+                "Network Modality": f"{net_type} ({'A^T A (Small, 1973)' if 'cocit' in mod_code.lower() else 'A A^T (Kessler, 1963)'})",
+                "Community Detection": f"{algo_used} (Blondel et al., 2008 / Clauset et al., 2004 / Raghavan et al., 2007)",
+                "Active Sizing Centrality": metric_choice,
+                "Mega-Reference Pruning Cap": "d_r <= 500 citations per shared reference (prevents O(N^2) hairballs)",
+                "PyVis Offline Bundle": "cdn_resources='in_line'",
+            }
+        )
+    )
+
+    net_lines.append("[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]")
+    net_lines.append("  3.1. Community Partition Distribution:")
+    net_lines.append(f"  {'Cluster ID':<12} | {'Nodes |V_c|':>12} | {'Share (%)':>12}")
+    net_lines.append("  " + "-" * 42)
+    for cid, cnodes in sorted(cluster_dict.items()):
+        c_pct = (len(cnodes) / max(1, n_nodes)) * 100.0
+        net_lines.append(f"  Cluster {cid:<4} | {len(cnodes):>12,} | {c_pct:>11.1f}%")
+    net_lines.append("-" * 88)
+
+    # Block IV: Top-20 Central Nodes Across All 5 Centralities
+    net_lines.append("[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]")
+    net_lines.append(f"  Top-20 Most Central Nodes Ranked by {metric_choice} (with all 5 Scientometric Centralities):")
+    net_lines.append(
+        f"  {'Rank':>4} | {'Cluster':<7} | {'Degree':>6} | {'Betweenness':>11} | {'Closeness':>9} | {'Eigenvector':>11} | {'PageRank':>8} | Reference / Paper Label"
+    )
+    net_lines.append("  " + "-" * 116)
+
+    # Map node -> cluster & readable label
+    node_to_cid = {}
+    for cid, cnodes in cluster_dict.items():
+        for nd in cnodes:
+            node_to_cid[nd] = cid
+
+    deg_map = metrics.get("Degree", {})
+    bet_map = metrics.get("Betweenness", {})
+    clo_map = metrics.get("Closeness", {})
+    eig_map = metrics.get("Eigenvector", {})
+    pr_map = metrics.get("PageRank", {})
+    primary_map = metrics.get(metric_choice, deg_map)
+
+    sorted_nodes = sorted(G.nodes(), key=lambda nd: primary_map.get(nd, 0), reverse=True)[:20]
+    lookup_maps = _build_dataset_lookup_maps(df) if (df is not None and not df.empty) else None
+    oa_cache = batch_resolve_openalex_ids(list(sorted_nodes))
+    for rank_i, nd in enumerate(sorted_nodes, start=1):
+        cid_val = node_to_cid.get(nd, 0)
+        lbl_ref = format_ref_label(nd, df, oa_cache, lookup_maps)[:48]
+        net_lines.append(
+            f"  {rank_i:>4} | C-{cid_val:<5} | {deg_map.get(nd, 0):>6} | {bet_map.get(nd, 0.0):>11.4f} | {clo_map.get(nd, 0.0):>9.4f} | {eig_map.get(nd, 0.0):>11.4f} | {pr_map.get(nd, 0.0):>8.4f} | {lbl_ref}"
+        )
+
+    net_lines.extend(build_audit_footer(mod_code))
+    net_sig = f"{key_prefix}_{n_nodes}_{n_edges}_{algo_used}_{metric_choice}"
+    log_prefix = f"network_topology_{key_prefix}" if key_prefix else "network_topology"
+    _, net_report_txt = save_audit_log(log_prefix, net_lines, dedup_signature=net_sig)
+    safe_download(
+        st.download_button,
+        "Download Network Topology Audit Log (.log)",
+        net_report_txt.encode("utf-8"),
+        f"{log_prefix}.log",
+        "text/plain",
+        key=f"{key_prefix}_net_audit_log_dl",
+    )
+

@@ -1,0 +1,55 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — 5-TIER CASCADED BIBLIOMETRIC METADATA ENRICHMENT
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : MOD-02-CASCADED-ENRICHMENT
+  Active Project        : EXP_SMOKE_TEST (Projects/EXP_SMOKE_TEST/)
+  Timestamp (ISO-8601)  : 2026-11-08 15:35:30
+  Wall-Clock Latency    : 1.25 seconds (1.250 s)
+  Corpus Transformation : 5 in -> 5 out (Delta: +0 records)
+  Global Focus Mode     : Inactive (Full Dataset)
+  Git Commit Hash       : f16fb36
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB total (1.1 GB avail)
+  Core Dependencies     : pandas==2.2.2, numpy==2.0.1, streamlit==1.64.0, scikit-learn==1.7.1, bertopic==0.17.4, sentence-transformers==5.7.0
+  Deterministic Model   : all-MiniLM-L6-v2 (384-dim dense semantic embeddings)
+  Execution Window      : 2026-11-08 12:00:00 -> 2026-11-08 12:00:01
+  Records Evaluated     : 5 / 5
+  Effective Throughput  : 4.00 records/s (250.0 ms/record)
+  Overall Hit Rate      : 5 / 5 (100.0%)
+  Post-Enrich Dedup     : 0 duplicate records consolidated
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  Fuzzy Acceptance Cutoff         : composite >= 0.82 (or >= 0.78 with author overlap)
+  Phase 0 Discovery Workers       : 4 concurrent threads
+  Tier 1 OpenAlex Batch Size      : 50 DOIs per HTTP request
+  Tier 3 PubMed Batch Size        : 100 PMIDs per request
+  Tier 4 Semantic Scholar Batch   : 500 DOIs per request
+  Requested Target Fields         : 6 fields (Abstract, Keywords, Affiliations, Times Cited, References, Publisher)
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  3.1. DOI Identification & Multi-Engine Discovery Summary:
+    - DOIs Present at Ingestion            :       5 / 5 (100.0%)
+    - DOIs Discovered in Phase 0           :       0 (0.0% hit rate)
+    - FINAL DOIS INDEXED POST-ENRICHMENT   :       5 / 5 (100.0% coverage)
+
+  3.2. Tier-by-Tier Waterfall Resolution & Field Population:
+    - Fully Enriched (100% target fields)  :       4 (80.0%)
+    - Partially Enriched (+ >=1 field)     :       1 (20.0%)
+    - Unresolved (0 new fields found)      :       0 (0.0%)
+
+  3.3. 25-Column Canonical Schema Completeness: Before vs. After Waterfall Enrichment:
+  #   | Canonical Schema Field         | Before Enrich | After Enrich  | Net Delta (+N) | Field Coverage (%)
+  ------------------------------------------------------------------------------------------
+   1  | Author                         |       5 (100%) |       5 (100%) |         +0     | 100.0%
+   2  | Title                          |       5 (100%) |       5 (100%) |         +0     | 100.0%
+   3  | OpenAlex ID                    |       5 (100%) |       5 (100%) |         +0     | 100.0%
+   4  | Abstract                       |       5 (100%) |       5 (100%) |         +0     | 100.0%
+   5  | Article References             |       5 (100%) |       5 (100%) |         +0     | 100.0%
+----------------------------------------------------------------------------------------
+[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]
+  4.1. Unresolved / Partially Missing Target Fields (0 / 5 records):
+    * 100% Complete: Zero evaluated records have remaining missing target fields.
+========================================================================================
+END OF AUDIT LOG [MOD-02-CASCADED-ENRICHMENT] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================

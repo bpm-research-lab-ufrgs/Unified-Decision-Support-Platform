@@ -1,0 +1,110 @@
+========================================================================================
+UNIFIED SCIENTIFIC AUDIT LOG — POLYGLOT INGESTION & MULTI-STAGE DEDUPLICATION
+========================================================================================
+[1. EXECUTION & PROVENANCE HEADER]
+  Module Identifier     : MOD-01-INGESTION-DEDUP
+  Active Project        : Default_Project (Projects/Default_Project/)
+  Timestamp (ISO-8601)  : 2026-11-27 12:29:21
+  Wall-Clock Latency    : 1.64 seconds (1.640 s)
+  Corpus Transformation : 2,956 in -> 2,943 out (Delta: -13 records)
+  Global Focus Mode     : Inactive (Full Dataset)
+  No-Author Filter      : Active (Default)
+  Git Commit Hash       : 38bd92f
+  Python Runtime        : 3.12.2
+  Host Environment      : Windows 11 (AMD64) | CPU: 8 cores | RAM: 5.9 GB total (1.0 GB avail)
+  Core Dependencies     : pandas==2.2.2, numpy==2.0.1, streamlit==1.64.0, scikit-learn==1.7.1, bertopic==0.17.4, sentence-transformers==5.7.0
+  Deterministic Model   : all-MiniLM-L6-v2 (384-dim dense semantic embeddings)
+  Loaded Source Files   : 21
+  Duplicates Removed    : 13 (0.4%)
+  Retention Rate        : 99.6%
+----------------------------------------------------------------------------------------
+[2. HYPERPARAMETER & THRESHOLD LEDGER]
+  Canonical Schema Target         : 25 standardized columns (TARGET_COLUMNS)
+  Max Row Memory Guard            : 50,000 rows
+  Encoding Fallback Cascade       : UTF-8-SIG -> UTF-8 -> Latin-1 -> CP1252
+  Deduplication Stage 1           : Normalized DOI (regex 10.\d{4,9}/[-._;()/:a-z0-9]+)
+  Deduplication Stage 2           : Normalized OpenAlex Work ID (W\d+)
+  Deduplication Stage 3           : Normalized PubMed ID (PMID numeric)
+  Deduplication Stage 4           : Normalized Title (>=10 chars) + First Author (non-conflicting IDs)
+  Survivor Selection Rule         : Information-density maximization (_richness score + longest Abstract)
+----------------------------------------------------------------------------------------
+[3. QUANTITATIVE & STATISTICAL KPI SUMMARY]
+  3.1. Per-File / Database Ingestion Breakdown:
+  Source File                          | Raw Rows |    Valid | Native Cols | Populated Canonical Fields
+  ---------------------------------------------------------------------------------------------------------
+  ScienceDirect_citations_179579265448 |       34 |       34 |       11/25 | Author, Title, Abstract, Publication Year, DOI, Keywords, Journal, Volume (+3 more)
+  ScienceDirect_citations_179579264178 |      100 |      100 |       11/25 | Author, Title, Abstract, Publication Year, DOI, Keywords, Journal, Volume (+3 more)
+  ScienceDirect_citations_179579262695 |      100 |      100 |       11/25 | Author, Title, Abstract, Publication Year, DOI, Keywords, Journal, Volume (+3 more)
+  ScienceDirect_citations_179579260846 |      100 |      100 |       11/25 | Author, Title, Abstract, Publication Year, DOI, Keywords, Journal, Volume (+3 more)
+  ScienceDirect_citations_179579259348 |      100 |      100 |       11/25 | Author, Title, Abstract, Publication Year, DOI, Keywords, Journal, Volume (+3 more)
+  ScienceDirect_citations_179579256913 |      100 |      100 |       11/25 | Author, Title, Abstract, Publication Year, DOI, Keywords, Journal, Volume (+3 more)
+  ScienceDirect_citations_179579253794 |      100 |      100 |       11/25 | Author, Title, Abstract, Publication Year, DOI, Keywords, Journal, Volume (+3 more)
+  ScienceDirect_citations_179579252079 |      100 |      100 |       11/25 | Author, Title, Abstract, Publication Year, DOI, Keywords, Journal, Volume (+3 more)
+  ScienceDirect_citations_179579250648 |      100 |      100 |       11/25 | Author, Title, Abstract, Publication Year, DOI, Keywords, Journal, Volume (+3 more)
+  ScienceDirect_citations_179579249196 |      100 |      100 |       11/25 | Author, Title, Abstract, Publication Year, DOI, Keywords, Journal, Volume (+3 more)
+  ScienceDirect_citations_179579246869 |      100 |      100 |       11/25 | Author, Title, Abstract, Publication Year, DOI, Keywords, Journal, Volume (+3 more)
+  ScienceDirect_citations_179579245425 |      100 |      100 |       11/25 | Author, Title, Abstract, Publication Year, DOI, Keywords, Journal, Volume (+3 more)
+  ScienceDirect_citations_179579232617 |      100 |      100 |       11/25 | Author, Title, Abstract, Publication Year, DOI, Keywords, Journal, Volume (+3 more)
+  ScienceDirect_citations_179579229566 |      100 |      100 |       11/25 | Author, Title, Abstract, Publication Year, DOI, Keywords, Journal, Volume (+3 more)
+  ScienceDirect_citations_179579218464 |      100 |      100 |       11/25 | Author, Title, Abstract, Publication Year, DOI, Keywords, Journal, Volume (+3 more)
+  ScienceDirect_citations_179579215528 |      100 |      100 |       11/25 | Author, Title, Abstract, Publication Year, DOI, Keywords, Journal, Volume (+3 more)
+  ScienceDirect_citations_179579213060 |      100 |      100 |       11/25 | Author, Title, Abstract, Publication Year, DOI, Keywords, Journal, Volume (+3 more)
+  ieee_bpm_startups.csv                |       34 |       34 |       14/25 | Author, Title, Abstract, Publication Year, DOI, Publisher, Keywords, Affiliations (+6 more)
+  acm_bpm_startups.bib                 |      198 |      198 |       16/25 | Author, Title, Abstract, Publication Year, DOI, Publisher, Keywords, Affiliations (+8 more)
+  springerlink_bpm_startups_articles.c |      631 |      631 |        6/25 | Author, Title, Publication Year, DOI, Document Type, Journal
+  springerlink_bpm_startups_conference |      459 |      459 |        6/25 | Author, Title, Publication Year, DOI, Document Type, Journal
+
+  3.2. Multi-Stage Deduplication Cascade Breakdown:
+    - Stage 1 (DOI             ):     13 duplicates consolidated (100.0% of removals)
+    - Stage 2 (OpenAlex ID     ):      0 duplicates consolidated (  0.0% of removals)
+    - Stage 3 (PMID            ):      0 duplicates consolidated (  0.0% of removals)
+    - Stage 4 (Title + Authors ):      0 duplicates consolidated (  0.0% of removals)
+    - Total Duplicates Consolidated :     13 records
+
+  3.3. Canonical Schema Completeness Snapshot (N = 2,943 unique records):
+    # | Canonical Column               |  Populated |    Missing | Completeness (%)
+  ------------------------------------------------------------------------------
+    1 | Author                         |      2,920 |         23 |            99.2%
+    2 | Title                          |      2,943 |          0 |           100.0%
+    3 | OpenAlex ID                    |          0 |      2,943 |             0.0%
+    4 | Abstract                       |      1,850 |      1,093 |            62.9%
+    5 | Article References             |          0 |      2,943 |             0.0%
+    6 | Times Cited                    |          0 |      2,943 |             0.0%
+    7 | Publication Year               |      2,943 |          0 |           100.0%
+    8 | DOI                            |      2,939 |          4 |            99.9%
+    9 | PMID                           |          0 |      2,943 |             0.0%
+   10 | Publisher                      |        232 |      2,711 |             7.9%
+   11 | Keywords                       |      1,811 |      1,132 |            61.5%
+   12 | Affiliations                   |        220 |      2,723 |             7.5%
+   13 | Country                        |        200 |      2,743 |             6.8%
+   14 | Document Type                  |      1,090 |      1,853 |            37.0%
+   15 | Language                       |          0 |      2,943 |             0.0%
+   16 | Open Access                    |          0 |      2,943 |             0.0%
+   17 | Funding                        |          0 |      2,943 |             0.0%
+   18 | Concepts                       |          0 |      2,943 |             0.0%
+   19 | Journal                        |      2,943 |          0 |           100.0%
+   20 | Location                       |        172 |      2,771 |             5.8%
+   21 | Address                        |        186 |      2,757 |             6.3%
+   22 | Volume                         |      1,656 |      1,287 |            56.3%
+   23 | Issue                          |        635 |      2,308 |            21.6%
+   24 | Pages                          |      1,798 |      1,145 |            61.1%
+   25 | ISSN                           |      1,651 |      1,292 |            56.1%
+----------------------------------------------------------------------------------------
+[4. STRATIFIED SAMPLE & ANOMALY AUDIT TRAIL]
+  Showing 13 of 13 consolidated duplicate pairs:
+  [01] Stage: DOI             | DOI: 10.1016/j.techfore.2021.121068 | Kept (ScienceDirect_citations_1795792626953.ris) vs. Merged (ScienceDirect_citations_1795792608468.ris) | Title: "A novel time, cost, quality and risk tradeoff model with a knowle"
+  [02] Stage: DOI             | DOI: 10.1108/ijlss-09-2019-0100 | Kept (ScienceDirect_citations_1795792608468.ris) vs. Merged (ScienceDirect_citations_1795792593480.ris) | Title: "Interdependency analysis of lean manufacturing practices in case "
+  [03] Stage: DOI             | DOI: 10.3390/joitmc7020108    | Kept (ScienceDirect_citations_1795792608468.ris) vs. Merged (ScienceDirect_citations_1795792593480.ris) | Title: "Digitalization and Strategic Transformation of Retail Chain Store"
+  [04] Stage: DOI             | DOI: 10.1108/ebr-05-2018-0102 | Kept (ScienceDirect_citations_1795792593480.ris) vs. Merged (ScienceDirect_citations_1795792569134.ris) | Title: "Dynamic capabilities for firm performance under the information t"
+  [05] Stage: DOI             | DOI: 10.1108/jopp-01-2024-0010 | Kept (ScienceDirect_citations_1795792593480.ris) vs. Merged (ScienceDirect_citations_1795792569134.ris) | Title: "Procurement practices and operational performance: a study of lin"
+  [06] Stage: DOI             | DOI: 10.1016/j.jenvman.2021.112537 | Kept (ScienceDirect_citations_1795792520795.ris) vs. Merged (ScienceDirect_citations_1795792506486.ris) | Title: "Beneficial role of biochar addition on the anaerobic digestion of"
+  [07] Stage: DOI             | DOI: 10.1016/j.chemosphere.2022.134087 | Kept (ScienceDirect_citations_1795792326170.ris) vs. Merged (ScienceDirect_citations_1795792454258.ris) | Title: "Elucidating nitrifying performance, nitrite accumulation and micr"
+  [08] Stage: DOI             | DOI: 10.1016/j.compchemeng.2023.108433 | Kept (ScienceDirect_citations_1795792326170.ris) vs. Merged (ScienceDirect_citations_1795792454258.ris) | Title: "Efficient dynamic sampling of batch processes through operation r"
+  [09] Stage: DOI             | DOI: 10.32604/zkg.2025.07.01  | Kept (ScienceDirect_citations_1795792326170.ris) vs. Merged (ScienceDirect_citations_1795792295663.ris) | Title: "Retrofitting ball mills for high-moisture supplementary cementiti"
+  [10] Stage: DOI             | DOI: 10.1016/j.scitotenv.2022.157078 | Kept (ScienceDirect_citations_1795792130609.ris) vs. Merged (ScienceDirect_citations_1795792155287.ris) | Title: "Mature landfill leachate treatment using granular sludge-based re"
+  [11] Stage: DOI             | DOI: 10.1016/j.energy.2022.125728 | Kept (ScienceDirect_citations_1795792155287.ris) vs. Merged (ScienceDirect_citations_1795792130609.ris) | Title: "Techno-economic optimization of novel energy-efficient solvent de"
+  [12] Stage: DOI             | DOI: 10.1186/s12968-021-00758-9 | Kept (ScienceDirect_citations_1795792593480.ris) vs. Merged (springerlink_bpm_startups_articles.csv) | Title: "Clinical comparison of sub-mm high-resolution non-contrast corona"
+  [13] Stage: DOI             | DOI: 10.1186/s12968-020-00611-5 | Kept (ScienceDirect_citations_1795792537946.ris) vs. Merged (springerlink_bpm_startups_articles.csv) | Title: "3D whole-heart isotropic sub-millimeter resolution coronary magne"
+========================================================================================
+END OF AUDIT LOG [MOD-01-INGESTION-DEDUP] — REPRODUCIBLE SCIENTIFIC ARTIFACT (PUAC v1.0)
+========================================================================================
